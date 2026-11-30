@@ -5520,6 +5520,11 @@ boss_tensor: {
                         this.playMechClick(2000, 0.025, 0.28, 0.04);
                         this.playMechClick(2600, 0.022, 0.24, 0.09);
                         break;
+                    case 'trainZoom':
+                        this.playModulatedMechSound(130, 490, 34, 0.58, 0.36, 'sawtooth');
+                        this.playTone(170, 660, 0.50, 'triangle', 0.28, 0.04, 480);
+                        this.playNoiseCrack(0.65, 2400, 210, 'bandpass', 1.4, 0.44);
+                        break;
                     case 'deploy_mech':
                         this.playMechClick(1800, 0.030, 0.32, 0);
                         this.playModulatedMechSound(320, 640, 42, 0.16, 0.18, 'triangle');
@@ -6362,9 +6367,10 @@ boss_tensor: {
             { id: 'under_coil', slot: 'underbarrel', slotLabel: 'Underbarrel', goldCost: 400, name: 'Overvolted Flux Coil', matRecipe: { att_lens: 2, att_titanium: 4, att_servo: 4, att_wire: 8 }, bonuses: { dmgPct: 0.10, rofPct: 0.08, crit: 3 }, desc: '+10% Damage, +8% Fire Rate, +3% Crit' },
 
             { id: 'bless_seraph', slot: 'blessing', slotLabel: 'Blessing', isBlessing: true, goldCost: 50000, name: 'Blessing of the Dyson Star', matRecipe: { att_lens: 28, att_titanium: 28, att_servo: 20, att_wire: 32 }, bonuses: { dmgPct: 0.42, crit: 10, critMultAdd: 0.35 }, desc: '+42% Weapon Dmg, +10% Crit Chance, +0.35x Crit Dmg' },
-            { id: 'bless_vampire', slot: 'blessing', slotLabel: 'Blessing', isBlessing: true, goldCost: 50000, name: 'Blessing of Crimson Siphon', matRecipe: { att_lens: 20, att_titanium: 24, att_servo: 28, att_wire: 28 }, bonuses: { dmgPct: 0.28, leechPct: 0.035, rofPct: 0.18 }, desc: '+28% Dmg, +3.5% Weapon Life Leech, +18% Fire Rate' },
+            { id: 'bless_hawk', slot: 'blessing', slotLabel: 'Blessing', isBlessing: true, goldCost: 50000, name: 'Blessing of Astral Longshot', matRecipe: { att_lens: 34, att_titanium: 26, att_servo: 20, att_wire: 30 }, bonuses: { dmgPct: 0.24, rangePct: 0.45, projSpdPct: 0.30, spreadMult: -0.25, crit: 8, adsFovGrant: true }, desc: '+45% Range, +30% Proj Speed, -25% Spread, +24% Dmg, +8% Crit & Grants ADS Zoom FoV' },
+            { id: 'bless_hemorrhage', slot: 'blessing', slotLabel: 'Blessing', isBlessing: true, goldCost: 50000, name: 'Blessing of Crimson Hemorrhage', matRecipe: { att_lens: 22, att_titanium: 28, att_servo: 26, att_wire: 30 }, bonuses: { dmgPct: 0.16, crit: 5, bleedPct: 0.58 }, desc: '+16% Dmg, +5% Crit // Hits inflict stacking 3s Bleed totaling +58% bullet damage' },
             { id: 'bless_tempest', slot: 'blessing', slotLabel: 'Blessing', isBlessing: true, goldCost: 50000, name: 'Blessing of Infinite Cyclone', matRecipe: { att_lens: 18, att_titanium: 26, att_servo: 36, att_wire: 30 }, bonuses: { rofPct: 0.35, magPct: 0.65, reloadPct: 0.30, recoilMult: -0.35 }, desc: '+35% Fire Rate, +65% Mag, -30% Reload, -35% Recoil' },
-            { id: 'bless_void', slot: 'blessing', slotLabel: 'Blessing', isBlessing: true, goldCost: 50000, name: 'Blessing of Antimatter Breach', matRecipe: { att_lens: 32, att_titanium: 30, att_servo: 22, att_wire: 34 }, bonuses: { dmgPct: 0.32, pierceAll: true, explosiveRounds: true }, desc: '+32% Dmg, All Shots Pierce & Detonate in a 2.8m Sphere (45% Splash Dmg)' },
+            { id: 'bless_void', slot: 'blessing', slotLabel: 'Blessing', isBlessing: true, goldCost: 50000, name: 'Blessing of Antimatter Breach', matRecipe: { att_lens: 32, att_titanium: 30, att_servo: 22, att_wire: 34 }, bonuses: { dmgPct: 0.28, bounce10m: 0.65 }, desc: '+28% Dmg // Hits bounce to 1 nearby enemy within 10m for 65% bullet damage' },
             { id: 'bless_chronos', slot: 'blessing', slotLabel: 'Blessing', isBlessing: true, goldCost: 50000, name: 'Blessing of Chrono-Synapse', matRecipe: { att_lens: 26, att_titanium: 22, att_servo: 30, att_wire: 36 }, bonuses: { dmgPct: 0.25, cdrPct: 0.18, crit: 8, reloadPct: 0.25 }, desc: '+25% Dmg, +18% Tech CDR, +8% Crit, -25% Reload' }
         ];
 
@@ -14472,17 +14478,62 @@ const BOSS_INTERNAL_FILES = [
                 this.spawnFloatingText(this.player.pos, 'Self-Termination Subroutine: Running...', '#f43f5e', 'text-sm');
             },
 
+        runWithAbilityTracking(boss, fn) {
+            const prevBoss = this._currentAbilityBoss;
+            const l0 = this.bossLasers ? this.bossLasers.length : 0;
+            const e0 = this.bossCustomEffects ? this.bossCustomEffects.length : 0;
+            const t0 = this.telegraphs ? this.telegraphs.length : 0;
+            this._currentAbilityBoss = boss;
+            try {
+                return fn();
+            } finally {
+                this._currentAbilityBoss = prevBoss;
+                if (boss) {
+                    if (this.bossLasers) for (let i = l0; i < this.bossLasers.length; i++) this.bossLasers[i].sourceAbilityBoss = boss;
+                    if (this.bossCustomEffects) for (let i = e0; i < this.bossCustomEffects.length; i++) this.bossCustomEffects[i].sourceAbilityBoss = boss;
+                    if (this.telegraphs) for (let i = t0; i < this.telegraphs.length; i++) this.telegraphs[i].sourceAbilityBoss = boss;
+                }
+            }
+        },
+
+        isBossAbilityBusy(boss) {
+            if (!boss) return false;
+            if (boss.isAirborne || boss.inBlitzSequence || boss.isBulldozing || boss.isSuperJumping || boss.blitzState) return true;
+            if (boss.mortarCascade && boss.mortarCascade.remaining > 0) return true;
+            if (boss.shipwrightVortex || boss._omniMortarsActive || boss._meltdownChanneling) return true;
+            if (boss._activeLenses || boss._activeStarlet || boss._activeSwordVolley) return true;
+            if (boss._zephyrTrackRushTimer > 0 || boss._zephyrMirageState) return true;
+            if ((boss._activeAbilityTimers || 0) > 0) return true;
+            if (this.bossLasers && this.bossLasers.some(bl => bl && bl.sourceAbilityBoss === boss)) return true;
+            if (this.bossCustomEffects && this.bossCustomEffects.some(ef => ef && ef.sourceAbilityBoss === boss)) return true;
+            if (this.telegraphs && this.telegraphs.some(tl => tl && tl.sourceAbilityBoss === boss)) return true;
+            return false;
+        },
+
         trackBossTimer(fn, delayMs) {
             if (!this._bossActionTimers) this._bossActionTimers = new Set();
+            const ablBoss = this._currentAbilityBoss || null;
+            if (ablBoss) ablBoss._activeAbilityTimers = (ablBoss._activeAbilityTimers || 0) + 1;
             const id = setTimeout(() => {
                 if (this._bossActionTimers) this._bossActionTimers.delete(id);
-                fn();
+                if (ablBoss) ablBoss._activeAbilityTimers = Math.max(0, (ablBoss._activeAbilityTimers || 0) - 1);
+                if (ablBoss) this.runWithAbilityTracking(ablBoss, fn);
+                else fn();
             }, delayMs);
             this._bossActionTimers.add(id);
             return id;
         },
 
         clearBossActionTimers() {
+            this._currentAbilityBoss = null;
+            if (this.enemies) this.enemies.forEach(e => {
+                if (e) {
+                    e._activeAbilityTimers = 0;
+                    if (e._zephyrMirageState && typeof this.endZephyrMirageAbility === 'function') {
+                        this.endZephyrMirageAbility(e);
+                    }
+                }
+            });
             if (this._bossActionTimers) {
                 this._bossActionTimers.forEach(id => clearTimeout(id));
                 this._bossActionTimers.clear();
@@ -14711,6 +14762,11 @@ const BOSS_INTERNAL_FILES = [
             this.bonusJumpPads = [];
             this.bonusTurnstiles = [];
             this.bonusElectricFenceActive = false;
+            this.trainArenaWalls = [];
+            this.trainArenaFences = [];
+            this.trainPerimeterTrackGrp = null;
+            this.zephyrP3CutsceneActive = false;
+            this.zephyrP3CutsceneData = null;
             this.player.jumpPadArc = null;
             this.player.dashActiveTimer = 0;
             this.player.armedSkillSlot = null;
@@ -18056,12 +18112,15 @@ const BOSS_INTERNAL_FILES = [
             }
 
             // Outer Perimeter Containment Walls (X: ±32.5, Z: ±21.5)
+            this.trainArenaWalls = [];
+            this.trainArenaFences = [];
+            this.trainPerimeterTrackGrp = null;
             const wallMat = isGraveyard
                 ? new THREE.MeshStandardMaterial({ color: 0x64748b, map: TextureGen.getGraveyardBulkheadTexture(), roughness: 0.42, metalness: 0.76 })
                 : new THREE.MeshStandardMaterial({ color: bDef.wallColor || 0x64748b, roughness: 0.35, metalness: 0.78 });
             const fenceGlowMat = new THREE.MeshBasicMaterial({ color: isGraveyard ? 0x818cf8 : 0x38bdf8 });
             const fenceWarnMat = new THREE.MeshBasicMaterial({ color: isGraveyard ? 0x22d3ee : 0xfacc15 });
-            const addArenaWall = (x, z, w, d) => {
+            const addArenaWall = (x, z, w, d, isNorthCenter = false) => {
                 const wGrp = new THREE.Group();
                 const wCl = wallMat.clone(); wCl.transparent = true; wCl.opacity = 1.0;
                 const wMesh = new THREE.Mesh(new THREE.BoxGeometry(w, 5.2, d), wCl);
@@ -18070,18 +18129,27 @@ const BOSS_INTERNAL_FILES = [
                 const trim = new THREE.Mesh(new THREE.BoxGeometry(w, 0.24, d), trimCl);
                 trim.position.set(x, 5.15, z);
                 wGrp.add(wMesh, trim);
-                wGrp.userData = { isWallGroup: true, meshes: [wMesh, trim] };
+                wGrp.userData = { isWallGroup: true, isNorthCenter, meshes: [wMesh, trim] };
                 this.scene.add(wGrp);
                 this.worldMeshes.push(wGrp);
-                this.wallColliders.push({ minX: x - w * 0.5, maxX: x + w * 0.5, minZ: z - d * 0.5, maxZ: z + d * 0.5, minY: 0, maxY: 99, blocksSight: true, wallGroup: wGrp });
+                const col = { minX: x - w * 0.5, maxX: x + w * 0.5, minZ: z - d * 0.5, maxZ: z + d * 0.5, minY: 0, maxY: 99, blocksSight: true, wallGroup: wGrp, isBonusOuterWall: true };
+                this.wallColliders.push(col);
+                this.trainArenaWalls.push({ grp: wGrp, collider: col, isNorthCenter });
             };
-            addArenaWall(0, -21.5, 65, 1.0);
-            addArenaWall(0, 21.5, 65, 1.0);
-            addArenaWall(-32.5, 0, 1.0, 44);
-            addArenaWall(32.5, 0, 1.0, 44);
+            if (bDef.id === 'bonus_train') {
+                addArenaWall(-19.5, -21.5, 26, 1.0, false);
+                addArenaWall(0, -21.5, 13, 1.0, true);
+                addArenaWall(19.5, -21.5, 26, 1.0, false);
+            } else {
+                addArenaWall(0, -21.5, 65, 1.0, false);
+            }
+            addArenaWall(0, 21.5, 65, 1.0, false);
+            addArenaWall(-32.5, 0, 1.0, 44, false);
+            addArenaWall(32.5, 0, 1.0, 44, false);
 
             // Electrified Outer Perimeter Fence / Tractor-Barrier Rails (at X = ±31.0, Z = ±20.0)
             const addElectricFenceRun = (x, z, len, alongX) => {
+                const fGrp = new THREE.Group();
                 const postCount = Math.max(3, Math.round(len / 8));
                 for (let i = 0; i <= postCount; i++) {
                     const offset = -len * 0.5 + (i / postCount) * len;
@@ -18091,8 +18159,7 @@ const BOSS_INTERNAL_FILES = [
                     post.position.set(px, 1.3, pz);
                     const cap = new THREE.Mesh(new THREE.SphereGeometry(0.20, 8, 8), fenceGlowMat);
                     cap.position.set(px, 2.65, pz);
-                    this.scene.add(post, cap);
-                    this.worldMeshes.push(post, cap);
+                    fGrp.add(post, cap);
                 }
                 [0.9, 1.65, 2.35].forEach((ry, idx) => {
                     const rail = new THREE.Mesh(
@@ -18100,8 +18167,7 @@ const BOSS_INTERNAL_FILES = [
                         idx === 1 ? fenceWarnMat : fenceGlowMat
                     );
                     rail.position.set(x, ry, z);
-                    this.scene.add(rail);
-                    this.worldMeshes.push(rail);
+                    fGrp.add(rail);
                 });
                 const floorStrip = new THREE.Mesh(
                     new THREE.PlaneGeometry(alongX ? len : 1.3, alongX ? 1.3 : len),
@@ -18109,8 +18175,10 @@ const BOSS_INTERNAL_FILES = [
                 );
                 floorStrip.rotation.x = -Math.PI / 2;
                 floorStrip.position.set(x, 0.03, z);
-                this.scene.add(floorStrip);
-                this.worldMeshes.push(floorStrip);
+                fGrp.add(floorStrip);
+                this.scene.add(fGrp);
+                this.worldMeshes.push(fGrp);
+                this.trainArenaFences.push(fGrp);
             };
             addElectricFenceRun(0, -20.0, 62.0, true);
             addElectricFenceRun(0, 20.0, 62.0, true);
@@ -23594,13 +23662,14 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         headPodGrp.add(headPod, visorEye, capBrim);
                         animParts.heads.push(headPodGrp);
 
-                        // Rotating Drive Wheels & Pistons (6 wheels animated via animParts.rotors!)
+                        // Rotating Drive Wheels, Pistons & 6 Breakable Orange Shield Spheres (3 per side, 6 HP each)
+                        animParts.zephyrWheelSpheres = [];
                         [-1, 1].forEach(side => {
                             const pistonHousing = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.26, 2.35), chromeMat);
                             pistonHousing.position.set(side * 1.02, 0.45, 0.15);
                             bodyRig.add(pistonHousing);
                             animParts.pistons.push(pistonHousing);
-                            [-0.75, 0.1, 0.95].forEach(wz => {
+                            [-0.75, 0.1, 0.95].forEach((wz, wIdx) => {
                                 const wheelGrp = new THREE.Group();
                                 wheelGrp.position.set(side * 0.96, 0.36, wz);
                                 const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.16, 16), brassMat);
@@ -23610,6 +23679,56 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                                 wheelGrp.add(rim, hub);
                                 bodyRig.add(wheelGrp);
                                 animParts.rotors.push(wheelGrp);
+
+                                // Animated Textured Glowing Cylinder Shield + Target Halo + Individual On-Damage HP Bar
+                                if (!window._zephyrShieldTex) {
+                                    const cv = document.createElement('canvas');
+                                    cv.width = 64; cv.height = 64;
+                                    const ctx = cv.getContext('2d');
+                                    ctx.fillStyle = '#451a03';
+                                    ctx.fillRect(0, 0, 64, 64);
+                                    ctx.fillStyle = '#fb923c';
+                                    for (let sy = -64; sy < 128; sy += 16) {
+                                        ctx.beginPath();
+                                        ctx.moveTo(0, sy); ctx.lineTo(64, sy + 16);
+                                        ctx.lineTo(64, sy + 24); ctx.lineTo(0, sy + 8);
+                                        ctx.closePath(); ctx.fill();
+                                    }
+                                    ctx.fillStyle = '#fef08a';
+                                    ctx.fillRect(0, 28, 64, 8);
+                                    const t = new THREE.CanvasTexture(cv);
+                                    t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping;
+                                    window._zephyrShieldTex = t;
+                                }
+                                const shTex = window._zephyrShieldTex.clone();
+                                shTex.needsUpdate = true;
+                                shTex.wrapS = THREE.RepeatWrapping; shTex.wrapT = THREE.RepeatWrapping;
+                                const cylGrp = new THREE.Group();
+                                cylGrp.position.set(side * 1.18, 0.44, wz);
+                                const cylMat = new THREE.MeshBasicMaterial({ map: shTex, color: 0xf97316, transparent: true, opacity: 0.96 });
+                                const cylMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.58, 14), cylMat);
+                                const capMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+                                const topCap = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.04, 6, 14), capMat);
+                                topCap.rotation.x = Math.PI * 0.5; topCap.position.y = 0.27;
+                                const botCap = topCap.clone(); botCap.position.y = -0.27;
+                                const halo = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.045, 6, 16), new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.85 }));
+                                halo.rotation.x = Math.PI * 0.5;
+                                cylGrp.add(cylMesh, topCap, botCap, halo);
+
+                                // Individual HP Bar (hidden until this shield takes damage)
+                                const hpGrp = new THREE.Group();
+                                hpGrp.position.set(0, 0.62, 0);
+                                const hpBg = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.12), new THREE.MeshBasicMaterial({ color: 0x090d16, side: THREE.DoubleSide }));
+                                const hpFillGeo = new THREE.PlaneGeometry(0.66, 0.08);
+                                hpFillGeo.translate(0.33, 0, 0);
+                                const hpFill = new THREE.Mesh(hpFillGeo, new THREE.MeshBasicMaterial({ color: 0xf97316, side: THREE.DoubleSide }));
+                                hpFill.position.set(-0.33, 0, 0.01);
+                                hpGrp.add(hpBg, hpFill);
+                                hpGrp.visible = false;
+                                cylGrp.add(hpGrp);
+
+                                bodyRig.add(cylGrp);
+                                animParts.zephyrWheelSpheres.push({ mesh: cylGrp, cylMesh, halo, hpGrp, hpFill, mat: cylMat, tex: shTex, idx: animParts.zephyrWheelSpheres.length, wz, side });
                             });
 
                             // Articulated Twin Rotary Flak Cannon Arms + Shoulder Coal-Mortar Pods
@@ -24640,7 +24759,10 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 } else if (cfg.modelStyle === 'valkyrie_jet') {
                     hitRadius = 2.25;
                     hitboxCapsules = [{ ox: 0, oz: -0.25, rx: 3.4, rz: 1.5 }];
-                } else if (cfg.modelStyle === 'siegetank' || cfg.modelStyle === 'quad_behemoth' || cfg.modelStyle === 'locomotive_boss') {
+                } else if (cfg.modelStyle === 'locomotive_boss') {
+                    hitRadius = 3.15;
+                    hitboxCapsules = [{ ox: 0, oz: 0.45, rx: 2.05, rz: 3.65 }];
+                } else if (cfg.modelStyle === 'siegetank' || cfg.modelStyle === 'quad_behemoth') {
                     hitRadius = 2.75;
                     hitboxCapsules = [{ ox: 0, oz: 0, rx: 2.8, rz: 3.3 }];
                 } else if (cfg.modelStyle === 'solar_architect' || cfg.modelStyle === 'tensor_architect' || cfg.modelStyle === 'chrono_seraph') {
@@ -24754,6 +24876,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 type,
                 id: cfg.id || type,
                 modelStyle: cfg.modelStyle || '',
+                zephyrWheelSpheres: (cfg.behavior === 'conductor9' ? [6, 6, 6, 6, 6, 6] : null),
                 bossId: isBoss ? cfg.id : type,
                 name: isBoss ? cfg.name : (isMiniBoss ? `ENFORCER // ${cfg.name.toUpperCase()}` : `${isElite ? 'Elite ' : ''}${cfg.name}`),
                 level,
@@ -25440,7 +25563,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 const baseDmg = d.weaponBaseDmg;
                 const pellets = arch.pellets || 1;
                 const rangePenaltyMult = d.hasPointBlank ? 0.55 : 1.0;
-                const projRange = (arch.range || 16.0) * jokerRangeMult * rangePenaltyMult;
+                const projRange = (arch.range || 16.0) * jokerRangeMult * rangePenaltyMult * (d.rangeMult || 1.0);
                 const lastResortMult = isLastResortNova ? 3.5 : 1.0;
                 const shotDmg = Math.round(baseDmg * arch.dmgMult * lanceDmgMult * jokerDmgMult * lastResortMult * heatBonusMult);
                 const perPelletStun = (arch.stunChance || (lanceStage === 3 ? 0.6 : 0)) / Math.max(1, pellets);
@@ -25475,13 +25598,15 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         aoeBlastRadius: (i === 0 || !d.explosiveRounds) ? blastRad : 0,
                         jokerAoePct: blastPct,
                         ignoresWalls: Boolean(lanceIgnoreWalls || arch.singleShotBreech),
-                        forceCrit: forceShotCrit
+                        forceCrit: forceShotCrit,
+                        bounce10m: d.bounce10m || 0,
+                        bleedPct: d.bleedPct || 0
                     };
 
                     this.spawnProjectile(
                         muzzlePos.clone(),
                         dir,
-                        (arch.projSpeed || 36) + (lanceStage * 6) + (isJokerShot ? 18 : 0),
+                        ((arch.projSpeed || 36) + (lanceStage * 6) + (isJokerShot ? 18 : 0)) * (d.projSpdMult || 1.0),
                         shotDmg,
                         true,
                         projColor,
@@ -25523,6 +25648,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
             damageEnemy(en, rawDmg, canLeech = true, isAbility = false, isSharedTetherEcho = false, forceCrit = false, canProcAmmoRefund = true) {
               if (!en || this.isDefeatPending || en.isDying) return;
               if (this.zed2DefeatCutsceneActive && en && en.isZed2Boss) return;
+              if (this.zephyrP3CutsceneActive && en && en.behavior === 'conductor9') return;
                 const d = this.getDerivedStats();
                 const camoRank = this.state.skills.activeCamo || 0;
                 const hasStealthAmbush = this.player.stealthTimer > 0;
@@ -25611,11 +25737,8 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         this.triggerValkyrieMeltdown(en);
                     }
                 }
-                if (en.behavior === 'conductor9' && en.isBoss && en.hp > 0 && (en.hp / Math.max(1, en.maxHp)) < 0.30 && !en.brakesSnappedThisPhase) {
-                    en.brakesSnappedThisPhase = true;
-                    AudioEngine.sfx('shieldBreak');
-                    this.spawnBurstParticles(en.pos.clone().setY(1.4), 0xef4444, 28);
-                    this.spawnFloatingText(en.pos, '🔥 BRAKES SNAPPED! (+22% SPD, RUNAWAY CHARGE)', '#f97316', 'text-sm', true);
+                if (en.behavior === 'conductor9' && en.isBoss) {
+                    if (!Array.isArray(en.zephyrWheelSpheres)) en.zephyrWheelSpheres = [6, 6, 6, 6, 6, 6];
                 }
                 if ((en.hitReactCd || 0) <= 0) {
                     const reactDur = isCrit ? 0.22 : 0.16;
@@ -25627,6 +25750,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 if (this.runStats && !en.isDummy) {
                     this.runStats.damageDealt += finalDmg;
                 }
+                this._lastDealtDmg = finalDmg;
                 AudioEngine.sfx(isCrit ? 'crit' : 'hit');
                 if (isCrit) this.screenShake = Math.max(this.screenShake, 0.15);
 
@@ -25980,7 +26104,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
                 const calcLife = Math.max(0.14, Math.min(3.2, maxRange / Math.max(1, speed)));
 
-                this.projectiles.push({
+                const proj = {
                     mesh,
                     tetherLine,
                     pos: mesh.position,
@@ -26001,14 +26125,17 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     isHarpoonProj,
                     life: calcLife,
                     hitSet: new Set()
-                });
+                };
+                this.projectiles.push(proj);
+                return proj;
             },
 
 
             getWeaponAttachmentBonuses(wItem) {
                 const totals = {
                     dmgPct: 0, crit: 0, recoilMult: 0, spreadMult: 0, magPct: 0, reloadPct: 0, rofPct: 0,
-                    critMultAdd: 0, leechPct: 0, cdrPct: 0, pierceAll: false, explosiveRounds: false,
+                    critMultAdd: 0, leechPct: 0, cdrPct: 0, rangePct: 0, projSpdPct: 0,
+                    pierceAll: false, explosiveRounds: false, adsFovGrant: false, bounce10m: 0, bleedPct: 0,
                     neoMult: 1.0
                 };
                 const w = wItem !== undefined ? wItem : this.getActiveWeaponItem();
@@ -26016,7 +26143,8 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 if (w.attachments) {
                     Object.values(w.attachments).forEach(modId => {
                         if (!modId) return;
-                        const mod = ATTACHMENT_CATALOG.find(a => a.id === modId);
+                        const resolvedId = modId === 'bless_vampire' ? 'bless_hemorrhage' : modId;
+                        const mod = ATTACHMENT_CATALOG.find(a => a.id === resolvedId);
                         if (mod && mod.bonuses) {
                             totals.dmgPct += mod.bonuses.dmgPct || 0;
                             totals.crit += mod.bonuses.crit || 0;
@@ -26028,8 +26156,13 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                             totals.critMultAdd += mod.bonuses.critMultAdd || 0;
                             totals.leechPct += mod.bonuses.leechPct || 0;
                             totals.cdrPct += mod.bonuses.cdrPct || 0;
+                            totals.rangePct += mod.bonuses.rangePct || 0;
+                            totals.projSpdPct += mod.bonuses.projSpdPct || 0;
+                            totals.bounce10m = Math.max(totals.bounce10m, mod.bonuses.bounce10m || 0);
+                            totals.bleedPct += mod.bonuses.bleedPct || 0;
                             if (mod.bonuses.pierceAll) totals.pierceAll = true;
                             if (mod.bonuses.explosiveRounds) totals.explosiveRounds = true;
+                            if (mod.bonuses.adsFovGrant) totals.adsFovGrant = true;
                         }
                     });
                 }
@@ -26371,6 +26504,8 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     maxStamina, staminaRegen, maxBeltPots, stimPotencyMult, scavMult,
                     gearDashCostRed, cardClubsEnCostMult, isSecondarySlot,
                     pierceAll: att.pierceAll, explosiveRounds: att.explosiveRounds,
+                    rangeMult: 1 + (att.rangePct || 0), projSpdMult: 1 + (att.projSpdPct || 0),
+                    adsFovGrant: Boolean(att.adsFovGrant), bounce10m: att.bounce10m || 0, bleedPct: att.bleedPct || 0,
                     shieldDelayRed, shieldRechargeRateMult,
                     hasSynapticBus, hasPassiveBus, hasOmegaCortex,
                     hasHemorrhagePump, hasAegisGlass, hasMetabolicLock, hasAkimboLink,
@@ -26430,7 +26565,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 const rateLabel = arch.isMinigun ? `3.6→12.5 RPS` : (rps >= 1.0 ? `${rps} RPS` : `${effCd.toFixed(2)}s/shot`);
                 const mag = arch.singleShotBreech ? 1 : Math.max(1, Math.round((arch.magSize || 18) * (1 + att.magPct + supMag) * secMagMult));
                 const rld = Math.max((arch.reloadTime || 2.6) * 0.48, +((arch.reloadTime || 2.6) / (1 + (Math.min(0.22, extraDex * 0.0025) + att.reloadPct + huntReload + gearReloadAdd) * 0.70)).toFixed(2));
-                const effRange = +((arch.range || 15.0) * (d.hasPointBlank ? 0.55 : 1.0)).toFixed(1);
+                const effRange = +((arch.range || 15.0) * (d.hasPointBlank ? 0.55 : 1.0) * (1 + (att.rangePct || 0))).toFixed(1);
                 const dps = Math.round(((totalShotDmg + stickyBonus) * rps));
 
                 return {
@@ -29727,15 +29862,51 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
             let extraJitterX = 0;
             if (style === 'locomotive_boss') {
-                const brokenShake = Boolean(en.brakesSnappedThisPhase);
+                const brokenCnt = (typeof this.getZephyrBrokenCount === 'function') ? this.getZephyrBrokenCount(en) : 0;
+                const wobbleFrac = brokenCnt >= 6 ? 1.0 : brokenCnt * 0.10;
                 const shT = performance.now() * 0.001;
+                if (ap.zephyrWheelSpheres && Array.isArray(en.zephyrWheelSpheres)) {
+                    const rigQuatInv = en.mesh ? en.mesh.quaternion.clone().invert() : null;
+                    ap.zephyrWheelSpheres.forEach((sph, idx) => {
+                        const hpLeft = en.zephyrWheelSpheres[idx] || 0;
+                        sph.mesh.visible = hpLeft > 0;
+                        if (hpLeft > 0) {
+                            const pulse = 0.94 + 0.14 * Math.sin(shT * 7.5 + idx * 1.1);
+                            if (sph.cylMesh) {
+                                sph.cylMesh.scale.set(pulse, 1.0, pulse);
+                                sph.cylMesh.rotation.y += dt * 1.8 * (sph.side || 1);
+                            } else {
+                                sph.mesh.scale.setScalar(pulse);
+                            }
+                            if (sph.halo) sph.halo.rotation.z += dt * 4.2;
+                            if (sph.tex) sph.tex.offset.y = (sph.tex.offset.y + dt * 1.35) % 1;
+                            if (sph.mat) {
+                                sph.mat.color.setHex(hpLeft <= 2 ? 0xef4444 : (hpLeft <= 4 ? 0xfb923c : 0xf97316));
+                            }
+                            if (sph.hpGrp) {
+                                sph.hpGrp.visible = hpLeft < 6;
+                                if (sph.hpGrp.visible) {
+                                    if (sph.hpFill) {
+                                        sph.hpFill.scale.x = Math.max(0.01, hpLeft / 6);
+                                        sph.hpFill.material.color.setHex(hpLeft <= 2 ? 0xef4444 : (hpLeft <= 4 ? 0xfb923c : 0xfacc15));
+                                    }
+                                    if (this.camera && rigQuatInv) {
+                                        sph.hpGrp.quaternion.copy(rigQuatInv).multiply(this.camera.quaternion);
+                                    }
+                                }
+                            }
+                        } else if (sph.hpGrp) {
+                            sph.hpGrp.visible = false;
+                        }
+                    });
+                }
                 rigBaseY = (isMovingNow ? Math.abs(Math.sin(wc * 2.6)) * ((en.isBulldozing || en.blitzState) ? 0.075 : 0.036) : 0)
-                    + (brokenShake ? Math.abs(Math.sin(shT * 30)) * 0.06 : 0) + phaseP * 0.45;
+                    + wobbleFrac * Math.abs(Math.sin(shT * 30)) * 0.06 + phaseP * 0.45;
                 rigPitch = ((en.isBulldozing || en.blitzState) ? 0.09 : 0.01) - hitP * 0.05 - phaseP * 0.12 + atkP * 0.10
-                    + (brokenShake ? Math.sin(shT * 26) * 0.055 : 0);
-                if (brokenShake) {
-                    rigRoll += Math.sin(shT * 34) * 0.065;
-                    extraJitterX = Math.sin(shT * 38) * 0.075;
+                    + wobbleFrac * Math.sin(shT * 26) * 0.055;
+                if (wobbleFrac > 0) {
+                    rigRoll += wobbleFrac * Math.sin(shT * 34) * 0.065;
+                    extraJitterX = wobbleFrac * Math.sin(shT * 38) * 0.075;
                 }
             } else if (style === 'cyber_ninja') {
                 rigBaseY = (isMovingNow ? -0.05 : 0) + atkP * 0.16 + phaseP * 0.55;
@@ -31997,6 +32168,707 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 }, 1200);
             },
 
+            // ---- IRON ZEPHYR PHASE 3: PERIMETER TRACK & CUTSCENE ENGINE ----
+            sampleZephyrTrack(u) {
+                const W = 29.2, H = 18.2, R = 4.5;
+                const sx = W - R, sz = H - R;
+                const arc = 0.5 * Math.PI * R;
+                const totalLen = 4 * sx + 4 * sz + 4 * arc;
+                const uu = ((u % 1) + 1) % 1;
+                let s = uu * totalLen;
+                let x = 0, z = -H, tx = 1, tz = 0;
+
+                if (s < sx) {
+                    x = s; z = -H; tx = 1; tz = 0;
+                } else if ((s -= sx) < arc) {
+                    const a = -Math.PI / 2 + s / R;
+                    x = sx + R * Math.cos(a); z = -sz + R * Math.sin(a);
+                    tx = -Math.sin(a); tz = Math.cos(a);
+                } else if ((s -= arc) < 2 * sz) {
+                    x = W; z = -sz + s; tx = 0; tz = 1;
+                } else if ((s -= 2 * sz) < arc) {
+                    const a = s / R;
+                    x = sx + R * Math.cos(a); z = sz + R * Math.sin(a);
+                    tx = -Math.sin(a); tz = Math.cos(a);
+                } else if ((s -= arc) < 2 * sx) {
+                    x = sx - s; z = H; tx = -1; tz = 0;
+                } else if ((s -= 2 * sx) < arc) {
+                    const a = Math.PI / 2 + s / R;
+                    x = -sx + R * Math.cos(a); z = sz + R * Math.sin(a);
+                    tx = -Math.sin(a); tz = Math.cos(a);
+                } else if ((s -= arc) < 2 * sz) {
+                    x = -W; z = sz - s; tx = 0; tz = -1;
+                } else if ((s -= 2 * sz) < arc) {
+                    const a = Math.PI + s / R;
+                    x = -sx + R * Math.cos(a); z = -sz + R * Math.sin(a);
+                    tx = -Math.sin(a); tz = Math.cos(a);
+                } else {
+                    s -= arc;
+                    x = -sx + s; z = -H; tx = 1; tz = 0;
+                }
+                return { x, z, tx, tz, yaw: Math.atan2(tx, tz), totalLen };
+            },
+
+            buildTrainPerimeterTracks() {
+                if (this.trainPerimeterTrackGrp) return this.trainPerimeterTrackGrp;
+                const grp = new THREE.Group();
+                const metalMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9, roughness: 0.25 });
+                const tieMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.72, roughness: 0.55 });
+                const glowMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
+                const N = 128;
+                const pts = [];
+                for (let i = 0; i < N; i++) pts.push(this.sampleZephyrTrack(i / N));
+
+                for (let i = 0; i < N; i++) {
+                    const p0 = pts[i];
+                    const p1 = pts[(i + 1) % N];
+                    const mx = (p0.x + p1.x) * 0.5;
+                    const mz = (p0.z + p1.z) * 0.5;
+                    const dx = p1.x - p0.x, dz = p1.z - p0.z;
+                    const segLen = Math.hypot(dx, dz) + 0.08;
+                    const yaw = Math.atan2(dx, dz);
+
+                    // Steel rail bed
+                    const bed = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.14, segLen), tieMat);
+                    bed.position.set(mx, 0.07, mz);
+                    bed.rotation.y = yaw;
+                    grp.add(bed);
+
+                    // Twin outer steel rails + glowing inner power rail
+                    const nx = Math.cos(yaw), nz = -Math.sin(yaw);
+                    [-1.08, 1.08].forEach(lat => {
+                        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, segLen), metalMat);
+                        rail.position.set(mx + nx * lat, 0.19, mz + nz * lat);
+                        rail.rotation.y = yaw;
+                        grp.add(rail);
+                    });
+                    const magRail = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.10, segLen), glowMat);
+                    magRail.position.set(mx, 0.15, mz);
+                    magRail.rotation.y = yaw;
+                    grp.add(magRail);
+
+                    // Sleeper crossties
+                    const tie = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.09, 0.34), tieMat);
+                    tie.position.set(p0.x, 0.13, p0.z);
+                    tie.rotation.y = Math.atan2(p0.tx, p0.tz);
+                    grp.add(tie);
+                }
+
+                grp.position.y = -1.4;
+                this.scene.add(grp);
+                this.worldMeshes.push(grp);
+                this.trainPerimeterTrackGrp = grp;
+                return grp;
+            },
+
+            startZephyrPhase3Cutscene(en) {
+                if (!en || this.zephyrP3CutsceneActive || en.zephyrOnTrack) return;
+                this.zephyrP3CutsceneActive = true;
+                en.blitzState = null;
+                en.mortarCascade = null;
+                en.isPistonCharging = false;
+                en._zephyrTrackRushTimer = 0;
+                this.endZephyrMirageAbility(en);
+                this.clearBossActionTimers(en);
+                this.clearActiveBossAttackVfx(en);
+                this.player.dashActiveTimer = 0;
+
+                const oldBanner = document.getElementById('cutscene-overlay-banner');
+                if (oldBanner) oldBanner.remove();
+                const banner = document.createElement('div');
+                banner.id = 'cutscene-overlay-banner';
+                banner.className = 'fixed inset-0 z-40 pointer-events-none flex flex-col justify-between';
+                banner.innerHTML = `
+                    <div class="w-full h-14 bg-black/95 border-b border-amber-500 flex items-center justify-between px-6 pointer-events-auto">
+                        <span class="font-cinzel text-[11px] font-bold tracking-[0.28em] text-amber-400 animate-pulse">
+                            ▶ OVERDRIVE PROTOCOL // PHASE III BREACH
+                        </span>
+                        <button onclick="Game.finishZephyrP3Cutscene()" class="arpg-btn px-3 py-1 text-[10px] text-amber-300 border-amber-500">
+                            SKIP CUTSCENE
+                        </button>
+                    </div>
+                    <div class="w-full h-22 py-2.5 bg-black/95 border-t border-amber-500 flex flex-col items-center justify-center px-6 text-center">
+                        <div class="font-cinzel font-black text-base sm:text-xl text-white tracking-widest">CONDUCTOR-9 // IRON ZEPHYR</div>
+                        <div id="cutscene-live-sub" class="font-cinzel font-bold text-xs sm:text-sm text-amber-300 tracking-wider mt-1">Disengaging arena limiters...</div>
+                    </div>
+                `;
+                document.body.appendChild(banner);
+                AudioEngine.sfx('bossRoar');
+
+                this.zephyrP3CutsceneData = {
+                    en,
+                    elapsed: 0,
+                    startPos: en.pos.clone(),
+                    startYaw: en.mesh ? en.mesh.rotation.y : 0,
+                    wallShattered: false,
+                    arenaShifted: false,
+                    landed: false
+                };
+            },
+
+            updateZephyrPhase3Cutscene(dt) {
+                const cd = this.zephyrP3CutsceneData;
+                if (!cd || !cd.en) return;
+                const en = cd.en;
+                cd.elapsed += dt;
+                const t = cd.elapsed;
+                const subEl = document.getElementById('cutscene-live-sub');
+
+                if (t < 1.20) {
+                    if (subEl) subEl.textContent = 'Full throttle north — containment limiters offline!';
+                    const p = Math.min(1, t / 1.20);
+                    en.pos.lerpVectors(cd.startPos, new THREE.Vector3(0, 0, -9.0), p);
+                    // Face North (-Z -> yaw = Math.PI)
+                    const diff = Math.atan2(Math.sin(Math.PI - cd.startYaw), Math.cos(Math.PI - cd.startYaw));
+                    en.zephyrYaw = cd.startYaw + diff * Math.min(1, p * 1.4);
+                    if (en.mesh) {
+                        en.mesh.position.copy(en.pos);
+                        en.mesh.rotation.y = en.zephyrYaw;
+                    }
+                    if (Math.random() < 0.7) {
+                        this.spawnBurstParticles(en.pos.clone().setY(2.6), 0xf97316, 4);
+                    }
+                    this.camera.position.lerp(new THREE.Vector3(11.0, 7.2, 6.0), 6 * dt);
+                    this.camera.lookAt(en.pos.x, 1.5, en.pos.z);
+                } else if (t < 2.50) {
+                    if (subEl) subEl.textContent = 'NORTH BULKHEAD BREACHED — OFF-GRID DEPARTURE!';
+                    en.zephyrYaw = Math.PI;
+                    en.pos.x = 0;
+                    en.pos.z -= 38.0 * dt;
+                    if (en.mesh) {
+                        en.mesh.position.copy(en.pos);
+                        en.mesh.rotation.y = Math.PI;
+                    }
+                    if (!cd.wallShattered && en.pos.z <= -19.5) {
+                        cd.wallShattered = true;
+                        AudioEngine.sfx('explosion');
+                        AudioEngine.sfx('trainZoom');
+                        this.screenShake = 0.7;
+                        this.spawnSphereExplosionVisual(new THREE.Vector3(0, 1.8, -21.5), 6.5, 0xf97316);
+                        this.spawnBurstParticles(new THREE.Vector3(0, 2.2, -21.5), 0x94a3b8, 36);
+                        (this.trainArenaWalls || []).forEach(w => {
+                            if (w.isNorthCenter && w.grp) {
+                                w.grp.visible = false;
+                                const wi = this.worldMeshes.indexOf(w.grp);
+                                if (wi !== -1) this.worldMeshes.splice(wi, 1);
+                            }
+                        });
+                    }
+                    if (Math.random() < 0.85) this.spawnBurstParticles(en.pos.clone().setY(2.4), 0xf97316, 5);
+                    this.camera.position.lerp(new THREE.Vector3(8.5, 9.5, -6.0), 5 * dt);
+                    this.camera.lookAt(0, 1.6, Math.max(-45, en.pos.z));
+                } else if (t < 4.60) {
+                    if (subEl) subEl.textContent = 'Lowering perimeter walls — Deploying Overdrive Perimeter Rails...';
+                    if (!cd.arenaShifted) {
+                        cd.arenaShifted = true;
+                        this.bonusElectricFenceActive = false;
+                        this.wallColliders = this.wallColliders.filter(c => !c.isBonusOuterWall);
+                        this.customArenaBounds = { minX: -26.4, maxX: 26.4, minZ: -15.4, maxZ: 15.4 };
+                        this.player.pos.x = Math.max(-25.8, Math.min(25.8, this.player.pos.x));
+                        this.player.pos.z = Math.max(-14.8, Math.min(14.8, this.player.pos.z));
+                        if (this.player.mesh) this.player.mesh.position.copy(this.player.pos);
+                        this.buildTrainPerimeterTracks();
+                        AudioEngine.sfx('forcefield');
+                    }
+                    const p = Math.min(1, (t - 2.50) / 2.10);
+                    (this.trainArenaWalls || []).forEach(w => {
+                        if (!w.isNorthCenter && w.grp) {
+                            w.grp.position.y = -5.8 * p;
+                            if (p >= 0.99) w.grp.visible = false;
+                        }
+                    });
+                    (this.trainArenaFences || []).forEach(fGrp => {
+                        fGrp.position.y = -3.2 * p;
+                        if (p >= 0.99) fGrp.visible = false;
+                    });
+                    if (this.trainPerimeterTrackGrp) {
+                        this.trainPerimeterTrackGrp.position.y = -1.4 * (1 - p);
+                    }
+                    this.camera.position.lerp(new THREE.Vector3(0, 31.0, 34.0), 4.5 * dt);
+                    this.camera.lookAt(0, 0, 0);
+                } else if (t < 6.20) {
+                    if (subEl) subEl.textContent = 'IRON ZEPHYR INCOMING — PERIMETER OVERDRIVE LOCKED!';
+                    const p = Math.min(1, (t - 4.60) / 1.15);
+                    const dropY = 30.0 * Math.pow(1 - p, 2);
+                    const northPt = this.sampleZephyrTrack(0);
+                    en.pos.set(northPt.x, dropY, northPt.z);
+                    en.zephyrYaw = northPt.yaw;
+                    if (en.mesh) {
+                        en.mesh.position.copy(en.pos);
+                        en.mesh.rotation.y = en.zephyrYaw;
+                    }
+                    if (p >= 1.0 && !cd.landed) {
+                        cd.landed = true;
+                        AudioEngine.sfx('explosion');
+                        this.screenShake = 0.65;
+                        this.spawnSphereExplosionVisual(new THREE.Vector3(northPt.x, 0.2, northPt.z), 5.6, 0xf97316);
+                        this.spawnBurstParticles(new THREE.Vector3(northPt.x, 0.4, northPt.z), 0xfacc15, 28);
+                    }
+                    this.camera.position.lerp(new THREE.Vector3(0, 26.0, 14.0), 5.5 * dt);
+                    this.camera.lookAt(0, 1.0, -8.0);
+                } else {
+                    this.finishZephyrP3Cutscene();
+                }
+            },
+
+            finishZephyrP3Cutscene() {
+                if (!this.zephyrP3CutsceneActive) return;
+                const cd = this.zephyrP3CutsceneData;
+                const en = cd && cd.en ? cd.en : this.activeBoss;
+                this.zephyrP3CutsceneActive = false;
+                this.zephyrP3CutsceneData = null;
+
+                const banner = document.getElementById('cutscene-overlay-banner');
+                if (banner) banner.remove();
+
+                // Ensure walls & fences retracted, North center shattered, outer colliders removed, tracks flush at Y=0
+                this.bonusElectricFenceActive = false;
+                this.wallColliders = this.wallColliders.filter(c => !c.isBonusOuterWall);
+                (this.trainArenaWalls || []).forEach(w => {
+                    if (w.grp) {
+                        w.grp.visible = false;
+                        w.grp.position.y = -5.8;
+                    }
+                });
+                (this.trainArenaFences || []).forEach(fGrp => {
+                    fGrp.visible = false;
+                    fGrp.position.y = -3.2;
+                });
+                this.customArenaBounds = { minX: -26.4, maxX: 26.4, minZ: -15.4, maxZ: 15.4 };
+                this.player.pos.x = Math.max(-25.8, Math.min(25.8, this.player.pos.x));
+                this.player.pos.z = Math.max(-14.8, Math.min(14.8, this.player.pos.z));
+                if (this.player.mesh) this.player.mesh.position.copy(this.player.pos);
+
+                const trackGrp = this.buildTrainPerimeterTracks();
+                if (trackGrp) trackGrp.position.y = 0;
+
+                if (en && en.behavior === 'conductor9') {
+                    const northPt = this.sampleZephyrTrack(0);
+                    en.zephyrTrackU = 0;
+                    en.zephyrOnTrack = true;
+                    en.pos.set(northPt.x, 0, northPt.z);
+                    en.zephyrYaw = northPt.yaw;
+                    if (en.mesh) {
+                        en.mesh.visible = true;
+                        en.mesh.position.copy(en.pos);
+                        en.mesh.rotation.y = en.zephyrYaw;
+                    }
+                    en.specialTimer = 2.6;
+                    en.attackTimer = 0.85;
+                    en.zephyrP3BasicMode = 0;
+                    en.zephyrP3BombStreak = 0;
+                    en.zephyrP3Rapid = null;
+                    en.zephyrP3LaserBurst = null;
+                    en.zephyrP3Barage = null;
+                    en._zephyrTrackRushTimer = 0;
+                    this.endZephyrMirageAbility(en);
+                    UI.announce('PHASE III: PERIMETER OVERDRIVE', 'Iron Zephyr seized the outer magnetic rails!');
+                }
+            },
+
+            spawnZephyrArcBomb(en, tx, tz, bombDmg, radius = 3.6, flightDur = 1.05) {
+                const startPos = en.pos.clone().add(new THREE.Vector3(0, 2.5, 0));
+                const endPos = new THREE.Vector3(tx, 0.25, tz);
+                const tg = this.spawnTelegraph(tx, tz, radius, flightDur, bombDmg, () => {
+                    if (this.isDefeatPending || this.mode !== 'dungeon') return;
+                    this.spawnSphereExplosionVisual(new THREE.Vector3(tx, 0, tz), radius, 0xf97316);
+                    AudioEngine.sfx('explosion');
+                    this.spawnLingeringHazardPool(tx, tz, Math.max(2.4, radius * 0.72), 2.5, Math.round(en.dmg * 0.22), 0xf97316, false, 0);
+                });
+                if (tg && en) tg.sourceBoss = en;
+                const bombMesh = new THREE.Group();
+                const shell = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.42, 10, 10),
+                    new THREE.MeshBasicMaterial({ color: 0xf97316 })
+                );
+                const core = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.24, 8, 8),
+                    new THREE.MeshBasicMaterial({ color: 0xfef08a })
+                );
+                bombMesh.add(shell, core);
+                bombMesh.position.copy(startPos);
+                this.scene.add(bombMesh);
+                if (!this.bossCustomEffects) this.bossCustomEffects = [];
+                let el = 0;
+                this.bossCustomEffects.push({
+                    mesh: bombMesh,
+                    life: flightDur,
+                    sourceBoss: en,
+                    update: (dt) => {
+                        el += dt;
+                        const p = Math.min(1, el / flightDur);
+                        bombMesh.position.lerpVectors(startPos, endPos, p);
+                        bombMesh.position.y += Math.sin(p * Math.PI) * 7.8;
+                        bombMesh.rotation.x += dt * 9;
+                        bombMesh.rotation.z += dt * 7;
+                        return p < 1;
+                    }
+                });
+            },
+
+            endZephyrMirageAbility(en) {
+                if (!en || !en._zephyrMirageState) return;
+                const mir = en._zephyrMirageState;
+                en._zephyrMirageState = null;
+                if (Array.isArray(mir.clones)) {
+                    let survivorU = null;
+                    mir.clones.forEach(cl => {
+                        if (cl && cl.alive) survivorU = cl.trackU;
+                        if (cl && cl.mesh) this.scene.remove(cl.mesh);
+                    });
+                    if (survivorU !== null) en.zephyrTrackU = survivorU;
+                }
+                if (mir.laserMesh) this.scene.remove(mir.laserMesh);
+                if (mir.warnLine) this.scene.remove(mir.warnLine);
+                if (Array.isArray(mir.laserMeshes)) mir.laserMeshes.forEach(m => { if (m) this.scene.remove(m); });
+                if (Array.isArray(mir.warnLines)) mir.warnLines.forEach(m => { if (m) this.scene.remove(m); });
+                if (en.mesh) {
+                    const pt = this.sampleZephyrTrack(en.zephyrTrackU || 0);
+                    en.pos.set(pt.x, 0, pt.z);
+                    en.zephyrYaw = pt.yaw;
+                    en.mesh.position.copy(en.pos);
+                    en.mesh.rotation.y = pt.yaw;
+                    en.mesh.visible = true;
+                }
+            },
+
+            updateZephyrPhase3AI(en, dt) {
+                if (!en || en.hp <= 0 || en.isDying) {
+                    this.endZephyrMirageAbility(en);
+                    return;
+                }
+                const zBroken = this.getZephyrBrokenCount(en);
+                const baseTrackSpd = 18.5 * Math.max(0.76, 1 - zBroken * 0.04); // Only wheel-sphere slow + wobble apply in P3!
+
+                // Handle Active 5-Mirage Relay Ability (10s total)
+                if (en._zephyrMirageState) {
+                    const mir = en._zephyrMirageState;
+                    mir.elapsed += dt;
+                    mir.tickDmgTimer = Math.max(0, (mir.tickDmgTimer || 0) - dt);
+
+                    if (!mir.deployed) {
+                        // Phase A: Gradual 10.0s acceleration up to 900 m/s before splitting into 5 full-scale clones
+                        const rampDur = 10.0;
+                        const rampP = Math.min(1, mir.elapsed / rampDur);
+                        const accelSpd = baseTrackSpd + (900.0 - baseTrackSpd) * Math.pow(rampP, 2.2);
+                        const pt0 = this.sampleZephyrTrack(en.zephyrTrackU || 0);
+                        en.zephyrTrackU = ((en.zephyrTrackU || 0) + (accelSpd * dt) / pt0.totalLen) % 1;
+                        const pt = this.sampleZephyrTrack(en.zephyrTrackU);
+                        en.pos.set(pt.x, 0, pt.z);
+                        en.zephyrYaw = pt.yaw;
+                        if (en.mesh) { en.mesh.position.copy(en.pos); en.mesh.rotation.y = pt.yaw; }
+                        this.spawnBurstParticles(en.pos.clone().setY(1.2), rampP > 0.6 ? 0xfacc15 : 0xf97316, rampP > 0.6 ? 6 : 3);
+
+                        if (mir.elapsed >= rampDur) {
+                            mir.deployed = true;
+                            if (en.mesh) en.mesh.visible = false;
+                            const bossCfg = BONUS_LEVELS[0].boss;
+                            for (let k = 0; k < 5; k++) {
+                                const cU = ((en.zephyrTrackU || 0) + k * 0.20) % 1;
+                                const cPt = this.sampleZephyrTrack(cU);
+                                const cRig = this.buildCustomEnemyMesh(bossCfg, true, false, 'conductor9', false);
+                                const cMesh = new THREE.Group();
+                                if (en.mesh) cMesh.scale.copy(en.mesh.scale);
+                                cMesh.add(cRig);
+                                cMesh.position.set(cPt.x, 0, cPt.z);
+                                cMesh.rotation.y = cPt.yaw;
+                                const ap = cRig.userData && cRig.userData.animParts;
+                                if (ap && ap.zephyrWheelSpheres && Array.isArray(en.zephyrWheelSpheres)) {
+                                    ap.zephyrWheelSpheres.forEach((sph, si) => {
+                                        sph.mesh.visible = (en.zephyrWheelSpheres[si] || 0) > 0;
+                                        if (sph.hpGrp) sph.hpGrp.visible = false;
+                                    });
+                                }
+                                this.scene.add(cMesh);
+                                mir.clones.push({
+                                    trackU: cU,
+                                    pos: new THREE.Vector3(cPt.x, 0, cPt.z),
+                                    mesh: cMesh,
+                                    bodyRig: cRig,
+                                    alive: true,
+                                    wobbleTimer: 0
+                                });
+                            }
+                            UI.announce('PERIMETER MIRAGE RELAY!', 'Destroy 4 of the 5 Zephyr clones to disrupt the circuit!');
+                        }
+                        return;
+                    }
+
+                    // Deployed: Drive all living solid clones at normal track speed for 10s total post-split
+                    const deployedElapsed = mir.elapsed - 10.0;
+                    const alive = mir.clones.filter(c => c && c.alive);
+                    if (alive.length <= 1 || deployedElapsed >= 10.0) {
+                        this.endZephyrMirageAbility(en);
+                        return;
+                    }
+                    const refPt = this.sampleZephyrTrack(0);
+                    mir.clones.forEach(cl => {
+                        if (!cl || !cl.alive) return;
+                        cl.trackU = (cl.trackU + (baseTrackSpd * dt) / refPt.totalLen) % 1;
+                        const cpt = this.sampleZephyrTrack(cl.trackU);
+                        cl.pos.set(cpt.x, 0, cpt.z);
+                        cl.mesh.position.copy(cl.pos);
+                        cl.mesh.rotation.y = cpt.yaw;
+                        const cAp = cl.bodyRig?.userData?.animParts;
+                        if (cAp && cAp.zephyrWheelSpheres) {
+                            cAp.zephyrWheelSpheres.forEach(sph => {
+                                if (sph.halo) sph.halo.rotation.z += dt * 4.2;
+                                if (sph.cylMesh) sph.cylMesh.rotation.y += dt * 1.8 * (sph.side || 1);
+                            });
+                        }
+                        if (cl.wobbleTimer > 0) {
+                            cl.wobbleTimer = Math.max(0, cl.wobbleTimer - dt);
+                            const sh = performance.now() * 0.035;
+                            cl.bodyRig.rotation.z = Math.sin(sh) * 0.14;
+                            cl.bodyRig.rotation.x = Math.cos(sh * 0.8) * 0.09;
+                            if (Math.random() < 0.35) this.spawnBurstParticles(cl.pos.clone().setY(2.7), 0x94a3b8, 2);
+                        } else {
+                            cl.bodyRig.rotation.z = 0;
+                            cl.bodyRig.rotation.x = 0;
+                        }
+                        if (cl.pos.distanceTo(this.player.pos) <= 3.3 && (this.player.contactDmgTimer || 0) <= 0) {
+                            this.player.contactDmgTimer = 0.50;
+                            this.damagePlayer(Math.round(en.dmg * 0.95), cl.pos);
+                        }
+                    });
+                    en.pos.copy(alive[0].pos);
+                    en.zephyrTrackU = alive[0].trackU;
+
+                    // Every 2s post-split connect random mirages by laser for 1s:
+                    // If >= 4 alive -> 2 pairs (4 cars linked!); otherwise -> 1 pair (2 cars linked)
+                    const burstSlot = Math.floor(deployedElapsed / 2.0);
+                    const slotPhase = deployedElapsed - burstSlot * 2.0;
+                    const inLaserWindow = deployedElapsed >= 2.0 && deployedElapsed < 9.2 && (slotPhase < 1.0);
+                    const inWarnWindow = !inLaserWindow && deployedElapsed >= 1.45 && deployedElapsed < 8.0 && ((deployedElapsed - 1.45) % 2.0 < 0.55);
+                    const targetBurstId = inLaserWindow ? burstSlot : (inWarnWindow ? burstSlot + 1 : -1);
+
+                    if (targetBurstId >= 1 && mir.activeBurstId !== targetBurstId) {
+                        mir.activeBurstId = targetBurstId;
+                        const shuffled = alive.slice().sort(() => Math.random() - 0.5);
+                        mir.pairs = [[shuffled[0], shuffled[1]]];
+                        if (shuffled.length >= 4) {
+                            mir.pairs.push([shuffled[2], shuffled[3]]);
+                        }
+                        mir.laserSoundPlayed = false;
+                    }
+
+                    if (!Array.isArray(mir.warnLines)) mir.warnLines = [];
+                    if (!Array.isArray(mir.laserMeshes)) mir.laserMeshes = [];
+
+                    const activePairs = (mir.pairs || []).filter(pr => pr && pr[0] && pr[1] && pr[0].alive && pr[1].alive);
+                    if (activePairs.length > 0 && (inWarnWindow || inLaserWindow)) {
+                        if (inLaserWindow && !mir.laserSoundPlayed) {
+                            mir.laserSoundPlayed = true;
+                            AudioEngine.sfx('laserBeam');
+                        }
+                        mir.warnLines.forEach(w => { if (w) w.visible = false; });
+                        mir.laserMeshes.forEach(l => { if (l) l.visible = false; });
+
+                        activePairs.forEach((pr, pIdx) => {
+                            const pA = pr[0].pos, pB = pr[1].pos;
+                            const midX = (pA.x + pB.x) * 0.5, midZ = (pA.z + pB.z) * 0.5;
+                            const distAB = Math.hypot(pB.x - pA.x, pB.z - pA.z);
+                            const segYaw = Math.atan2(pB.x - pA.x, pB.z - pA.z);
+
+                            if (inWarnWindow) {
+                                if (!mir.warnLines[pIdx]) {
+                                    const wg = new THREE.BoxGeometry(0.18, 0.18, 1);
+                                    mir.warnLines[pIdx] = new THREE.Mesh(wg, new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.85 }));
+                                    this.scene.add(mir.warnLines[pIdx]);
+                                }
+                                mir.warnLines[pIdx].visible = true;
+                                mir.warnLines[pIdx].position.set(midX, 1.25, midZ);
+                                mir.warnLines[pIdx].rotation.y = segYaw;
+                                mir.warnLines[pIdx].scale.set(1, 1, Math.max(0.5, distAB));
+                            } else if (inLaserWindow) {
+                                if (!mir.laserMeshes[pIdx]) {
+                                    const lg = new THREE.CylinderGeometry(0.52, 0.52, 1, 10);
+                                    lg.rotateX(Math.PI / 2);
+                                    const outer = new THREE.Mesh(lg, new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.88 }));
+                                    const cg = new THREE.CylinderGeometry(0.22, 0.22, 1, 8);
+                                    cg.rotateX(Math.PI / 2);
+                                    outer.add(new THREE.Mesh(cg, new THREE.MeshBasicMaterial({ color: 0xffffff })));
+                                    mir.laserMeshes[pIdx] = outer;
+                                    this.scene.add(outer);
+                                }
+                                mir.laserMeshes[pIdx].visible = true;
+                                mir.laserMeshes[pIdx].position.set(midX, 1.25, midZ);
+                                mir.laserMeshes[pIdx].rotation.y = segYaw;
+                                mir.laserMeshes[pIdx].scale.set(1, 1, Math.max(0.5, distAB));
+
+                                if (mir.tickDmgTimer <= 0 && !this.isDefeatPending && this.player.dashActiveTimer <= 0) {
+                                    const vx = pB.x - pA.x, vz = pB.z - pA.z;
+                                    const lenSq = vx * vx + vz * vz;
+                                    const tProj = lenSq > 0 ? Math.max(0, Math.min(1, ((this.player.pos.x - pA.x) * vx + (this.player.pos.z - pA.z) * vz) / lenSq)) : 0;
+                                    const closestX = pA.x + tProj * vx, closestZ = pA.z + tProj * vz;
+                                    if (Math.hypot(this.player.pos.x - closestX, this.player.pos.z - closestZ) <= 0.92) {
+                                        mir.tickDmgTimer = 0.25;
+                                        this.damagePlayer(Math.round(en.dmg * 0.72), new THREE.Vector3(closestX, 0, closestZ));
+                                    }
+                                }
+                            }
+                        });
+                        mir.laserMesh = mir.laserMeshes[0] || null;
+                    } else {
+                        mir.warnLines.forEach(w => { if (w) w.visible = false; });
+                        mir.laserMeshes.forEach(l => { if (l) l.visible = false; });
+                    }
+                    return;
+                }
+
+                // Drive main locomotive smoothly along the perimeter track
+                let curSpd = baseTrackSpd;
+                if ((en._zephyrTrackRushTimer || 0) > 0) curSpd = baseTrackSpd * 2.30;
+                const ptCur = this.sampleZephyrTrack(en.zephyrTrackU || 0);
+                en.zephyrTrackU = ((en.zephyrTrackU || 0) + (curSpd * dt) / ptCur.totalLen) % 1;
+                const ptNext = this.sampleZephyrTrack(en.zephyrTrackU);
+                en.pos.set(ptNext.x, 0, ptNext.z);
+                en.zephyrYaw = ptNext.yaw;
+                if (en.mesh) {
+                    en.mesh.visible = true;
+                    en.mesh.position.copy(en.pos);
+                    en.mesh.rotation.y = en.zephyrYaw;
+                }
+                if (Math.random() < 0.45) {
+                    this.spawnBurstParticles(en.pos.clone().setY(0.25), (en._zephyrTrackRushTimer || 0) > 0 ? 0xff2a55 : 0xf97316, 2);
+                }
+                if (en.pos.distanceTo(this.player.pos) <= 3.5 && (this.player.contactDmgTimer || 0) <= 0) {
+                    this.player.contactDmgTimer = 0.50;
+                    this.damagePlayer(Math.round(en.dmg * 1.05), en.pos);
+                }
+
+                // Active Ability 1: Bomb Barrage (+1m bigger 4.6m radius & faster launches!)
+                if (en.zephyrP3Barage && en.zephyrP3Barage.remaining > 0) {
+                    en.zephyrP3Barage.tick -= dt;
+                    if (en.zephyrP3Barage.tick <= 0) {
+                        en.zephyrP3Barage.tick = 0.33;
+                        en.zephyrP3Barage.remaining--;
+                        const tx = Math.max(-24.5, Math.min(24.5, this.player.pos.x + (Math.random() - 0.5) * 14));
+                        const tz = Math.max(-13.5, Math.min(13.5, this.player.pos.z + (Math.random() - 0.5) * 11));
+                        AudioEngine.sfx('shotgun');
+                        this.spawnZephyrArcBomb(en, tx, tz, Math.round(en.dmg * 0.94), 4.6, 0.85);
+                    }
+                }
+
+                // Active Ability 2: High-Speed Wall-Piercing Hail (High-contrast crimson projectiles, slightly calmer cadence)
+                if ((en._zephyrTrackRushTimer || 0) > 0) {
+                    en._zephyrTrackRushTimer = Math.max(0, en._zephyrTrackRushTimer - dt);
+                    en._zephyrRushSprayCd = (en._zephyrRushSprayCd || 0) - dt;
+                    if (en._zephyrRushSprayCd <= 0) {
+                        en._zephyrRushSprayCd = 0.27;
+                        const toP = new THREE.Vector3().subVectors(this.player.pos, en.pos).setY(0).normalize();
+                        [-0.24, 0, 0.24].forEach(ang => {
+                            const sDir = toP.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
+                            this.spawnProjectile(en.pos.clone(), sDir, 15.0, Math.round(en.dmg * 0.52), false, 0xff1f4b, false, false, 0, 62);
+                            const pr = this.projectiles[this.projectiles.length - 1];
+                            if (pr) pr.ignoresWalls = true;
+                        });
+                    }
+                }
+
+                const anyP3AbilityBusy = Boolean((en.zephyrP3Barage && en.zephyrP3Barage.remaining > 0) || (en._zephyrTrackRushTimer || 0) > 0 || en._zephyrMirageState);
+
+                // Phase 3 Basic Attacks (No misfires in Phase 3; rapid bullets / escalating n+1 bombs / 3 tracking->locked lasers)
+                if (!anyP3AbilityBusy) {
+                    if (en.zephyrP3LaserBurst && en.zephyrP3LaserBurst.remaining > 0) {
+                        en.zephyrP3LaserBurst.tick -= dt;
+                        if (en.zephyrP3LaserBurst.tick <= 0) {
+                            en.zephyrP3LaserBurst.tick = 0.85;
+                            en.zephyrP3LaserBurst.remaining--;
+                            const ang = Math.atan2(this.player.pos.x - en.pos.x, this.player.pos.z - en.pos.z);
+                            const bl = this.spawnWallPiercingLaser(en.pos.clone(), ang, 0xf97316, Math.round(en.dmg * 0.72), 0.72, 0.28, 0, 0.58, en);
+                            if (bl) {
+                                bl.sourceBoss = en;
+                                bl.trackPlayerDuringTelegraph = true;
+                                bl.trackStopLead = 0.30; // Stays completely still for 0.30s before firing!
+                                bl.lockOnPop = true;
+                            }
+                        }
+                    } else if (en.attackTimer <= 0) {
+                        const mode = (en.zephyrP3BasicMode || 0) % 3;
+                        if (mode === 0) {
+                            // Basic 1: 1 aimed bullet every 0.6s
+                            en.zephyrP3BombStreak = 0;
+                            if (!en.zephyrP3RapidCount) en.zephyrP3RapidCount = 3;
+                            const bDir = new THREE.Vector3().subVectors(this.player.pos, en.pos).setY(0).normalize();
+                            this.spawnProjectile(en.pos.clone(), bDir, 28.0, Math.round(en.dmg * 0.56), false, 0xf97316, false, false, 0, 62);
+                            AudioEngine.sfx('rifle');
+                            en.zephyrP3RapidCount--;
+                            if (en.zephyrP3RapidCount > 0) {
+                                en.attackTimer = 0.60;
+                            } else {
+                                en.attackTimer = 1.15;
+                                en.zephyrP3BasicMode = 1;
+                            }
+                        } else if (mode === 1) {
+                            // Basic 2: Lobs 2 + streak arcing bombs (2 -> 3 -> 4...) in consecutive uses, then resets to 2 on next cycle
+                            const bombCount = 2 + (en.zephyrP3BombStreak || 0);
+                            en.attackTimer = 1.55;
+                            AudioEngine.sfx('shotgun');
+                            for (let b = 0; b < bombCount; b++) {
+                                const spreadA = (b / Math.max(1, bombCount)) * Math.PI * 2;
+                                const spreadR = bombCount === 2 ? (b === 0 ? -3.0 : 3.0) : Math.cos(spreadA) * 4.5;
+                                const spreadZ = bombCount === 2 ? (Math.random() - 0.5) * 4.0 : Math.sin(spreadA) * 4.0;
+                                const tx = Math.max(-24.5, Math.min(24.5, this.player.pos.x + spreadR + (Math.random() - 0.5) * 2.5));
+                                const tz = Math.max(-13.5, Math.min(13.5, this.player.pos.z + spreadZ + (Math.random() - 0.5) * 2.5));
+                                this.spawnZephyrArcBomb(en, tx, tz, Math.round(en.dmg * 0.88), 3.6, 1.05);
+                            }
+                            if ((en.zephyrP3BombStreak || 0) < 2 && Math.random() < 0.65) {
+                                en.zephyrP3BombStreak = (en.zephyrP3BombStreak || 0) + 1;
+                                en.zephyrP3BasicMode = 1;
+                            } else {
+                                en.zephyrP3BombStreak = 0;
+                                en.zephyrP3BasicMode = 2;
+                            }
+                        } else {
+                            // Basic 3: 3 back-to-back lasers tracking Zed3 during telegraph, locked in place on pop
+                            en.zephyrP3BombStreak = 0;
+                            en.attackTimer = 2.15;
+                            en.zephyrP3BasicMode = 0;
+                            en.zephyrP3LaserBurst = { remaining: 3, tick: 0.01 };
+                        }
+                    }
+                }
+
+                // Phase 3 Abilities (Cooldown strictly waits until END of ability via isBossAbilityBusy)
+                if (en.specialTimer <= 0 && !anyP3AbilityBusy && !this.isBossAbilityBusy(en)) {
+                    const idx = (en.zephyrP3SpecIdx || 0) % 3;
+                    en.zephyrP3SpecIdx = idx + 1;
+                    en.specialTimer = 4.2;
+                    en.attackTimer = Math.max(en.attackTimer, 1.2);
+                    en.atkAnimDur = 0.42; en.atkAnimTimer = 0.42; en.atkStyle = 'special';
+
+                    this.runWithAbilityTracking(en, () => {
+                        if (idx === 0) {
+                            // Ability 1: Perimeter Bomb Barrage while driving
+                            AudioEngine.sfx('bossRoar');
+                            en.zephyrP3Barage = { remaining: 9, tick: 0.05 };
+                            UI.announce('ZEPHYR BARRAGE!', 'Iron Zephyr is carpeting the arena with arcing shells!');
+                        } else if (idx === 1) {
+                            // Ability 2: High-Speed Wall-Piercing Zoom
+                            AudioEngine.sfx('trainZoom');
+                            en._zephyrTrackRushTimer = 4.4;
+                            en._zephyrRushSprayCd = 0.10;
+                            UI.announce('PERIMETER OVERDRIVE!', 'Slower cover-piercing barrage incoming — evade the arcs!');
+                        } else {
+                            // Ability 3: Hyper-Velocity 5-Mirage Relay (10s)
+                            AudioEngine.sfx('trainZoom');
+                            en._zephyrMirageState = {
+                                elapsed: 0,
+                                deployed: false,
+                                clones: [],
+                                pair: null,
+                                activeBurstId: -1,
+                                warnLine: null,
+                                laserMesh: null,
+                                laserSoundPlayed: false,
+                                tickDmgTimer: 0
+                            };
+                        }
+                    });
+                }
+            },
+
             executeZed2Ability(zed2, _fromNet = null) {
              if (this.isDefeatPending || !this.activeBoss || zed2.hp <= 0 || this.zed2DefeatCutsceneActive) return;
              if (window.Coop && Coop.interceptBossAbility(this, zed2, 'zed2', null, null, _fromNet)) return;
@@ -33041,6 +33913,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 boss.atkAnimTimer = 0.72;
                 boss.atkAnimDur = 0.72;
                 boss.atkStyle = 'special';
+                return this.runWithAbilityTracking(boss, () => {
 
                 if (boss.isZed2Boss) {
                     this.executeZed2Ability(boss, _fromNet);
@@ -34935,6 +35808,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         this.spawnWallPiercingLaser(boss.pos.clone(), baseAngle + (b * Math.PI) / 3, 0xf43f5e, Math.round(boss.dmg * 0.48), 1.20, 2.6, 0.45);
                     }
                 }
+                });
             },
 
             isSeraphimBoss(en) {
@@ -36311,11 +37185,26 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 });
             },
 
+            getZephyrBrokenCount(en) {
+                if (!en || !Array.isArray(en.zephyrWheelSpheres)) return 0;
+                let broken = 0;
+                for (let i = 0; i < 6; i++) {
+                    if ((en.zephyrWheelSpheres[i] || 0) <= 0) broken++;
+                }
+                return broken;
+            },
+
             // ---- UNIFIED PHASE CHANGE PASSIVE HOOK (Solo & Co-op Authoritative) ----
             onBossPhaseChanged(en) {
                 if (!en || !en.isBoss) return;
                 en.arachneSacDmg = 0;
                 en.brakesSnappedThisPhase = false;
+                if (en.behavior === 'conductor9') {
+                    en.zephyrWheelSpheres = [6, 6, 6, 6, 6, 6];
+                    if (en.phase === 3 && !(window.Coop && Coop.isClient())) {
+                        this.startZephyrPhase3Cutscene(en);
+                    }
+                }
                 if (this.isSeraphimBoss && this.isSeraphimBoss(en)) {
                     this.triggerSeraphimPhaseEject(en);
                 }
@@ -38438,7 +39327,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 requestAnimationFrame(() => this.animate());
 
                 const rawDt = Math.min(0.1, this.gameClock.getDelta());
-                if (this.cutsceneState || this.zed2DefeatCutsceneActive) {
+                if (this.cutsceneState || this.zed2DefeatCutsceneActive || this.zephyrP3CutsceneActive) {
                     if (this.cutsceneState) {
                         this.updateCutscene(rawDt);
                         if (this.cutsceneState && this.cutsceneState.stageScene && this.cutsceneState.stageCamera) {
@@ -38447,6 +39336,8 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         }
                     } else if (this.zed2DefeatCutsceneActive) {
                         this.updateZed2DefeatCutscene(rawDt);
+                    } else if (this.zephyrP3CutsceneActive) {
+                        this.updateZephyrPhase3Cutscene(rawDt);
                     }
                     this.particles.forEach(pt => {
                         pt.life -= rawDt;
@@ -38751,15 +39642,32 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                             this.bossLasers.splice(i, 1);
                             continue;
                         }
-                        bl.pos.set(bl.followEntity.pos.x, bl.followEntity.pos.y || 0, bl.followEntity.pos.z);
-                        bl.mesh.position.set(bl.pos.x, bl.pos.y + 1.05, bl.pos.z);
+                        const lockLimit = bl.telegraphDur - (bl.trackStopLead || 0);
+                        if (!bl.lockOnPop || bl.elapsed < lockLimit) {
+                            bl.pos.set(bl.followEntity.pos.x, bl.followEntity.pos.y || 0, bl.followEntity.pos.z);
+                            bl.mesh.position.set(bl.pos.x, bl.pos.y + 1.05, bl.pos.z);
+                            if (bl.trackPlayerDuringTelegraph && bl.elapsed < lockLimit) {
+                                bl.angle = Math.atan2(this.player.pos.x - bl.pos.x, this.player.pos.z - bl.pos.z);
+                                bl.mesh.rotation.y = bl.angle;
+                            } else if (bl.fixedTargetPos) {
+                                bl.angle = Math.atan2(bl.fixedTargetPos.x - bl.pos.x, bl.fixedTargetPos.z - bl.pos.z);
+                                bl.mesh.rotation.y = bl.angle;
+                            }
+                        }
                     }
                     bl.elapsed += dt;
                     if (bl.elapsed < bl.telegraphDur) {
-                        bl.warnMesh.material.opacity = 0.35 + Math.abs(Math.sin(bl.elapsed * 18)) * 0.55;
+                        const inLockedWin = bl.lockOnPop && bl.trackStopLead && bl.elapsed >= (bl.telegraphDur - bl.trackStopLead);
+                        bl.warnMesh.material.opacity = inLockedWin
+                            ? (0.55 + Math.abs(Math.sin(bl.elapsed * 32)) * 0.45)
+                            : (0.35 + Math.abs(Math.sin(bl.elapsed * 18)) * 0.55);
                     } else {
                         if (!bl.soundPlayed) {
                             bl.soundPlayed = true;
+                            if (bl.lockOnPop) {
+                                bl.followEntity = null;
+                                bl.trackPlayerDuringTelegraph = false;
+                            }
                             bl.warnMesh.visible = false;
                             bl.beamMesh.visible = true;
                             AudioEngine.sfx('laserBeam');
@@ -40777,7 +41685,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 const hitTarget = this.enemies.find(en =>
                     en.hp > 0 && !en.isAirborne && (en.mindControlTimer || 0) <= 0 &&
                     Math.abs((en.pos.y || 0) - (this.player.pos.y || 0)) <= 2.4 &&
-                    this.player.pos.distanceTo(en.pos) <= (en.hitRadius || 1.15) + 1.1
+                    this.isPointHittingEnemy(this.player.pos, en, 1.05)
                 );
                 if (hitTarget || this.player.swordChargeDashTimer <= 0 || this.isPointInsideWall(this.player.pos, 0.85)) {
                     this.player.swordChargeDashTimer = 0;
@@ -41518,7 +42426,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                             a.sealColliders.push(sCol);
                         });
                         this.player.pos.z = Math.max(car.zMin + 1.5, Math.min(car.zMax - 1.5, this.player.pos.z));
-                        AudioEngine.sfx('emp');
+                        AudioEngine.sfx('trainZoom');
                         this.screenShake = 0.48;
                         this.spawnFloatingText(this.player.pos, 'OVERDRIVE AMBUSH // AIRLOCKS SEALED!', '#fb923c', 'text-sm', true);
                         UI.announce('OVERDRIVE AMBUSH // CARRIER DETACHED!', `${car.name} coupler airlocks sealed!\nSurvive 5 boarding waves (3 hostiles per burst) at Mach 3.8!`);
@@ -42139,7 +43047,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     }
                 }
 
-                if (this.zed2DefeatCutsceneActive) return;
+                if (this.zed2DefeatCutsceneActive || this.zephyrP3CutsceneActive) return;
 
                 if (en.poisonTimer > 0) {
                     en.poisonTimer -= dt;
@@ -42157,6 +43065,44 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                             this.handleEnemyDeath(en);
                         }
                         return;
+                    }
+                }
+
+                if (en._blessingBleedTimer > 0 && (en._blessingBleedPool || 0) > 0) {
+                    const prevT = en._blessingBleedTimer;
+                    en._blessingBleedTimer = Math.max(0, prevT - dt);
+                    const tickDmgFloat = prevT <= dt
+                        ? en._blessingBleedPool
+                        : en._blessingBleedPool * (dt / Math.max(0.01, prevT));
+                    en._blessingBleedPool = Math.max(0, en._blessingBleedPool - tickDmgFloat);
+                    en._blessingBleedCarry = (en._blessingBleedCarry || 0) + tickDmgFloat;
+                    en._blessingBleedFloatTick = (en._blessingBleedFloatTick || 0) - dt;
+                    if (en._blessingBleedCarry >= 1 && (en._blessingBleedFloatTick <= 0 || en._blessingBleedTimer <= 0)) {
+                        const bleedChunk = Math.floor(en._blessingBleedCarry);
+                        en._blessingBleedCarry -= bleedChunk;
+                        en._blessingBleedFloatTick = 0.35;
+                        en.hp -= bleedChunk;
+                        if (this.runStats && !en.isDummy) this.runStats.damageDealt += bleedChunk;
+                        if (en.hpFillMesh) en.hpFillMesh.scale.x = Math.max(0.001, Math.max(0, en.hp) / en.maxHp);
+                        if (en.isBoss) UI.updateBossHUD();
+                        this.spawnFloatingText(en.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 0.7, 1.35, 0)), `${bleedChunk}`, '#fb7185', 'text-xs');
+                        this.spawnBurstParticles(en.pos.clone().setY(1.0), 0xe11d48, 3);
+                        if (en.hp <= 0) {
+                            if (en.isDummy) {
+                                en.hp = en.maxHp;
+                                en._blessingBleedPool = 0;
+                                en._blessingBleedTimer = 0;
+                                if (en.hpFillMesh) en.hpFillMesh.scale.x = 1.0;
+                            } else if ((en.isBoss && en.phase < (en.maxPhases || 2)) || en.isZed2Boss) {
+                                en.hp = 0;
+                                this.damageEnemy(en, 1, false, true);
+                            } else if (en.isBoss) {
+                                this.beginBossDeathSequence(en);
+                            } else {
+                                this.handleEnemyDeath(en);
+                            }
+                            return;
+                        }
                     }
                 }
 
@@ -42981,13 +43927,15 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         }
                     }
 
-                                    en.specialTimer -= dt * slowMult;
-                if (en.specialTimer <= 0) {
-                    const baseCd = 7.2 - ((en.phase - 1) / 4) * 2.6;
-                    en.specialTimer = baseCd + (Math.random() - 0.5) * 0.5;
-                    en.atkAnimDur = 0.36; en.atkAnimTimer = 0.36;
-                    en.wingBurstTimer = 0.85;
-                    this.executeBossPattern(en);
+                if (!this.isBossAbilityBusy(en)) {
+                    en.specialTimer -= dt * slowMult;
+                    if (en.specialTimer <= 0) {
+                        const baseCd = 7.2 - ((en.phase - 1) / 4) * 2.6;
+                        en.specialTimer = baseCd + (Math.random() - 0.5) * 0.5;
+                        en.atkAnimDur = 0.36; en.atkAnimTimer = 0.36;
+                        en.wingBurstTimer = 0.85;
+                        this.executeBossPattern(en);
+                    }
                 }
 
                     return;
@@ -43097,12 +44045,16 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     const cdScale = en.phase === 3 ? 0.68 : (en.phase === 2 ? 0.84 : 1.0);
                     const bPatterns = en.patterns || ['Signature Alpha', 'Signature Beta', 'Signature Omega'];
                     if (en.behavior === 'conductor9' || en.behavior === 'spectral_shipwright') {
-                        // Single shared specialTimer (matches Sector Boss pacing — pauses during active cascades/vortex/jump!)
-                        const patternBusy = Boolean(en.blitzState || (en.mortarCascade && en.mortarCascade.remaining > 0) || en.shipwrightVortex || en.isSuperJumping);
+                        // Single shared specialTimer — pauses until active lasers/vortex/blitz/mirages/timers complete!
+                        const patternBusy = this.isBossAbilityBusy(en)
+                            || Boolean(en.blitzState)
+                            || Boolean(en.mortarCascade && en.mortarCascade.remaining > 0)
+                            || Boolean(en.shipwrightVortex)
+                            || Boolean(en.zephyrP3Barage && en.zephyrP3Barage.remaining > 0);
                         if (!patternBusy) {
                             en.specialTimer = (en.specialTimer ?? 2.8) - dt;
-                            en.attackTimer = (en.attackTimer ?? 1.2) - dt;
                         }
+                        en.attackTimer = (en.attackTimer ?? 1.2) - dt;
                     } else {
                         en.ability1Timer = (en.ability1Timer ?? 3.5) - dt;
                         en.ability2Timer = (en.ability2Timer ?? 7.0) - dt;
@@ -43110,87 +44062,104 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         en.attackTimer = (en.attackTimer ?? 1.2) - dt;
                     }
 
-                    // CONDUCTOR-9 Chained Rail-Slipstream Blitz State (Aetherion-parity chained dash + 8/10-way nova, ZERO wall self-damage!)
+                    // CONDUCTOR-9 Chained Rail-Slipstream Blitz State (Wheel-sphere overshoot enables fence-crash bait!)
                     if (en.blitzState) {
                         const bs = en.blitzState;
+                        const zBroken = this.getZephyrBrokenCount(en);
                         if (bs.phase === 'telegraph') {
                             bs.timer -= dt;
-                            if (en.mesh) en.mesh.lookAt(bs.target.x, en.mesh.position.y, bs.target.z);
+                            if (en.mesh) {
+                                const desiredY = Math.atan2(bs.target.x - en.pos.x, bs.target.z - en.pos.z);
+                                if (en.zephyrYaw === undefined) en.zephyrYaw = en.mesh.rotation.y || desiredY;
+                                const dAng = Math.atan2(Math.sin(desiredY - en.zephyrYaw), Math.cos(desiredY - en.zephyrYaw));
+                                const turnStep = 1.45 * Math.max(0.65, 1 - zBroken * 0.04) * dt;
+                                en.zephyrYaw += Math.abs(dAng) <= turnStep ? dAng : Math.sign(dAng) * turnStep;
+                                en.mesh.rotation.y = en.zephyrYaw;
+                            }
                             if (bs.timer <= 0) {
                                 bs.phase = 'dash';
-                                bs.dashSpeed = en.phase >= 3 ? 38.0 : (en.phase >= 2 ? 34.0 : 30.0);
+                                bs.dashSpeed = en.phase >= 2 ? 39.0 : 34.5;
+                                bs.overshootDist = zBroken * 1.0; // +1m per broken sphere (up to +6m)
+                                bs.novaFired = false;
                                 const dashDist = Math.max(2.0, en.pos.distanceTo(bs.target));
-                                bs.timer = Math.min(0.85, dashDist / bs.dashSpeed);
+                                bs.novaTime = dashDist / bs.dashSpeed;
+                                bs.elapsedDash = 0;
+                                bs.timer = bs.novaTime + (bs.overshootDist / bs.dashSpeed);
                                 bs.dir = new THREE.Vector3().subVectors(bs.target, en.pos).setY(0).normalize();
                                 AudioEngine.sfx('dash');
                             }
                         } else if (bs.phase === 'dash') {
                             bs.timer -= dt;
-                            const runaway = Boolean(en.brakesSnappedThisPhase);
-                            const step = bs.dir.clone().multiplyScalar(bs.dashSpeed * (runaway ? 1.22 : 1.0) * dt);
+                            bs.elapsedDash = (bs.elapsedDash || 0) + dt;
+                            const step = bs.dir.clone().multiplyScalar(bs.dashSpeed * dt);
                             en.pos.add(step);
-                            const hitArenaFence = Math.abs(en.pos.x) >= 28.0 || Math.abs(en.pos.z) >= 17.0;
-                            const hitInteriorWall = runaway && this.isPointInsideWall(en.pos, 1.35, 0);
-                            en.pos.x = Math.max(-28.4, Math.min(28.4, en.pos.x));
-                            en.pos.z = Math.max(-17.4, Math.min(17.4, en.pos.z));
+                            const canCrash = (bs.overshootDist || 0) > 0;
+                            const hitArenaFence = Math.abs(en.pos.x) >= 28.6 || Math.abs(en.pos.z) >= 17.6;
+                            const hitInteriorWall = canCrash && this.isPointInsideWall(en.pos, 1.35, 0);
+                            en.pos.x = Math.max(-28.8, Math.min(28.8, en.pos.x));
+                            en.pos.z = Math.max(-17.8, Math.min(17.8, en.pos.z));
+                            en.zephyrYaw = Math.atan2(bs.dir.x, bs.dir.z);
                             if (en.mesh) {
                                 en.mesh.position.copy(en.pos);
-                                en.mesh.rotation.y = Math.atan2(bs.dir.x, bs.dir.z);
+                                en.mesh.rotation.y = en.zephyrYaw;
                             }
                             bs.trailAccum = (bs.trailAccum || 0) + dt;
-                            if (bs.trailAccum >= 0.14) {
+                            if (bs.trailAccum >= 0.12) {
                                 bs.trailAccum = 0;
-                                this.spawnBurstParticles(en.pos.clone().setY(0.8), runaway ? 0xef4444 : 0xf97316, 6);
-                                this.spawnLingeringHazardPool(en.pos.x, en.pos.z, 2.4, 3.6, Math.round(en.dmg * 0.22), 0xf97316, false, 0);
+                                this.spawnBurstParticles(en.pos.clone().setY(0.8), canCrash ? 0xef4444 : 0xf97316, 6);
+                                this.spawnLingeringHazardPool(en.pos.x, en.pos.z, 2.5, 3.6, Math.round(en.dmg * 0.24), 0xf97316, false, 0);
                             }
-                            if (en.pos.distanceTo(this.player.pos) <= 3.5 && (this.player.contactDmgTimer || 0) <= 0) {
+                            if (en.pos.distanceTo(this.player.pos) <= 3.6 && (this.player.contactDmgTimer || 0) <= 0) {
                                 this.player.contactDmgTimer = 0.50;
-                                this.damagePlayer(Math.round(en.dmg * 1.15), en.pos);
+                                this.damagePlayer(Math.round(en.dmg * 1.18), en.pos);
                             }
-                            if (runaway) {
-                                if (hitArenaFence || hitInteriorWall || bs.timer <= -1.2) {
-                                    en.pos.addScaledVector(bs.dir, -1.6);
-                                    en.pos.x = Math.max(-27.2, Math.min(27.2, en.pos.x));
-                                    en.pos.z = Math.max(-16.2, Math.min(16.2, en.pos.z));
-                                    if (en.mesh) en.mesh.position.copy(en.pos);
-                                    en.blitzState = null;
-                                    const selfDmg = Math.max(1, Math.min(Math.max(0, en.hp - 1), Math.round(en.maxHp * 0.04)));
-                                    if (selfDmg > 0 && en.hp > 1) {
-                                        en.hp = Math.max(1, en.hp - selfDmg);
-                                        if (en.hpFillMesh) en.hpFillMesh.scale.x = Math.max(0.001, en.hp / en.maxHp);
-                                        if (this.activeBoss === en) UI.updateBossHUD();
+                            if (canCrash && (hitArenaFence || hitInteriorWall) && (bs.novaFired || bs.elapsedDash >= bs.novaTime * 0.72)) {
+                                en.pos.addScaledVector(bs.dir, -1.5);
+                                en.pos.x = Math.max(-27.2, Math.min(27.2, en.pos.x));
+                                en.pos.z = Math.max(-16.2, Math.min(16.2, en.pos.z));
+                                if (en.mesh) en.mesh.position.copy(en.pos);
+                                en.blitzState = null;
+                                const selfDmg = Math.max(1, Math.min(Math.max(0, en.hp - 1), Math.round(en.maxHp * 0.04)));
+                                if (selfDmg > 0 && en.hp > 1) {
+                                    en.hp = Math.max(1, en.hp - selfDmg);
+                                    if (en.hpFillMesh) en.hpFillMesh.scale.x = Math.max(0.001, en.hp / en.maxHp);
+                                    if (this.activeBoss === en) UI.updateBossHUD();
+                                }
+                                en.stunTimer = Math.max(en.stunTimer || 0, 1.25);
+                                AudioEngine.sfx('explosion');
+                                this.screenShake = Math.max(this.screenShake || 0, 0.45);
+                                this.spawnSphereExplosionVisual(en.pos.clone(), 4.4, 0xef4444);
+                                this.spawnFloatingText(en.pos, `⚡ FENCE CRASH (-${selfDmg.toLocaleString()} HP)!`, '#ef4444', 'text-sm', true);
+                            } else {
+                                if (!bs.novaFired && (en.pos.distanceTo(bs.target) <= 2.2 || bs.elapsedDash >= bs.novaTime)) {
+                                    bs.novaFired = true;
+                                    this.spawnSphereExplosionVisual(en.pos.clone(), 4.8, 0xf97316);
+                                    AudioEngine.sfx('shotgun');
+                                    const spokes = en.phase >= 2 ? 10 : 8;
+                                    for (let k = 0; k < spokes; k++) {
+                                        const sAng = (k / spokes) * Math.PI * 2 + (bs.chainsLeft * 0.25);
+                                        const pDir = new THREE.Vector3(Math.sin(sAng), 0, Math.cos(sAng));
+                                        this.spawnProjectile(en.pos.clone(), pDir, 23.5, Math.round(en.dmg * 0.60), false, (k % 2 === 0 ? 0xf97316 : 0x38bdf8), false, false, 0, 36);
                                     }
-                                    en.stunTimer = Math.max(en.stunTimer || 0, 1.15);
-                                    AudioEngine.sfx('explosion');
-                                    this.screenShake = Math.max(this.screenShake || 0, 0.45);
-                                    this.spawnSphereExplosionVisual(en.pos.clone(), 4.2, 0xef4444);
-                                    this.spawnFloatingText(en.pos, `💥 RUNAWAY CRASH (-${selfDmg.toLocaleString()} HP)!`, '#ef4444', 'text-sm', true);
                                 }
-                            } else if (en.pos.distanceTo(bs.target) <= 2.2 || bs.timer <= 0) {
-                                // Detonate Radial Shrapnel Nova on arrival (spawn at floor Y=0 so spawnProjectile's +1.15m offset hits torso!)
-                                this.spawnSphereExplosionVisual(en.pos.clone(), 4.6, 0xf97316);
-                                AudioEngine.sfx('shotgun');
-                                const spokes = en.phase >= 3 ? 10 : 8;
-                                for (let k = 0; k < spokes; k++) {
-                                    const sAng = (k / spokes) * Math.PI * 2 + (bs.chainsLeft * 0.25);
-                                    const pDir = new THREE.Vector3(Math.sin(sAng), 0, Math.cos(sAng));
-                                    this.spawnProjectile(en.pos.clone(), pDir, 22.0, Math.round(en.dmg * 0.58), false, (k % 2 === 0 ? 0xf97316 : 0x38bdf8), false, false, 0, 34);
-                                }
-                                if (bs.chainsLeft > 0) {
-                                    bs.chainsLeft--;
-                                    const nextOff = new THREE.Vector3((Math.random() - 0.5) * 9.0, 0, (Math.random() - 0.5) * 9.0);
-                                    const nt = this.player.pos.clone().add(nextOff).setY(0);
-                                    nt.x = Math.max(-27.0, Math.min(27.0, nt.x));
-                                    nt.z = Math.max(-16.5, Math.min(16.5, nt.z));
-                                    bs.target = nt;
-                                    const telDur = en.phase >= 3 ? 0.50 : 0.58;
-                                    bs.phase = 'telegraph';
-                                    bs.timer = telDur;
-                                    const aimA = Math.atan2(nt.x - en.pos.x, nt.z - en.pos.z);
-                                    this.spawnTelegraph(nt.x, nt.z, 4.2, telDur, Math.round(en.dmg * 0.85));
-                                    this.spawnWallPiercingLaser(en.pos.clone(), aimA, 0xf97316, Math.round(en.dmg * 0.72), Math.max(0.55, telDur), 0.34, 0);
-                                } else {
-                                    en.blitzState = null;
+                                if (bs.timer <= 0 || (!canCrash && bs.novaFired)) {
+                                    if (bs.chainsLeft > 0) {
+                                        bs.chainsLeft--;
+                                        const nextOff = new THREE.Vector3((Math.random() - 0.5) * 9.0, 0, (Math.random() - 0.5) * 9.0);
+                                        const nt = this.player.pos.clone().add(nextOff).setY(0);
+                                        nt.x = Math.max(-27.0, Math.min(27.0, nt.x));
+                                        nt.z = Math.max(-16.5, Math.min(16.5, nt.z));
+                                        bs.target = nt;
+                                        const telDur = en.phase >= 2 ? 0.82 : 0.88;
+                                        bs.phase = 'telegraph';
+                                        bs.timer = telDur;
+                                        const aimA = Math.atan2(nt.x - en.pos.x, nt.z - en.pos.z);
+                                        this.spawnTelegraph(nt.x, nt.z, 4.4, telDur, Math.round(en.dmg * 0.88));
+                                        const bl = this.spawnWallPiercingLaser(en.pos.clone(), aimA, 0xf97316, Math.round(en.dmg * 0.72), telDur, 0.34, 0);
+                                        if (bl) bl.sourceBoss = en;
+                                    } else {
+                                        en.blitzState = null;
+                                    }
                                 }
                             }
                         }
@@ -43198,26 +44167,34 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         return;
                     }
 
-                    // Active Staggered Stratosphere Mortar Cascade Ticker (Aetherion Singularity Cascade parity!)
+                    // Active Staggered Stratosphere Mortar Cascade Ticker (Larger + Faster Shells!)
                     if (en.mortarCascade && en.mortarCascade.remaining > 0) {
                         en.mortarCascade.tick -= dt;
                         if (en.mortarCascade.tick <= 0) {
-                            en.mortarCascade.tick = 0.22;
+                            en.mortarCascade.tick = 0.18;
                             en.mortarCascade.remaining--;
                             const spread = new THREE.Vector3((Math.random() - 0.5) * 14, 0, (Math.random() - 0.5) * 12);
                             const tx = Math.max(-27.5, Math.min(27.5, this.player.pos.x + spread.x));
                             const tz = Math.max(-17.5, Math.min(17.5, this.player.pos.z + spread.z));
-                            const blastDmg = Math.round(en.dmg * 0.85);
+                            const blastDmg = Math.round(en.dmg * 0.90);
                             AudioEngine.sfx('shotgun');
-                            this.spawnTelegraph(tx, tz, 3.6, 0.75, blastDmg, () => {
+                            const tg = this.spawnTelegraph(tx, tz, 4.2, 0.68, blastDmg, () => {
                                 if (this.isDefeatPending || this.mode !== 'dungeon') return;
-                                this.spawnSphereExplosionVisual(new THREE.Vector3(tx, 0, tz), 3.6, 0xf97316);
+                                this.spawnSphereExplosionVisual(new THREE.Vector3(tx, 0, tz), 4.2, 0xf97316);
                                 AudioEngine.sfx('explosion');
-                                this.spawnLingeringHazardPool(tx, tz, 3.1, 4.4, Math.round(en.dmg * 0.24), 0xf97316, false, 0);
+                                this.spawnLingeringHazardPool(tx, tz, 3.4, 4.4, Math.round(en.dmg * 0.25), 0xf97316, false, 0);
                             });
+                            if (tg) tg.sourceBoss = en;
                             const mDir = new THREE.Vector3(tx - en.pos.x, 0, tz - en.pos.z).normalize();
-                            this.spawnProjectile(en.pos.clone(), mDir, 22.0, Math.round(en.dmg * 0.45), false, 0xf97316, false, false, 0, 36);
+                            this.spawnProjectile(en.pos.clone(), mDir, 26.0, Math.round(en.dmg * 0.48), false, 0xf97316, false, false, 0, 38);
                         }
+                    }
+
+                    // Bonus I Phase 3 Perimeter Track Override (Skips standard arena chasing & jump pads!)
+                    if (en.behavior === 'conductor9' && en.phase >= 3 && en.zephyrOnTrack) {
+                        this.updateZephyrPhase3AI(en, dt);
+                        this.updateEnemyBodyRigAnim(en, dt, distToP, canSeePlayer, slowMult);
+                        return;
                     }
 
                     // Legacy / Generic Piston Charge Rush State (Rebounds cleanly off Perimeter Rails — NEVER self-damages or self-stuns!)
@@ -43269,8 +44246,20 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         }
                     }
 
-                    const bonusMoveSpd = (en.speed || 7.4) * (en.brakesSnappedThisPhase ? 1.22 : 1.0);
-                    if (en.mesh) en.mesh.lookAt(this.player.pos.x, en.mesh.position.y, this.player.pos.z);
+                    const zBrokenMove = en.behavior === 'conductor9' ? this.getZephyrBrokenCount(en) : 0;
+                    const bonusMoveSpd = (en.speed || 7.4) * Math.max(0.76, 1 - zBrokenMove * 0.04);
+                    if (en.mesh) {
+                        if (en.behavior === 'conductor9') {
+                            const targetYaw = Math.atan2(this.player.pos.x - en.pos.x, this.player.pos.z - en.pos.z);
+                            if (en.zephyrYaw === undefined) en.zephyrYaw = en.mesh.rotation.y || targetYaw;
+                            const dYaw = Math.atan2(Math.sin(targetYaw - en.zephyrYaw), Math.cos(targetYaw - en.zephyrYaw));
+                            const turnRate = 1.15 * Math.max(0.65, 1 - zBrokenMove * 0.04);
+                            en.zephyrYaw += Math.abs(dYaw) <= turnRate * dt ? dYaw : Math.sign(dYaw) * turnRate * dt;
+                            en.mesh.rotation.y = en.zephyrYaw;
+                        } else {
+                            en.mesh.lookAt(this.player.pos.x, en.mesh.position.y, this.player.pos.z);
+                        }
+                    }
                     if (desiredMove) {
                         en.pos.addScaledVector(desiredMove, bonusMoveSpd * 1.15 * dt);
                     } else if (distToP > 13.0) {
@@ -43279,9 +44268,6 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         en.pos.addScaledVector(toPlayer, -bonusMoveSpd * dt * 0.65);
                     } else {
                         en.pos.addScaledVector(perp, bonusMoveSpd * dt * 0.68);
-                    }
-                    if (en.brakesSnappedThisPhase && Math.random() < 0.92) {
-                        this.spawnBurstParticles(en.pos.clone().setY(0.35), 0xef4444, 4);
                     }
                     this.resolveWallCollisions(en.pos, 2.2, true);
                     this.clampPosToArena(en.pos, 2.6);
@@ -43297,82 +44283,92 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
                     // --- SIGNATURE BEHAVIORS BY BOSS ARCHETYPE ---
                     if (en.behavior === 'conductor9') {
-                        // Bonus I: CONDUCTOR-9 "IRON ZEPHYR" (Sector VI Aetherion Threat Parity, single shared specialTimer)
-                        // Basic Attack: Cowcatcher Cleave + 3-Way Arc (CQB) or 3-Way Hyper-Rail Scatter + Core Spike + Occasional Aim Laser
+                        // Bonus I Phases 1-2: CONDUCTOR-9 "IRON ZEPHYR"
+                        // Basic Attack (with 3%/broken-sphere misfire chance): Cowcatcher Cleave + 5-Way Arc OR 5-Way Rail Spread + Slug + Aim Laser
                         if (en.attackTimer <= 0 && (!en.mortarCascade || en.mortarCascade.remaining <= 0)) {
-                            en.attackTimer = 1.22 * cdScale;
+                            const misfireChance = Math.min(0.18, zBrokenMove * 0.03);
+                            en.attackTimer = 1.15 * cdScale;
                             en.atkAnimDur = 0.28; en.atkAnimTimer = 0.28; en.atkStyle = 'basic'; en.atkComboFlip = (en.atkComboFlip || 0) + 1;
-                            if (distToP <= 7.4) {
+                            if (misfireChance > 0 && Math.random() < misfireChance) {
+                                // Harmless misfire sputter — smoke puffs out of top smokestacks!
                                 AudioEngine.sfx('dash');
-                                const slamPt = en.pos.clone().addScaledVector(toPlayer, 2.8);
-                                this.spawnSphereExplosionVisual(slamPt, 5.3, 0xf97316);
-                                if (this.player.pos.distanceTo(slamPt) <= 5.3) this.damagePlayer(Math.round(en.dmg * 1.08), en.pos);
-                                [-0.34, 0, 0.34].forEach(ang => {
+                                const stackWorld = en.pos.clone().add(new THREE.Vector3(Math.sin(en.zephyrYaw || 0) * 0.88, 2.65, Math.cos(en.zephyrYaw || 0) * 0.88));
+                                this.spawnBurstParticles(stackWorld, 0xcbd5e1, 18);
+                                this.spawnBurstParticles(stackWorld.clone().add(new THREE.Vector3(0, 0.35, 0)), 0x64748b, 14);
+                            } else if (distToP <= 7.6) {
+                                AudioEngine.sfx('dash');
+                                const slamPt = en.pos.clone().addScaledVector(toPlayer, 2.9);
+                                this.spawnSphereExplosionVisual(slamPt, 5.8, 0xf97316);
+                                if (this.player.pos.distanceTo(slamPt) <= 5.8) this.damagePlayer(Math.round(en.dmg * 1.14), en.pos);
+                                [-0.44, -0.22, 0, 0.22, 0.44].forEach(ang => {
                                     const bDir = toPlayer.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
-                                    this.spawnProjectile(en.pos.clone(), bDir, 21.0, Math.round(en.dmg * 0.48), false, 0xf97316, false, false, 0, 28);
+                                    this.spawnProjectile(en.pos.clone(), bDir, 23.0, Math.round(en.dmg * 0.50), false, 0xf97316, false, false, 0, 30);
                                 });
                             } else {
-                                [-0.20, 0, 0.20].forEach(ang => {
+                                [-0.28, -0.14, 0, 0.14, 0.28].forEach(ang => {
                                     const bDir = toPlayer.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
-                                    this.spawnProjectile(en.pos.clone(), bDir, 26.0, Math.round(en.dmg * 0.52), false, 0x38bdf8, false, false, 0, 39);
+                                    this.spawnProjectile(en.pos.clone(), bDir, 27.0, Math.round(en.dmg * 0.54), false, 0x38bdf8, false, false, 0, 40);
                                 });
-                                this.spawnProjectile(en.pos.clone(), toPlayer, 30.0, Math.round(en.dmg * 0.64), false, 0xf97316, false, false, 0, 43);
+                                this.spawnProjectile(en.pos.clone(), toPlayer, 33.0, Math.round(en.dmg * 0.68), false, 0xf97316, false, false, 0, 44);
                                 if (en.atkComboFlip % 3 === 0) {
-                                    this.spawnWallPiercingLaser(en.pos.clone(), Math.atan2(toPlayer.x, toPlayer.z), 0xf97316, Math.round(en.dmg * 0.70), 0.72, 0.75, 0);
+                                    const bLas = this.spawnWallPiercingLaser(en.pos.clone(), Math.atan2(toPlayer.x, toPlayer.z), 0xf97316, Math.round(en.dmg * 0.72), 0.68, 0.62, 0);
+                                    if (bLas) bLas.sourceBoss = en;
                                 }
                             }
                         }
 
-                        // Shared Special Ability Cycle (Weighted 20/40/40 -> 30/35/35 + smart cover/range weighting!)
-                        if (en.specialTimer <= 0 && !en.blitzState && (!en.mortarCascade || en.mortarCascade.remaining <= 0)) {
+                        // Shared Special Ability Cycle (Cooldown waits strictly until ability END!)
+                        if (en.specialTimer <= 0 && !this.isBossAbilityBusy(en) && !en.blitzState && (!en.mortarCascade || en.mortarCascade.remaining <= 0)) {
                             const cW = this.getBossBaseWeights(en, 0);
                             if ((en._playerCoverTime || 0) >= 1.8) this.adjustBossAbilityWeights(cW, 2, 10);
                             else if (distToP > 15) this.adjustBossAbilityWeights(cW, 0, 10);
                             const nextIdx = this.pickWeightedIndex(cW);
                             en.conductorNextSpec = nextIdx;
-                            en.specialTimer = (en.phase >= 3 ? 4.0 : (en.phase >= 2 ? 4.8 : 5.6));
+                            en.specialTimer = en.phase >= 2 ? 4.8 : 5.6;
                             en.attackTimer = Math.max(en.attackTimer, 1.35);
                             en.atkAnimDur = 0.42; en.atkAnimTimer = 0.42; en.atkStyle = 'special'; en.atkComboFlip = (en.atkComboFlip || 0) + 1;
 
-                            if (nextIdx === 0) {
-                                // Pattern 1: Rail-Slipstream Chained Blitz (2 -> 3 -> 4 hops w/ laser rail telegraph + 8/10-way nova, ZERO wall self-damage)
-                                AudioEngine.sfx('bossRoar');
-                                const hops = en.phase >= 3 ? 3 : (en.phase >= 2 ? 2 : 1);
-                                const firstTarget = this.player.pos.clone().setY(0);
-                                firstTarget.x = Math.max(-27.0, Math.min(27.0, firstTarget.x));
-                                firstTarget.z = Math.max(-16.5, Math.min(16.5, firstTarget.z));
-                                const telDur = en.phase >= 3 ? 0.50 : 0.58;
-                                const aimA = Math.atan2(firstTarget.x - en.pos.x, firstTarget.z - en.pos.z);
-                                this.spawnTelegraph(firstTarget.x, firstTarget.z, 4.2, telDur, Math.round(en.dmg * 0.85));
-                                this.spawnWallPiercingLaser(en.pos.clone(), aimA, 0xf97316, Math.round(en.dmg * 0.72), Math.max(0.55, telDur), 0.34, 0);
-                                en.blitzState = {
-                                    phase: 'telegraph',
-                                    timer: telDur,
-                                    target: firstTarget,
-                                    chainsLeft: hops
-                                };
-                            } else if (nextIdx === 1) {
-                                // Pattern 2: Mag-Lev Sweeping Laser Wheel (4/6/8-Spoke Wall-Piercing Wheel) + 5-Lane Track Overload
-                                AudioEngine.sfx('arcane');
-                                const spokes = en.phase >= 3 ? 8 : (en.phase >= 2 ? 6 : 4);
-                                const rotDir = Math.random() < 0.5 ? 1 : -1;
-                                const rotSpd = (en.phase >= 3 ? 0.62 : (en.phase >= 2 ? 0.52 : 0.42)) * rotDir;
-                                const baseAng = Math.atan2(toPlayer.x, toPlayer.z);
-                                for (let s = 0; s < spokes; s++) {
-                                    const ang = baseAng + (s / spokes) * Math.PI * 2;
-                                    this.spawnWallPiercingLaser(en.pos.clone(), ang, s % 2 === 0 ? 0xf97316 : 0x38bdf8, Math.round(en.dmg * 0.48), 1.05, 2.55, rotSpd);
+                            this.runWithAbilityTracking(en, () => {
+                                if (nextIdx === 0) {
+                                    // Pattern 1: Rail-Slipstream Chained Blitz (longer telegraph + faster dash + broken-sphere overshoot!)
+                                    AudioEngine.sfx('bossRoar');
+                                    const hops = en.phase >= 2 ? 2 : 1;
+                                    const firstTarget = this.player.pos.clone().setY(0);
+                                    firstTarget.x = Math.max(-27.0, Math.min(27.0, firstTarget.x));
+                                    firstTarget.z = Math.max(-16.5, Math.min(16.5, firstTarget.z));
+                                    const telDur = en.phase >= 2 ? 0.82 : 0.88;
+                                    const aimA = Math.atan2(firstTarget.x - en.pos.x, firstTarget.z - en.pos.z);
+                                    this.spawnTelegraph(firstTarget.x, firstTarget.z, 4.4, telDur, Math.round(en.dmg * 0.88));
+                                    this.spawnWallPiercingLaser(en.pos.clone(), aimA, 0xf97316, Math.round(en.dmg * 0.72), telDur, 0.34, 0);
+                                    en.blitzState = {
+                                        phase: 'telegraph',
+                                        timer: telDur,
+                                        target: firstTarget,
+                                        chainsLeft: hops
+                                    };
+                                } else if (nextIdx === 1) {
+                                    // Pattern 2: Faster-Spinning Mag-Lev Laser Wheel + 5-Lane Salvo
+                                    AudioEngine.sfx('arcane');
+                                    const spokes = en.phase >= 2 ? 6 : 5;
+                                    const rotDir = Math.random() < 0.5 ? 1 : -1;
+                                    const rotSpd = (en.phase >= 2 ? 0.80 : 0.65) * rotDir;
+                                    const baseAng = Math.atan2(toPlayer.x, toPlayer.z);
+                                    for (let s = 0; s < spokes; s++) {
+                                        const ang = baseAng + (s / spokes) * Math.PI * 2;
+                                        this.spawnWallPiercingLaser(en.pos.clone(), ang, s % 2 === 0 ? 0xf97316 : 0x38bdf8, Math.round(en.dmg * 0.50), 0.92, 2.65, rotSpd);
+                                    }
+                                    [-5.2, -2.6, 0, 2.6, 5.2].forEach(offset => {
+                                        const railPerp = new THREE.Vector3(-toPlayer.z, 0, toPlayer.x).multiplyScalar(offset);
+                                        const spawnPt = en.pos.clone().add(railPerp).setY(en.pos.y || 0);
+                                        this.spawnProjectile(spawnPt, toPlayer, 27.0, Math.round(en.dmg * 0.56), false, 0x00d2ff, false, false, 0, 44);
+                                    });
+                                } else {
+                                    // Pattern 3: Larger/Faster Stratosphere Mortar Cascade
+                                    AudioEngine.sfx('bossRoar');
+                                    const shellCount = en.phase >= 2 ? 9 : 7;
+                                    en.mortarCascade = { remaining: shellCount, tick: 0.05 };
                                 }
-                                [-5.0, -2.5, 0, 2.5, 5.0].forEach(offset => {
-                                    const railPerp = new THREE.Vector3(-toPlayer.z, 0, toPlayer.x).multiplyScalar(offset);
-                                    const spawnPt = en.pos.clone().add(railPerp).setY(en.pos.y || 0);
-                                    this.spawnProjectile(spawnPt, toPlayer, 25.0, Math.round(en.dmg * 0.54), false, 0x00d2ff, false, false, 0, 44);
-                                });
-                            } else {
-                                // Pattern 3: Stratosphere Mortar Cascade (6/8/10 staggered telegraphed shells -> explosion + slag craters!)
-                                AudioEngine.sfx('bossRoar');
-                                const shellCount = en.phase >= 3 ? 10 : (en.phase >= 2 ? 8 : 6);
-                                en.mortarCascade = { remaining: shellCount, tick: 0.05 };
-                            }
+                            });
                         }
 
                     } else if (en.behavior === 'spectral_shipwright') {
@@ -43442,7 +44438,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         }
 
                         // Shared Special Cycle (Weighted 20/40/40 -> 30/35/35 + smart cover/vortex check!)
-                        if (en.specialTimer <= 0 && !en.shipwrightVortex) {
+                        if (en.specialTimer <= 0 && !this.isBossAbilityBusy(en) && !en.shipwrightVortex) {
                             const swW = this.getBossBaseWeights(en, 1);
                             if (en.shipwrightVortex) swW[1] = 0;
                             if ((en._playerCoverTime || 0) >= 1.8) this.adjustBossAbilityWeights(swW, 0, 10);
@@ -43452,53 +44448,55 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                             en.attackTimer = Math.max(en.attackTimer, 1.35);
                             en.atkAnimDur = 0.42; en.atkAnimTimer = 0.42; en.atkStyle = 'special'; en.atkComboFlip = (en.atkComboFlip || 0) + 1;
 
-                            if (nextIdx === 0) {
-                                // Pattern 1: Magnetic Hull Shrapnel (3/4/5 telegraphed hull anchor drops -> 8-way radial shrapnel burst)
-                                AudioEngine.sfx('bossRoar');
-                                const dropCnt = en.phase >= 3 ? 5 : (en.phase >= 2 ? 4 : 3);
-                                for (let dIdx = 0; dIdx < dropCnt; dIdx++) {
-                                    const aOff = (dIdx / dropCnt) * Math.PI * 2;
-                                    const distOff = dIdx === 0 ? 0 : 6.2;
-                                    const tx = Math.max(-27.0, Math.min(27.0, this.player.pos.x + Math.cos(aOff) * distOff));
-                                    const tz = Math.max(-16.5, Math.min(16.5, this.player.pos.z + Math.sin(aOff) * distOff));
-                                    this.spawnTelegraph(tx, tz, 3.6, 0.88, Math.round(en.dmg * 0.72), () => {
-                                        if (this.isDefeatPending || this.mode !== 'dungeon') return;
-                                        AudioEngine.sfx('explosion');
-                                        this.spawnSphereExplosionVisual(new THREE.Vector3(tx, 0, tz), 3.6, 0x818cf8);
-                                        const spokes = en.phase >= 3 ? 8 : 6;
-                                        for (let k = 0; k < spokes; k++) {
-                                            const sAng = (k / spokes) * Math.PI * 2 + dIdx * 0.3;
-                                            this.spawnProjectile(new THREE.Vector3(tx, 0, tz), new THREE.Vector3(Math.cos(sAng), 0, Math.sin(sAng)), 18.0, Math.round(en.dmg * 0.42), false, 0xc7d2fe, false, false, 0, 22);
-                                        }
-                                    });
+                            this.runWithAbilityTracking(en, () => {
+                                if (nextIdx === 0) {
+                                    // Pattern 1: Magnetic Hull Shrapnel (3/4/5 telegraphed hull anchor drops -> 8-way radial shrapnel burst)
+                                    AudioEngine.sfx('bossRoar');
+                                    const dropCnt = en.phase >= 3 ? 5 : (en.phase >= 2 ? 4 : 3);
+                                    for (let dIdx = 0; dIdx < dropCnt; dIdx++) {
+                                        const aOff = (dIdx / dropCnt) * Math.PI * 2;
+                                        const distOff = dIdx === 0 ? 0 : 6.2;
+                                        const tx = Math.max(-27.0, Math.min(27.0, this.player.pos.x + Math.cos(aOff) * distOff));
+                                        const tz = Math.max(-16.5, Math.min(16.5, this.player.pos.z + Math.sin(aOff) * distOff));
+                                        this.spawnTelegraph(tx, tz, 3.6, 0.88, Math.round(en.dmg * 0.72), () => {
+                                            if (this.isDefeatPending || this.mode !== 'dungeon') return;
+                                            AudioEngine.sfx('explosion');
+                                            this.spawnSphereExplosionVisual(new THREE.Vector3(tx, 0, tz), 3.6, 0x818cf8);
+                                            const spokes = en.phase >= 3 ? 8 : 6;
+                                            for (let k = 0; k < spokes; k++) {
+                                                const sAng = (k / spokes) * Math.PI * 2 + dIdx * 0.3;
+                                                this.spawnProjectile(new THREE.Vector3(tx, 0, tz), new THREE.Vector3(Math.cos(sAng), 0, Math.sin(sAng)), 18.0, Math.round(en.dmg * 0.42), false, 0xc7d2fe, false, false, 0, 22);
+                                            }
+                                        });
+                                    }
+                                } else if (nextIdx === 1) {
+                                    // Pattern 2: Singularity Core Vortex (Gravity Well + Orbital Plasma Pulse)
+                                    AudioEngine.sfx('forcefield');
+                                    const vxX = Math.max(-18, Math.min(18, en.pos.x * 0.5));
+                                    const vxZ = Math.max(-10, Math.min(10, en.pos.z * 0.5));
+                                    const vGrp = new THREE.Group();
+                                    vGrp.position.set(vxX, 0, vxZ);
+                                    const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.95, 1), new THREE.MeshBasicMaterial({ color: 0x312e81, wireframe: true }));
+                                    core.position.y = 1.4;
+                                    const ring = new THREE.Mesh(new THREE.RingGeometry(3.8, 4.2, 28), new THREE.MeshBasicMaterial({ color: 0x818cf8, side: THREE.DoubleSide, transparent: true, opacity: 0.75 }));
+                                    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.08;
+                                    vGrp.add(core, ring);
+                                    this.scene.add(vGrp);
+                                    this.worldMeshes.push(vGrp);
+                                    en.shipwrightVortex = { x: vxX, z: vxZ, timer: en.phase >= 3 ? 3.8 : 3.2, pulseTick: 0.3, mesh: vGrp };
+                                } else {
+                                    // Pattern 3: Hard-Light Scrapping Beams (4/6/8 rotating wall-piercing plasma cutter beams)
+                                    AudioEngine.sfx('arcane');
+                                    const spokes = en.phase >= 3 ? 8 : (en.phase >= 2 ? 6 : 4);
+                                    const rotDir = Math.random() < 0.5 ? 1 : -1;
+                                    const rotSpd = (en.phase >= 3 ? 0.58 : (en.phase >= 2 ? 0.48 : 0.38)) * rotDir;
+                                    const baseAng = Math.atan2(toPlayer.x, toPlayer.z);
+                                    for (let s = 0; s < spokes; s++) {
+                                        const ang = baseAng + (s / spokes) * Math.PI * 2;
+                                        this.spawnWallPiercingLaser(en.pos.clone(), ang, s % 2 === 0 ? 0x818cf8 : 0x22d3ee, Math.round(en.dmg * 0.48), 1.05, 2.55, rotSpd);
+                                    }
                                 }
-                            } else if (nextIdx === 1) {
-                                // Pattern 2: Singularity Core Vortex (Gravity Well + Orbital Plasma Pulse)
-                                AudioEngine.sfx('forcefield');
-                                const vxX = Math.max(-18, Math.min(18, en.pos.x * 0.5));
-                                const vxZ = Math.max(-10, Math.min(10, en.pos.z * 0.5));
-                                const vGrp = new THREE.Group();
-                                vGrp.position.set(vxX, 0, vxZ);
-                                const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.95, 1), new THREE.MeshBasicMaterial({ color: 0x312e81, wireframe: true }));
-                                core.position.y = 1.4;
-                                const ring = new THREE.Mesh(new THREE.RingGeometry(3.8, 4.2, 28), new THREE.MeshBasicMaterial({ color: 0x818cf8, side: THREE.DoubleSide, transparent: true, opacity: 0.75 }));
-                                ring.rotation.x = -Math.PI / 2; ring.position.y = 0.08;
-                                vGrp.add(core, ring);
-                                this.scene.add(vGrp);
-                                this.worldMeshes.push(vGrp);
-                                en.shipwrightVortex = { x: vxX, z: vxZ, timer: en.phase >= 3 ? 3.8 : 3.2, pulseTick: 0.3, mesh: vGrp };
-                            } else {
-                                // Pattern 3: Hard-Light Scrapping Beams (4/6/8 rotating wall-piercing plasma cutter beams)
-                                AudioEngine.sfx('arcane');
-                                const spokes = en.phase >= 3 ? 8 : (en.phase >= 2 ? 6 : 4);
-                                const rotDir = Math.random() < 0.5 ? 1 : -1;
-                                const rotSpd = (en.phase >= 3 ? 0.58 : (en.phase >= 2 ? 0.48 : 0.38)) * rotDir;
-                                const baseAng = Math.atan2(toPlayer.x, toPlayer.z);
-                                for (let s = 0; s < spokes; s++) {
-                                    const ang = baseAng + (s / spokes) * Math.PI * 2;
-                                    this.spawnWallPiercingLaser(en.pos.clone(), ang, s % 2 === 0 ? 0x818cf8 : 0x22d3ee, Math.round(en.dmg * 0.48), 1.05, 2.55, rotSpd);
-                                }
-                            }
+                            });
                         }
 
                     } else if (en.behavior === 'tartarus_prime') {
@@ -44047,8 +45045,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     en._playerCoverTime = Math.max(0, (en._playerCoverTime || 0) - dt * 2.0);
                 }
 
-                const seraphBusy = this.isSeraphimBoss(en) && Boolean(en._activeLenses || en._activeStarlet || en._activeSwordVolley);
-                if (!en.isAirborne && !en.inBlitzSequence && !seraphBusy && !en._meltdownChanneling) {
+                if (!this.isBossAbilityBusy(en)) {
                     const leviAblM = (en.id === 'omni' && typeof this.getLeviathanStacks === 'function') ? (1 + 0.02 * this.getLeviathanStacks(en)) : 1.0;
                     en.specialTimer -= dt * slowMult * leviAblM;
                     if (en.specialTimer <= 0) {
@@ -44481,7 +45478,74 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     }
 
                     if (p.fromPlayer && p.life > 0 && !(swData && swData.bouncingToPlayer)) {
+                    const isPureBullet = !p.isAbility && !p.isCardProj && !p.isBuzzsawProj && !p.isKunaiProj && !p.isHarpoonProj && !p.mindControlPayload;
+                    const sphereTmp = new THREE.Vector3();
                     for (const en of this.enemies) {
+                        // Iron Zephyr Phase 3 Hyper-Mirage Clones Hit Detection
+                        if (en.behavior === 'conductor9' && en.hp > 0 && en._zephyrMirageState && Array.isArray(en._zephyrMirageState.clones) && !p.hitSet.has(en)) {
+                            const mir = en._zephyrMirageState;
+                            let hitClone = null;
+                            for (const cl of mir.clones) {
+                                if (!cl || !cl.alive || !cl.pos) continue;
+                                const distM = Math.hypot(p.pos.x - cl.pos.x, p.pos.z - cl.pos.z);
+                                if (distM <= 2.45) { hitClone = cl; break; }
+                            }
+                            if (hitClone) {
+                                p.hitSet.add(en);
+                                hitClone.alive = false;
+                                if (hitClone.mesh) hitClone.mesh.visible = false;
+                                AudioEngine.sfx('explosion');
+                                this.spawnBurstParticles(hitClone.pos.clone().setY(1.3), 0xf97316, 18);
+                                this.spawnFloatingText(hitClone.pos, '💥 MIRAGE SHATTERED!', '#facc15', 'text-sm');
+                                // All active mirages share Zephyr's reaction: wobble + smoke puffs
+                                mir.clones.forEach(c => {
+                                    if (c && c.alive) {
+                                        c.wobbleTimer = 0.70;
+                                        this.spawnBurstParticles(c.pos.clone().setY(2.8), 0x94a3b8, 10);
+                                    }
+                                });
+                                this.damageEnemy(en, p.dmg, true, !isPureBullet, false, Boolean(swData && swData.forceCrit), false);
+                                const aliveMirages = mir.clones.filter(c => c && c.alive);
+                                if (aliveMirages.length <= 1 && typeof this.endZephyrMirageAbility === 'function') {
+                                    this.endZephyrMirageAbility(en);
+                                }
+                                if (!p.piercing) { p.life = 0; break; }
+                                continue;
+                            }
+                            // While mirages are active, boss main mesh is replaced by the 5 clones
+                            continue;
+                        }
+
+                        // Iron Zephyr 6 Breakable Wheel Shield Spheres (shield bullets only; abilities bypass!)
+                        if (isPureBullet && en.behavior === 'conductor9' && en.hp > 0 && Array.isArray(en.zephyrWheelSpheres) && !p.hitSet.has(en) && en.bodyRig?.userData?.animParts?.zephyrWheelSpheres) {
+                            const orbs = en.bodyRig.userData.animParts.zephyrWheelSpheres;
+                            let blockedIdx = -1;
+                            for (let oi = 0; oi < orbs.length; oi++) {
+                                if ((en.zephyrWheelSpheres[oi] || 0) <= 0) continue;
+                                const oObj = orbs[oi];
+                                if (!oObj || !oObj.mesh) continue;
+                                oObj.mesh.getWorldPosition(sphereTmp);
+                                for (let si = 1; si <= 3; si++) {
+                                    const tx = prevProjPos.x + (p.pos.x - prevProjPos.x) * (si / 3);
+                                    const tz = prevProjPos.z + (p.pos.z - prevProjPos.z) * (si / 3);
+                                    if (Math.hypot(tx - sphereTmp.x, tz - sphereTmp.z) <= 0.68) {
+                                        blockedIdx = oi;
+                                        break;
+                                    }
+                                }
+                                if (blockedIdx !== -1) break;
+                            }
+                            if (blockedIdx !== -1) {
+                                en.zephyrWheelSpheres[blockedIdx] = Math.max(0, (en.zephyrWheelSpheres[blockedIdx] || 0) - 1);
+                                const remHp = en.zephyrWheelSpheres[blockedIdx];
+                                p.hitSet.add(en);
+                                AudioEngine.sfx(remHp <= 0 ? 'shieldBreak' : 'shieldHit');
+                                this.spawnBurstParticles(sphereTmp.clone().setY(0.9), remHp <= 0 ? 0xef4444 : 0xf97316, remHp <= 0 ? 22 : 8);
+                                if (!p.piercing) { p.life = 0; break; }
+                                continue;
+                            }
+                        }
+
                         const hitPad = p.isBuzzsawProj ? 0.50 : 0.15;
                         let hitEnPt = null;
                         if (!p.hitSet.has(en) && Math.abs((p.pos.y || 0) - (en.pos.y || 0)) <= 1.45 && (en.mindControlTimer || 0) <= 0) {
@@ -44677,12 +45741,44 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
                             const hadCardMark = Boolean(en.cardMark);
                             const canRefund = swData ? Boolean(swData.isPrimaryPellet) : true;
+                            this._lastDealtDmg = 0;
                             this.damageEnemy(en, p.dmg, true, false, false, Boolean(swData && swData.forceCrit), canRefund);
+                            const hitDealt = this._lastDealtDmg || p.dmg;
                             if (hadCardMark && en.cardMark) {
                                 this.triggerCardMarkActivation(en, p.dmg);
                             }
 
                             if (swData) {
+                                if (swData.bleedPct > 0 && en.hp > 0) {
+                                    const addBleed = Math.max(1, Math.round(hitDealt * swData.bleedPct));
+                                    en._blessingBleedPool = (en._blessingBleedPool || 0) + addBleed;
+                                    en._blessingBleedTimer = 3.0;
+                                    if (en._blessingBleedFloatTick === undefined) en._blessingBleedFloatTick = 0.25;
+                                }
+                                if (swData.bounce10m > 0 && !p.isBounceChild) {
+                                    const bTarget = this.enemies
+                                        .filter(other => other !== en && other.hp > 0 && !other.isAirborne && (other.mindControlTimer || 0) <= 0 && Math.abs((other.pos.y || 0) - (en.pos.y || 0)) <= 2.5 && other.pos.distanceTo(en.pos) <= 10.0)
+                                        .sort((a, b) => a.pos.distanceTo(en.pos) - b.pos.distanceTo(en.pos))[0];
+                                    if (bTarget) {
+                                        const bDmg = Math.max(1, Math.round(p.dmg * swData.bounce10m));
+                                        const bGeo = new THREE.BufferGeometry().setFromPoints([
+                                            en.pos.clone().setY((en.pos.y || 0) + 1.15),
+                                            bTarget.pos.clone().setY((bTarget.pos.y || 0) + 1.15)
+                                        ]);
+                                        const bLine = new THREE.Line(bGeo, new THREE.LineBasicMaterial({ color: 0xe879f9, transparent: true, opacity: 0.95 }));
+                                        bLine.frustumCulled = false;
+                                        this.scene.add(bLine);
+                                        if (!this.bossCustomEffects) this.bossCustomEffects = [];
+                                        this.bossCustomEffects.push({
+                                            mesh: bLine,
+                                            life: 0.16,
+                                            update: () => true,
+                                            cleanup: () => { bGeo.dispose(); this.scene.remove(bLine); }
+                                        });
+                                        this.spawnBurstParticles(bTarget.pos.clone().setY((bTarget.pos.y || 0) + 1.1), 0xe879f9, 7);
+                                        this.damageEnemy(bTarget, bDmg, true, false, false, false, false);
+                                    }
+                                }
                                 if (swData.isNeedler && en.hp > 0) {
                                     en.needleStacks = (en.needleStacks || 0) + 1;
                                     if (en.needleStacks >= (swData.needleThreshold || 8)) {
@@ -52466,21 +53562,34 @@ ${selLog.text}
             if (Math.abs((en.pos.y || 0) - (p.pos.y || 0)) > 2.4) return;
             const toEn = en.pos.clone().sub(p.pos).setY(0);
             const dist = toEn.length();
+            let hitSword = false;
             if (dist <= reach + (en.hitRadius || 1.15) * 0.55) {
-                const dot = dist < 0.8 ? 1.0 : toEn.normalize().dot(fwd);
-                if (dot >= Math.cos(halfArcRad)) {
-                    const wasAlive = en.hp > 0;
-                    this.damageEnemy(en, slashDmg, true, true, false, false, false);
-                    if (wasAlive && en.hp <= 0 && !en.isDummy) {
-                        p.stamina = Math.min(p.maxStamina, p.stamina + Math.round(p.maxStamina * 0.15));
-                        p.staminaDelay = 0;
-                        if ((p.swordBonusTimeUsed || 0) < 5.0) {
-                            const addT = Math.min(0.25, 5.0 - (p.swordBonusTimeUsed || 0));
-                            p.swordBonusTimeUsed = (p.swordBonusTimeUsed || 0) + addT;
-                            p.swordModeTimer += addT;
-                            if (p.swordModeTimer > (p.swordMaxDuration || 0)) {
-                                p.swordMaxDuration = p.swordModeTimer;
-                            }
+                const dot = dist < 0.8 ? 1.0 : toEn.clone().normalize().dot(fwd);
+                if (dot >= Math.cos(halfArcRad)) hitSword = true;
+            }
+            if (!hitSword && en.hitboxCapsules) {
+                for (const angOff of [0, -halfArcRad * 0.65, halfArcRad * 0.65, -halfArcRad * 0.3, halfArcRad * 0.3]) {
+                    const sAng = p.rotY + angOff;
+                    const sDir = new THREE.Vector3(Math.sin(sAng), 0, Math.cos(sAng));
+                    if (this.isPointHittingEnemy(p.pos.clone().addScaledVector(sDir, reach * 0.55), en, 0.6) ||
+                        this.isPointHittingEnemy(p.pos.clone().addScaledVector(sDir, reach), en, 0.6)) {
+                        hitSword = true;
+                        break;
+                    }
+                }
+            }
+            if (hitSword) {
+                const wasAlive = en.hp > 0;
+                this.damageEnemy(en, slashDmg, true, true, false, false, false);
+                if (wasAlive && en.hp <= 0 && !en.isDummy) {
+                    p.stamina = Math.min(p.maxStamina, p.stamina + Math.round(p.maxStamina * 0.15));
+                    p.staminaDelay = 0;
+                    if ((p.swordBonusTimeUsed || 0) < 5.0) {
+                        const addT = Math.min(0.25, 5.0 - (p.swordBonusTimeUsed || 0));
+                        p.swordBonusTimeUsed = (p.swordBonusTimeUsed || 0) + addT;
+                        p.swordModeTimer += addT;
+                        if (p.swordModeTimer > (p.swordMaxDuration || 0)) {
+                            p.swordMaxDuration = p.swordModeTimer;
                         }
                     }
                 }
@@ -52589,9 +53698,9 @@ ${selLog.text}
         return _origSpawnProjV2.apply(this, arguments);
     };
 
-    // Custom Beam Radius, Bright White Inner Core, & Optional followEntity support
-        Game.spawnWallPiercingLaser = function (originPos, angle, colorHex, tickDmg, telegraphDur = 0.85, activeDur = 1.75, rotSpeed = 0, beamRadius = 0.68, followEntity = null) {
-            const safeTelegraphDur = Math.max(0.55, telegraphDur || 0.75);
+    // Custom Beam Radius, Bright White Inner Core, Optional followEntity & fixedTargetPos support
+        Game.spawnWallPiercingLaser = function (originPos, angle, colorHex, tickDmg, telegraphDur = 0.85, activeDur = 1.75, rotSpeed = 0, beamRadius = 0.68, followEntity = null, fixedTargetPos = null) {
+            const safeTelegraphDur = followEntity ? Math.max(0.32, telegraphDur || 0.50) : Math.max(0.55, telegraphDur || 0.75);
             const len = 64.0;
             const grp = new THREE.Group();
             grp.position.set(originPos.x, (originPos.y || 0) + 1.05, originPos.z);
@@ -52609,10 +53718,13 @@ ${selLog.text}
             beamMesh.visible = false;
             grp.add(warnMesh, beamMesh);
             this.scene.add(grp);
-            this.bossLasers.push({
+            const laserObj = {
                 mesh: grp, warnMesh, beamMesh, pos: new THREE.Vector3(originPos.x, originPos.y || 0, originPos.z),
-                angle, rotSpeed, len, hitRadius: beamRadius + 0.18, telegraphDur: safeTelegraphDur, activeDur, elapsed: 0, tickDmg, tickTimer: 0, soundPlayed: false, followEntity
-            });
+                angle, rotSpeed, len, hitRadius: beamRadius + 0.18, telegraphDur: safeTelegraphDur, activeDur, elapsed: 0, tickDmg, tickTimer: 0, soundPlayed: false, followEntity,
+                fixedTargetPos: fixedTargetPos ? fixedTargetPos.clone() : null
+            };
+            this.bossLasers.push(laserObj);
+            return laserObj;
         };
 
         const _origSkillDesc = Game.getSkillRealDesc;
@@ -53685,7 +54797,7 @@ ${selLog.text}
                             if (G.camera) {
                 const baseFov = cfg.fov || 50;
                 const arch = safe(() => G.getEquippedArchetype());
-                const isSnipAds = Boolean(G.player && G.player.isADS && (G.player.swordModeTimer || 0) <= 0 && ((arch && arch.weaponClass === 'Sniper') || (G.player.sniperShotsRemaining || 0) > 0));
+                const isSnipAds = Boolean(G.player && G.player.isADS && (G.player.swordModeTimer || 0) <= 0 && ((arch && arch.weaponClass === 'Sniper') || (G.player.sniperShotsRemaining || 0) > 0 || safe(() => G.getDerivedStats().adsFovGrant)));
                 const targetFov = isSnipAds ? (baseFov * 1.20) : baseFov;
                 if (Math.abs(G.camera.fov - targetFov) > 0.05) {
                     G.camera.fov = THREE.MathUtils.lerp(G.camera.fov, targetFov, 12 * raw);
@@ -57586,7 +58698,7 @@ ${selLog.text}
 
             const origSpawnLaser = Game.spawnWallPiercingLaser;
             Game.spawnWallPiercingLaser = function (originPos, angle, colorHex, tickDmg, telegraphDur = 0.85, activeDur = 1.75, rotSpeed = 0) {
-                origSpawnLaser.apply(this, arguments);
+                const res = origSpawnLaser.apply(this, arguments);
                 if (Coop.isHost() && !Coop.inSyncedBossUlt) {
                     Coop.broadcast({
                         t: 'EN_LASER',
@@ -57601,6 +58713,7 @@ ${selLog.text}
                         rotSpd: rotSpeed
                     });
                 }
+                return res;
             };
 
             const origSpawnPool = Game.spawnLingeringHazardPool;
