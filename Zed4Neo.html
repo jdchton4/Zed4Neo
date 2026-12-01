@@ -43632,7 +43632,10 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     return;
                 }
 
-                if (!canEngageElev) return;
+                if (!canEngageElev) {
+                    if (en.bodyRig && en.isBoss) this.updateEnemyBodyRigAnim(en, dt, dist, false, slowMult);
+                    return;
+                }
 
                             if (en.isStimDropper) {
                 en.gimmickCastTimer = (en.gimmickCastTimer || 3.5) - dt * slowMult;
