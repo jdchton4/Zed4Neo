@@ -5732,18 +5732,18 @@ boss_tensor: {
             t2_trig: { id: 't2_trig', tier: 2, price: 650, short: 'T2-Trig', name: 'Match-Grade Trigger', color: 'text-sky-300' },
             t2_furn: { id: 't2_furn', tier: 2, price: 650, short: 'T2-Chas', name: 'Mag-Alloy Chassis', color: 'text-sky-300' },
             t2_gas: { id: 't2_gas', tier: 2, price: 650, short: 'T2-Gas', name: 'Adjustable Gas Block', color: 'text-sky-300' },
-            t3_rec: { id: 't3_rec', tier: 3, price: 10000, short: 'T3-Rec', name: 'Graphene Frame', color: 'text-orange-400' },
-            t3_brl: { id: 't3_brl', tier: 3, price: 10000, short: 'T3-Brl', name: 'Mag-Lev Rail Barrel', color: 'text-orange-400' },
-            t3_bolt: { id: 't3_bolt', tier: 3, price: 10000, short: 'T3-Breech', name: 'Reinforced Magnetic Breech', color: 'text-orange-400' },
-            t3_trig: { id: 't3_trig', tier: 3, price: 10000, short: 'T3-Trig', name: 'Optic-Relay Trigger', color: 'text-orange-400' },
-            t3_furn: { id: 't3_furn', tier: 3, price: 10000, short: 'T3-Stock', name: 'Nanotube Exo-Stock', color: 'text-orange-400' },
-            t3_core: { id: 't3_core', tier: 3, price: 10000, short: 'T3-Coil', name: 'Plasma Superconductor', color: 'text-orange-400' },
-            t4_rec: { id: 't4_rec', tier: 4, price: 25000, short: 'T4-Rec', name: 'Star-Alloy Frame', color: 'text-yellow-300' },
-            t4_brl: { id: 't4_brl', tier: 4, price: 25000, short: 'T4-Brl', name: 'Vacuum-Bore Barrel', color: 'text-yellow-300' },
-            t4_bolt: { id: 't4_bolt', tier: 4, price: 25000, short: 'T4-Breech', name: 'Phase-Lock Breech', color: 'text-yellow-300' },
-            t4_trig: { id: 't4_trig', tier: 4, price: 25000, short: 'T4-Trig', name: 'Direct-Link Hair Trigger', color: 'text-yellow-300' },
-            t4_furn: { id: 't4_furn', tier: 4, price: 25000, short: 'T4-Stock', name: 'Solar-Weave Chassis', color: 'text-yellow-300' },
-            t4_core: { id: 't4_core', tier: 4, price: 25000, short: 'T4-Core', name: 'Dyson Igniter Core', color: 'text-yellow-300' }
+            t3_rec: { id: 't3_rec', tier: 3, price: 1800, short: 'T3-Rec', name: 'Graphene Frame', color: 'text-orange-400' },
+            t3_brl: { id: 't3_brl', tier: 3, price: 1800, short: 'T3-Brl', name: 'Mag-Lev Rail Barrel', color: 'text-orange-400' },
+            t3_bolt: { id: 't3_bolt', tier: 3, price: 1800, short: 'T3-Breech', name: 'Reinforced Magnetic Breech', color: 'text-orange-400' },
+            t3_trig: { id: 't3_trig', tier: 3, price: 1800, short: 'T3-Trig', name: 'Optic-Relay Trigger', color: 'text-orange-400' },
+            t3_furn: { id: 't3_furn', tier: 3, price: 1800, short: 'T3-Stock', name: 'Nanotube Exo-Stock', color: 'text-orange-400' },
+            t3_core: { id: 't3_core', tier: 3, price: 1800, short: 'T3-Coil', name: 'Plasma Superconductor', color: 'text-orange-400' },
+            t4_rec: { id: 't4_rec', tier: 4, price: 8500, short: 'T4-Rec', name: 'Star-Alloy Frame', color: 'text-yellow-300' },
+            t4_brl: { id: 't4_brl', tier: 4, price: 8500, short: 'T4-Brl', name: 'Vacuum-Bore Barrel', color: 'text-yellow-300' },
+            t4_bolt: { id: 't4_bolt', tier: 4, price: 8500, short: 'T4-Breech', name: 'Phase-Lock Breech', color: 'text-yellow-300' },
+            t4_trig: { id: 't4_trig', tier: 4, price: 8500, short: 'T4-Trig', name: 'Direct-Link Hair Trigger', color: 'text-yellow-300' },
+            t4_furn: { id: 't4_furn', tier: 4, price: 8500, short: 'T4-Stock', name: 'Solar-Weave Chassis', color: 'text-yellow-300' },
+            t4_core: { id: 't4_core', tier: 4, price: 8500, short: 'T4-Core', name: 'Dyson Igniter Core', color: 'text-yellow-300' }
         };
 
         const ATTACHMENT_MATS_META = {
@@ -5874,7 +5874,7 @@ boss_tensor: {
             desc: '5 Floors'
         },
         {
-            id: 'glacier', index: 3, floors: 6, checkpoints: [3], arenaSize: 118, tier: 1,
+            id: 'glacier', index: 3, floors: 6, checkpoints: [3], arenaSize: 118, tier: 2,
             name: 'Sector IV: Cryo-Mainframe Vault', subtitle: 'Sub-Zero Server Array',
             gimmickId: 'cryo_blizzard_vents', gimmickName: 'Sub-Zero Cryo Vents',
             signatureEnemy: 'phaseSkater', signatureEnemy2: 'prismTurretWalker',
@@ -5883,8 +5883,8 @@ boss_tensor: {
             boss: {
                 id: 'valkyrie', name: 'VALKYRIE-ZERO', title: 'Aerial Cryo-Interceptor Frame',
                 musicKey: 'boss_glacier',
-                hp: 32000,  // [BOSS_TUNING] ValkyrieZeroHPHere (Sector 4 Normal)
-                dmg: 78,    // [BOSS_TUNING] ValkyrieZeroDamageHere (Sector 4 Normal)
+                hp: 36000,  // [BOSS_TUNING] ValkyrieZeroHPHere (Sector 4 Normal)
+                dmg: 88,    // [BOSS_TUNING] ValkyrieZeroDamageHere (Sector 4 Normal)
                 color: 0x38bdf8, scale: 2.0, modelStyle: 'valkyrie_jet', behavior: 'aerial_kiter', maxPhases: 2,
                 patterns: ['Afterburner Sky-Dive & Ice Runway', 'Target-Painter Cryo-Swarm', 'Cyclone Frost-Funnel']
             },
@@ -5906,8 +5906,8 @@ boss_tensor: {
             boss: {
                 id: 'vaelen', name: 'DIRECTOR VAELEN', title: 'Cyber-Mantis Syndicate CEO',
                 musicKey: 'boss_cathedral',
-                hp: 58000,  // [BOSS_TUNING] VaelenHPHere (Sector 5 Normal)
-                dmg: 105,   // [BOSS_TUNING] VaelenDamageHere (Sector 5 Normal)
+                hp: 54000,  // [BOSS_TUNING] VaelenHPHere (Sector 5 Normal)
+                dmg: 112,   // [BOSS_TUNING] VaelenDamageHere (Sector 5 Normal)
                 color: 0xf43f5e, scale: 2.0, modelStyle: 'cyber_ninja', behavior: 'assassin_blinker', maxPhases: 2,
                 patterns: ['Syndicate Shadow-Clone Blitz', 'Monowire Guillotine Cage', 'Mantis Counter-Stance']
             },
@@ -5929,8 +5929,8 @@ boss_tensor: {
             boss: {
                 id: 'aetherion', name: 'AETHERION-AI', title: 'Gyroscope Overmind Core',
                 musicKey: 'boss_astral',
-                hp: 85000,  // [BOSS_TUNING] AetherionHPHere (Sector 6 Normal)
-                dmg: 132,   // [BOSS_TUNING] AetherionDamageHere (Sector 6 Normal)
+                hp: 76000,  // [BOSS_TUNING] AetherionHPHere (Sector 6 Normal)
+                dmg: 138,   // [BOSS_TUNING] AetherionDamageHere (Sector 6 Normal)
                 color: 0xc084fc, scale: 2.25, modelStyle: 'gyro_core', behavior: 'center_singularity', maxPhases: 2,
                 patterns: ['Orbiting Monolith Eclipse Wheel', 'Quantum Blink-Blitz & 360° Nova', 'Staggered Singularity Cascade']
             },
@@ -5943,7 +5943,7 @@ boss_tensor: {
             desc: '8 Floors'
         },
         {
-            id: 'nexus', index: 6, floors: 10, checkpoints: [3, 6], arenaSize: 148, tier: 2,
+            id: 'nexus', index: 6, floors: 10, checkpoints: [3, 6], arenaSize: 148, tier: 3,
             name: 'Sector VII: Protocol Omega', subtitle: '10-Floor Heavy Defense Gauntlet',
             gimmickId: 'overcharge_buff_pylons', gimmickName: 'Omega Overdrive Conduits',
             signatureEnemy: 'omegaJuggernaut', signatureEnemy2: 'aegisMedicDrone', gimmickEnemy: 'omegaStimTech',
@@ -5952,8 +5952,8 @@ boss_tensor: {
             boss: {
                 id: 'omni', name: 'OMEGA-LEVIATHAN', title: 'Quadruped War-Behemoth',
                 musicKey: 'boss_nexus',
-                hp: 121000, // [BOSS_TUNING] OmniLeviathanHPHere (Sector 7 Normal)
-                dmg: 165,   // [BOSS_TUNING] OmniLeviathanDamageHere (Sector 7 Normal)
+                hp: 120000, // [BOSS_TUNING] OmniLeviathanHPHere (Sector 7 Normal)
+                dmg: 168,   // [BOSS_TUNING] OmniLeviathanDamageHere (Sector 7 Normal)
                 color: 0xfbbf24, scale: 2.45, modelStyle: 'quad_behemoth', behavior: 'juggernaut_siege', maxPhases: 2,
                 patterns: ['Seismic Shock-Wave Stomp', 'Dorsal Silo ICBM & Cooling Rods', 'Reactor Meltdown Vent']
             },
@@ -5966,7 +5966,7 @@ boss_tensor: {
             desc: '10 Floors • 2 Checkpoints'
         },
         {
-            id: 'chrono', index: 7, floors: 11, checkpoints: [3, 6, 9], arenaSize: 154, tier: 2,
+            id: 'chrono', index: 7, floors: 11, checkpoints: [3, 6, 9], arenaSize: 154, tier: 3,
             name: 'Sector VIII: Abyssal Chrono-Reactor', subtitle: '11-Floor Temporal Drive Core',
             gimmickId: 'time_dilation_bubbles', gimmickName: 'Time-Dilation Stasis Domes',
             signatureEnemy: 'chronoWraith', signatureEnemy2: 'paradoxKnight', gimmickEnemy: 'chronoLobber',
@@ -5975,8 +5975,8 @@ boss_tensor: {
             boss: {
                 id: 'chronos', name: 'CHRONOS-OMEGA', title: '3-Phase Temporal Seraph',
                 musicKey: 'boss_chrono',
-                hp: 145000, // [BOSS_TUNING] ChronosOmegaHPHere (Sector 8 Normal)
-                dmg: 198,   // [BOSS_TUNING] ChronosOmegaDamageHere (Sector 8 Normal)
+                hp: 135000, // [BOSS_TUNING] ChronosOmegaHPHere (Sector 8 Normal)
+                dmg: 195,   // [BOSS_TUNING] ChronosOmegaDamageHere (Sector 8 Normal)
                 color: 0x2dd4bf, scale: 2.4, modelStyle: 'chrono_seraph', behavior: 'temporal_weaver', maxPhases: 3,
                 patterns: ['Clockwork Sundial Sweep', 'Paradox Echo Recording', 'Temporal Rewind Anchor']
             },
@@ -5989,7 +5989,7 @@ boss_tensor: {
             desc: '11 Floors • 3 Checkpoints'
         },
         {
-            id: 'dyson', index: 8, floors: 12, checkpoints: [3, 6, 9], arenaSize: 162, tier: 2,
+            id: 'dyson', index: 8, floors: 12, checkpoints: [3, 6, 9], arenaSize: 162, tier: 3,
             name: 'Sector IX: Celestial Dyson Citadel', subtitle: '12-Floor Solar Collector Ring',
             gimmickId: 'solar_orbital_beams', gimmickName: 'Sweeping Orbital Solar Beams',
             signatureEnemy: 'solarSeraph', signatureEnemy2: 'heliosChariot', gimmickEnemy: 'solarLensWeaver',
@@ -5998,15 +5998,15 @@ boss_tensor: {
             boss: {
                 id: 'seraphim', name: 'SERAPHIM-ZERO', title: '3-Phase Solar Dyson Architect',
                 musicKey: 'boss_dyson',
-                hp: 195000, // [BOSS_TUNING] SeraphimZeroHPHere (Sector 9 Normal)
-                dmg: 235,   // [BOSS_TUNING] SeraphimZeroDamageHere (Sector 9 Normal)
+                hp: 168000, // [BOSS_TUNING] SeraphimZeroHPHere (Sector 9 Normal)
+                dmg: 225,   // [BOSS_TUNING] SeraphimZeroDamageHere (Sector 9 Normal)
                 color: 0xfacc15, scale: 2.55, modelStyle: 'solar_architect', behavior: 'solar_architect', maxPhases: 3,
                 patterns: ['Stellar Ignition Lenses', 'White-Dwarf Accretion Starlet', 'Celestial Seraph-Blade Volley']
             },
             debrief: {
                 client: 'Executive Liquidation Board // Ticket #999-FINAL',
                 why: 'Top floor of the spire. Seraphim-Zero is venting raw solar plasma from the Dyson collector ring straight into the station grid. Put it down and your contract is officially complete.',
-                hazard: 'Orbital Solar Beams & Solar Lens Weavers — Each Solar Lens Weaver on the deck sustains 3–4 active drifting solar beams from the moment you arrive. Eliminate the Weavers to clear the beams!',
+                hazard: 'Orbital Solar Beams & Solar Lens Weavers — Each Solar Lens Weaver on the deck sustains 3 active drifting solar beams from the moment you arrive, and periodic Solar Flares surge across the arena. Eliminate the Weavers to clear their beams!',
                 bossNote: 'Seraphim-Zero spans 3 phases: suspends unshootable high-altitude Magnifying Lenses carving burning 2/s DoT trails into a 10m prominence blast, shields behind a 7.5m White-Dwarf Starlet before it hits critical mass & pulses 3 spaced pulsar rings, and queues 11–15 rapid homing Seraph-Blades. Direct ability and basic attack hits drop shootable Solar Shards that orbit Seraphim as 2-hit shields (empowering player damage & slowing her, and ejecting outward on phase change!).'
             },
             desc: '12 Floors • 3 Checkpoints'
@@ -6063,8 +6063,8 @@ boss_tensor: {
                 name: 'CONDUCTOR-9 "IRON ZEPHYR"',
                 title: 'Automated Locomotive Juggernaut',
                 musicKey: 'boss_train',
-                hp: 135000, // [BOSS_TUNING] Conductor9HPHere (Bonus I)
-                dmg: 178,   // [BOSS_TUNING] Conductor9DamageHere (Bonus I)
+                hp: 110000, // [BOSS_TUNING] Conductor9HPHere (Bonus I)
+                dmg: 155,   // [BOSS_TUNING] Conductor9DamageHere (Bonus I)
                 color: 0xf97316, scale: 1.65, speed: 7.4, modelStyle: 'locomotive_boss', behavior: 'conductor9', maxPhases: 3,
                 patterns: ['Rail-Slipstream Chained Blitz', 'Mag-Lev Sweeping Wheel', 'Stratosphere Mortar Cascade']
             },
@@ -7469,7 +7469,7 @@ const BOSS_INTERNAL_FILES = [
         summary: 'Quadruped heavy siege walker stacking volatile reactor recoil every time its ordnance blasts catch an operative.',
         basicKitSummary: '• 7-Rocket Micro-Salvo [MED]: Fires 7 high-arcing tracking missiles with ground landing rings.\n• Twin Gatling Suppression [LOW]: Rapid 5-round rotary bursts between salvos.\n• Heavy Stomp Slam [HI]: Close-range hull slam.',
         movesSummary: '• Seismic Shock-Wave Stomp [XHI + Expanding Ring]: Leaps airborne and slams into an expanding jumpable shock ring.\n• Siege-Lock Dual Beam Sweep [HI]: Converging dual orange beams paired with 3–4 forward blast pads.\n• Autonomous Mortar & Shield Pods [HI / Invuln Link]: Deploys 2–4 Siege Pods with sky-cyan link halo—break all pods to drop hull shield.',
-        passiveSummary: 'Overcharged Reactor Recoil: Explosion hits grant 1 independent 8s stack (max 5, no refresh at 5). Per stack: +2% basic attack rate, +2% ability rate, +4% explosion radius (up to +20% max), and -2% projectile & movement speed.',
+        passiveSummary: 'Overcharged Reactor Recoil: Explosion hits grant 1 independent 8s stack (max 5, no refresh at 5). Per stack: +2% basic attack rate, +2% ability rate, +5% explosion radius (up to +25% max), and -2% projectile & movement speed.',
         strategySummary: 'TELL: Yellow dorsal silo, pod tips, and leg pistons shift smoothly from Yellow toward Deep Crimson Red as stacks build; cyan ground halo & beacon rings mark active Mortar/Shield Pods.',
         generalReport: 'Leviathan is slow until fed Reactor stacks. Jump or dash across Seismic Shock rings (being airborne avoids ring hits), and immediately switch targets to Siege Pods whenever the cyan deck halo appears—leaving even 1 pod alive keeps his heavy hull DR active and feeds free mortar stacks.'
     },
@@ -10016,7 +10016,7 @@ const BOSS_INTERNAL_FILES = [
             const effLvl = tierBaseLvl + item.mk * 2;
             const rMult = { Standard: 1.0, 'Spec-Ops': 1.35, Prototype: 1.85, Zenith: 2.50 }[item.rarity] || 1.0;
 
-            const armorFlatTierMult = { Standard: 1.0, 'Spec-Ops': 1.85, Prototype: 3.40, Zenith: 5.80 }[item.rarity] || 1.0;
+            const armorFlatTierMult = { Standard: 1.0, 'Spec-Ops': 2.15, Prototype: 3.40, Zenith: 5.80 }[item.rarity] || 1.0;
             const fusionFlatMult = item.isOversaturated ? 1.55 : (item.isFused ? 1.25 : 1.0);
             const totalArmorFlatMult = armorFlatTierMult * fusionFlatMult;
             const fusionPctBump = item.isOversaturated ? 2 : (item.isFused ? 1 : 0);
@@ -10039,7 +10039,7 @@ const BOSS_INTERNAL_FILES = [
                 // Steep Innate Weapon Base Damage by Tier & Mk (Mk.I -> Mk.VII)
                 const gunTierTable = {
                     Standard: [35, 5],
-                    'Spec-Ops': [90, 11],
+                    'Spec-Ops': [105, 14],
                     Prototype: [240, 26],
                     Zenith: [560, 58]
                 }[item.rarity] || [35, 5];
@@ -10153,6 +10153,31 @@ const BOSS_INTERNAL_FILES = [
             return (normCnt >= 9 && hardCnt >= 9) || Boolean(st.tensorCleared);
         },
 
+        isHardModeSectorUnlocked(sectorIdx = 0) {
+            const st = this.state || {};
+            if (sectorIdx <= 0) return Boolean(st.clearedBiomes && st.clearedBiomes[8]);
+            return Boolean(st.clearedHardBiomes && st.clearedHardBiomes[sectorIdx - 1]);
+        },
+
+        isTierUnlocked(tierNum = 1) {
+            const st = this.state || {};
+            if (tierNum <= 1) return true;
+            const anyHmCleared = Object.values(st.clearedHardBiomes || {}).some(Boolean);
+            const hmUnlocked = Boolean(st.clearedBiomes && st.clearedBiomes[8]);
+            if (tierNum === 2) return (st.unlockedBiomes || 1) >= 4 || Boolean(st.clearedBiomes && st.clearedBiomes[2]) || hmUnlocked || anyHmCleared || Boolean(st.tensorCleared);
+            if (tierNum === 3) return (st.unlockedBiomes || 1) >= 7 || Boolean(st.clearedBiomes && st.clearedBiomes[5]) || hmUnlocked || anyHmCleared || Boolean(st.tensorCleared);
+            if (tierNum === 4) return Boolean(st.clearedHardBiomes && st.clearedHardBiomes[2]) || Boolean(st.tensorCleared);
+            return false;
+        },
+
+        getSectorFloorCount(sectorIdx = this.activeBiomeIndex, isHard = this.isHardMode) {
+            if (sectorIdx === 9) return 20;
+            const b = BIOMES[sectorIdx] || BIOMES[0];
+            if (!isHard) return b.floors || (3 + sectorIdx);
+            const hmFloors = [10, 10, 11, 12, 13, 14, 14, 15, 15];
+            return hmFloors[Math.max(0, Math.min(hmFloors.length - 1, sectorIdx))] || 10;
+        },
+
         isHellscapeSpawnActive() {
             return this.isTensorUnlocked() && !this.state.tensorCleared;
         },
@@ -10183,9 +10208,7 @@ const BOSS_INTERNAL_FILES = [
 
         getSectorParTimeSec(sectorIdx, isHard = false) {
             if (sectorIdx === 9) return 3600;
-            const b = BIOMES[sectorIdx] || BIOMES[0];
-            const baseFloors = b.floors || 3;
-            const floors = isHard ? (baseFloors + (baseFloors >= 7 ? 2 : 1)) : baseFloors;
+            const floors = this.getSectorFloorCount(sectorIdx, isHard);
             const minsPerFloor = isHard
                 ? (sectorIdx <= 3 ? 1.5 : 2.0)
                 : (sectorIdx <= 4 ? 1.0 : 1.25);
@@ -10378,17 +10401,14 @@ const BOSS_INTERNAL_FILES = [
             if (sectorIdx === 9 || this.isTensorRun) {
                 return [10, 18];
             }
-            const biome = BIOMES[sectorIdx] || BIOMES[0];
-            const baseFloors = biome.floors || 3;
+            const totalFloors = this.getSectorFloorCount(sectorIdx, isHard);
             if (isHard) {
-                const totalHmFloors = baseFloors + (baseFloors >= 7 ? 2 : 1);
-                if (totalHmFloors >= 12) return [5, 10];
-                if (totalHmFloors >= 7) return [5];
-                return [];
+                if (totalFloors >= 13) return [5, 10];
+                return [5];
             } else {
-                if (baseFloors >= 11) return [3, 6, 9];
-                if (baseFloors >= 8) return [3, 6];
-                if (baseFloors >= 5) return [3];
+                if (totalFloors >= 11) return [3, 6, 9];
+                if (totalFloors >= 8) return [3, 6];
+                if (totalFloors >= 5) return [3];
                 return [];
             }
         },
@@ -14687,7 +14707,10 @@ const BOSS_INTERNAL_FILES = [
                 }
             });
             const blizWarnEl = document.getElementById('hud-blizzard-warning');
-            if (blizWarnEl) blizWarnEl.classList.add('hidden');
+            if (blizWarnEl) {
+                blizWarnEl.classList.add('hidden');
+                blizWarnEl.dataset.bannerMode = '';
+            }
             if (typeof this.clearValkyrieMeltdown === 'function') this.clearValkyrieMeltdown();
             if (typeof this.clearVaelenCorpseMechanics === 'function') this.clearVaelenCorpseMechanics();
             if (typeof this.clearAetherionPassives === 'function') this.clearAetherionPassives();
@@ -16106,16 +16129,16 @@ const BOSS_INTERNAL_FILES = [
                     // Linear Post-Normal-Mode Hard Mode Profiles (HM1 follows Normal 9: T3 -> T3 NEO -> T4 -> T4 NEO/Overclock)
         getHardModeProfile(sectorIdx = this.activeBiomeIndex) {
             const profiles = [
-                // [BOSS_TUNING] Hard Mode Sector 1-9 Boss HP & Damage Anchors (bossHp = ...HPHere, bossDmg = ...DamageHere)
-                { equivStage: 'HM-I',   recLevel: 26, bossHp: 215000,  /* HardModeSector1HPHere */ bossDmg: 270, /* HardModeSector1DamageHere */ enHpMult: 9.2,  enDmgMult: 8.8,  enSpdMult: 1.16, rewardTier: 3, rewardMult: 4 },
-                { equivStage: 'HM-II',  recLevel: 28, bossHp: 285000,  /* HardModeSector2HPHere */ bossDmg: 315, /* HardModeSector2DamageHere */ enHpMult: 9.0,  enDmgMult: 8.2,  enSpdMult: 1.17, rewardTier: 3, rewardMult: 5 },
-                { equivStage: 'HM-III', recLevel: 30, bossHp: 410000,  /* HardModeSector3HPHere */ bossDmg: 370, /* HardModeSector3DamageHere */ enHpMult: 9.0,  enDmgMult: 7.4,  enSpdMult: 1.18, rewardTier: 3, rewardMult: 6 },
-                { equivStage: 'HM-IV',  recLevel: 32, bossHp: 560000,  /* HardModeSector4HPHere */ bossDmg: 435, /* HardModeSector4DamageHere */ enHpMult: 9.4,  enDmgMult: 7.2,  enSpdMult: 1.20, rewardTier: 4, rewardMult: 7 },
-                { equivStage: 'HM-V',   recLevel: 34, bossHp: 740000,  /* HardModeSector5HPHere */ bossDmg: 510, /* HardModeSector5DamageHere */ enHpMult: 5.5,  enDmgMult: 5.2,  enSpdMult: 1.21, rewardTier: 4, rewardMult: 8 },
-                { equivStage: 'HM-VI',  recLevel: 36, bossHp: 980000,  /* HardModeSector6HPHere */ bossDmg: 600, /* HardModeSector6DamageHere */ enHpMult: 5.8,  enDmgMult: 4.8,  enSpdMult: 1.22, rewardTier: 4, rewardMult: 9 },
-                { equivStage: 'HM-VII', recLevel: 38, bossHp: 1320000, /* HardModeSector7HPHere */ bossDmg: 710, /* HardModeSector7DamageHere */ enHpMult: 6.8,  enDmgMult: 4.9,  enSpdMult: 1.24, rewardTier: 4, rewardMult: 10 },
-                { equivStage: 'HM-VIII',recLevel: 40, bossHp: 1750000, /* HardModeSector8HPHere */ bossDmg: 830, /* HardModeSector8DamageHere */ enHpMult: 7.4,  enDmgMult: 4.8,  enSpdMult: 1.26, rewardTier: 4, rewardMult: 11 },
-                { equivStage: 'HM-IX',  recLevel: 42, bossHp: 2350000, /* HardModeSector9HPHere */ bossDmg: 960, /* HardModeSector9DamageHere */ enHpMult: 7.8,  enDmgMult: 5.0,  enSpdMult: 1.28, rewardTier: 4, rewardMult: 12 }
+                // [BOSS_TUNING] Hard Mode Sector 1-9 Boss HP & Damage Anchors (continuous linear escalation past Sector 9)
+                { equivStage: 'HM-I',   recLevel: 26, bossHp: 250000,  /* HardModeSector1HPHere */ bossDmg: 265, /* HardModeSector1DamageHere */ enHpMult: 16.90, enDmgMult: 9.08, enSpdMult: 1.15, rewardTier: 3, rewardMult: 4 },
+                { equivStage: 'HM-II',  recLevel: 28, bossHp: 345000,  /* HardModeSector2HPHere */ bossDmg: 315, /* HardModeSector2DamageHere */ enHpMult: 16.92, enDmgMult: 8.71, enSpdMult: 1.17, rewardTier: 3, rewardMult: 5 },
+                { equivStage: 'HM-III', recLevel: 30, bossHp: 480000,  /* HardModeSector3HPHere */ bossDmg: 375, /* HardModeSector3DamageHere */ enHpMult: 18.37, enDmgMult: 8.52, enSpdMult: 1.19, rewardTier: 3, rewardMult: 6 },
+                { equivStage: 'HM-IV',  recLevel: 32, bossHp: 660000,  /* HardModeSector4HPHere */ bossDmg: 445, /* HardModeSector4DamageHere */ enHpMult: 14.19, enDmgMult: 7.86, enSpdMult: 1.21, rewardTier: 4, rewardMult: 7 },
+                { equivStage: 'HM-V',   recLevel: 34, bossHp: 880000,  /* HardModeSector5HPHere */ bossDmg: 520, /* HardModeSector5DamageHere */ enHpMult: 14.29, enDmgMult: 7.46, enSpdMult: 1.23, rewardTier: 4, rewardMult: 8 },
+                { equivStage: 'HM-VI',  recLevel: 36, bossHp: 1150000, /* HardModeSector6HPHere */ bossDmg: 610, /* HardModeSector6DamageHere */ enHpMult: 14.17, enDmgMult: 7.17, enSpdMult: 1.25, rewardTier: 4, rewardMult: 9 },
+                { equivStage: 'HM-VII', recLevel: 38, bossHp: 1480000, /* HardModeSector7HPHere */ bossDmg: 710, /* HardModeSector7DamageHere */ enHpMult: 11.13, enDmgMult: 6.13, enSpdMult: 1.26, rewardTier: 4, rewardMult: 10 },
+                { equivStage: 'HM-VIII',recLevel: 40, bossHp: 1900000, /* HardModeSector8HPHere */ bossDmg: 825, /* HardModeSector8DamageHere */ enHpMult: 10.68, enDmgMult: 5.90, enSpdMult: 1.28, rewardTier: 4, rewardMult: 11 },
+                { equivStage: 'HM-IX',  recLevel: 42, bossHp: 2450000, /* HardModeSector9HPHere */ bossDmg: 950, /* HardModeSector9DamageHere */ enHpMult: 10.71, enDmgMult: 5.76, enSpdMult: 1.30, rewardTier: 4, rewardMult: 12 }
             ];
             return profiles[Math.max(0, Math.min(profiles.length - 1, sectorIdx))] || profiles[0];
         },
@@ -16234,8 +16257,8 @@ const BOSS_INTERNAL_FILES = [
             const hmTpTable     = [95, 110, 125, 165, 190, 220, 280, 320, 360];
             const normSpTable   = [8, 9, 10, 11, 12, 13, 14, 15, 16]; // Sums to 108 SP (+ ~95 SP from Lvl 1->20 = ~203 SP -> +50 per spec -> 60 in each Spec!)
             const hmSpTable     = [20, 22, 24, 26, 28, 30, 32, 34, 36]; // Sums to 252 SP (+ ~65 SP from Lvl 20->33 = ~317 SP -> ~138 in each Spec!)
-            const normGoldTable = [600, 950, 1400, 2400, 3600, 5200, 7800, 11000, 15500];
-            const hmGoldTable   = [22000, 28000, 36000, 48000, 64000, 82000, 105000, 135000, 175000];
+            const normGoldTable = [600, 950, 1400, 2600, 3900, 5600, 10000, 15000, 22000];
+            const hmGoldTable   = [25000, 34000, 45000, 65000, 90000, 120000, 155000, 195000, 250000];
 
             const fullGold  = this.isHardMode ? hmGoldTable[idx] : normGoldTable[idx];
             const fullTP    = this.isHardMode ? hmTpTable[idx]   : normTpTable[idx];
@@ -16272,11 +16295,11 @@ const BOSS_INTERNAL_FILES = [
             }
 
             // Stepped Ascension Core Rewards in Hard Mode:
-            // HM 1–3: 1 Neo/Amp/Fusion Core | HM 4–6 (AMP & NEO/FUSION phase): 4–6 Cores | HM 7–9 (OVERLOAD & OVERCLOCK phase): 10–14 Cores!
+            // HM 1–3: 3–5 Cores | HM 4–6: 5–7 Cores | HM 7–9 (T4 NEO & OVR push): 10–16 Cores!
             if (this.isHardMode) {
                 const ascCoreGrant = isFirstClear
-                    ? (idx <= 2 ? 2 : (idx <= 5 ? (4 + (idx - 3)) : (10 + (idx - 6) * 2)))
-                    : (idx >= 3 ? 1 : 0);
+                    ? (idx <= 2 ? (3 + idx) : (idx <= 5 ? (5 + (idx - 3)) : [10, 12, 16][idx - 6]))
+                    : (idx >= 3 ? 2 : 1);
                 if (ascCoreGrant > 0) {
                     this.state.cores.neoCore = (this.state.cores.neoCore || 0) + ascCoreGrant;
                     this.state.cores.ampCore = (this.state.cores.ampCore || 0) + ascCoreGrant;
@@ -17570,11 +17593,12 @@ const BOSS_INTERNAL_FILES = [
             }
         } else if (gType === 'time_dilation_bubbles') {
             const count = isBossFloor ? (hm ? 5 : 3) : (hm ? (6 + Math.min(5, Math.floor(floorFactor / 2))) : (3 + Math.min(4, Math.floor(floorFactor / 3))));
-            const maxRadius = hm ? (4.8 + Math.min(0.8, floorFactor * 0.07)) : (4.0 + Math.min(0.8, floorFactor * 0.06));
+            const baseMaxRadius = hm ? (4.8 + Math.min(0.8, floorFactor * 0.07)) : (4.0 + Math.min(0.8, floorFactor * 0.06));
             const holdDur = 3.8 + Math.min(1.5, floorFactor * 0.12) + (hm ? 0.6 : 0);
             const slowFactor = hm ? Math.max(0.45, 0.60 - floorFactor * 0.012) : Math.max(0.55, 0.72 - floorFactor * 0.012);
 
             for (let i = 0; i < count; i++) {
+                const sizeMult = 0.70 + Math.random() * 0.60;
                 const sp = pickSpacedGimmickSpot(11.0, 9.5, 9.5, -0.75, 0.55);
                 const grp = new THREE.Group();
                 grp.position.set(sp.x, 0, sp.z);
@@ -17582,17 +17606,17 @@ const BOSS_INTERNAL_FILES = [
                 timeFloorTex.needsUpdate = true;
                 timeFloorTex.repeat.set(3, 3);
                 const dome = new THREE.Mesh(
-                    new THREE.SphereGeometry(maxRadius, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+                    new THREE.SphereGeometry(baseMaxRadius, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2),
                     new THREE.MeshBasicMaterial({ color: 0x2dd4bf, map: energyTex, transparent: true, opacity: 0.11, side: THREE.FrontSide, depthWrite: false })
                 );
                 dome.renderOrder = 10;
                 const floorDisc = new THREE.Mesh(
-                    new THREE.CircleGeometry(maxRadius - 0.15, 32),
+                    new THREE.CircleGeometry(baseMaxRadius - 0.15, 32),
                     new THREE.MeshBasicMaterial({ color: 0x14b8a6, map: timeFloorTex, side: THREE.DoubleSide, transparent: true, opacity: 0.18, depthWrite: false })
                 );
                 floorDisc.rotation.x = -Math.PI / 2;
                 floorDisc.position.y = 0.04;
-                const ring = new THREE.Mesh(new THREE.RingGeometry(maxRadius - 0.25, maxRadius, 32), new THREE.MeshBasicMaterial({ color: 0x2dd4bf, side: THREE.DoubleSide, transparent: true, opacity: 0.85, depthWrite: false }));
+                const ring = new THREE.Mesh(new THREE.RingGeometry(baseMaxRadius - 0.25, baseMaxRadius, 32), new THREE.MeshBasicMaterial({ color: 0x2dd4bf, side: THREE.DoubleSide, transparent: true, opacity: 0.85, depthWrite: false }));
                     ring.rotation.x = -Math.PI / 2;
                     ring.position.y = 0.06;
                     grp.add(dome, floorDisc, ring);
@@ -17602,7 +17626,9 @@ const BOSS_INTERNAL_FILES = [
                         type: 'time_bubble',
                         mesh: grp,
                         pos: grp.position,
-                        maxRadius,
+                        baseMaxRadius,
+                        sizeMult,
+                        maxRadius: +(baseMaxRadius * sizeMult).toFixed(2),
                         radius: 0,
                         growDur: 1.15,
                         holdDur,
@@ -17614,17 +17640,20 @@ const BOSS_INTERNAL_FILES = [
                     });
                 }
             } else if (gType === 'solar_orbital_beams') {
-                // Base floor solar beams reduced by ~20%; Solar Lens Weavers summon the rest!
+                // Base floor solar beams reduced by ~20%; Solar Lens Weavers sustain 2 lenses each!
                 const rawBaseCount = isBossFloor ? (hm ? 6 : 4) : (4 + Math.floor(floorFactor * 0.65) + (hm ? 4 : 0));
                 const count = Math.max(2, Math.round(rawBaseCount * 0.80));
                 const beamSpd = 4.4 + Math.min(12, floorFactor) * 0.26 + (hm ? 1.65 : 0);
                 for (let i = 0; i < count; i++) {
                     const sp = pickSpacedGimmickSpot(10.0, 12.0, 10.0, -0.65, 0.50);
+                    const startY = this.getFloorElevationAt(sp.x, sp.z, 0, true);
                     const grp = new THREE.Group();
-                    grp.position.set(sp.x, 0, sp.z);
-                    const column = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 12, 20), new THREE.MeshBasicMaterial({ color: 0xfacc15, map: energyTex, transparent: true, opacity: 0.32 }));
+                    grp.position.set(sp.x, startY, sp.z);
+                    const colMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, map: energyTex, transparent: true, opacity: 0.32 });
+                    const column = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 12, 20), colMat);
                     column.position.y = 6.0;
-                    const floorRing = new THREE.Mesh(new THREE.RingGeometry(1.95, 2.45, 24), new THREE.MeshBasicMaterial({ color: 0xfef08a, map: energyTex, side: THREE.DoubleSide }));
+                    const ringMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, map: energyTex, side: THREE.DoubleSide });
+                    const floorRing = new THREE.Mesh(new THREE.RingGeometry(1.95, 2.45, 24), ringMat);
                     floorRing.rotation.x = -Math.PI / 2;
                     floorRing.position.y = 0.08;
                     const focalPrism = new THREE.Mesh(new THREE.OctahedronGeometry(0.65, 0), new THREE.MeshStandardMaterial({ color: 0xfde047, map: hexTex, emissive: 0xf59e0b, emissiveIntensity: 0.8, metalness: 0.7 }));
@@ -17634,10 +17663,22 @@ const BOSS_INTERNAL_FILES = [
                     const angle = Math.random() * Math.PI * 2;
                     this.gimmickEntities.push({
                         type: 'solar_beam', mesh: grp, pos: grp.position,
+                        columnMesh: column, ringMesh: floorRing, prismMesh: focalPrism,
                         dir: new THREE.Vector3(Math.cos(angle), 0, Math.sin(angle)),
-                        speed: beamSpd, radius: 2.35, tickTimer: 0
+                        speed: beamSpd, baseSpeed: beamSpd,
+                        radius: 2.35, baseRadius: 2.35,
+                        tickTimer: 0, bounceCd: 0
                     });
                 }
+                this.gimmickEntities.push({
+                    type: 'solar_flare_controller',
+                    state: 'cooldown',
+                    timer: (hm ? 9.5 : 12.0) + Math.random() * 4.5,
+                    minWait: hm ? 13.5 : 16.5,
+                    randSpan: 4.5,
+                    warnWindow: 3.0,
+                    activeDur: 10.0
+                });
             }
 
             // TENSOR SECURITY PATROL: Active ONLY on Non-Boss Tensor Combat Floors
@@ -17698,7 +17739,8 @@ const BOSS_INTERNAL_FILES = [
             };
 
             const secIdx = this.isTensorRun ? 9 : (this.activeBiomeIndex || 0);
-            const eliteRatio = Math.min(0.20, 0.10 + secIdx * 0.008 + (this.isHardMode ? 0.03 : 0));
+            const progIdx = this.isTensorRun ? 18 : (this.isHardMode ? (9 + secIdx) : secIdx);
+            const eliteRatio = Math.min(0.26, 0.10 + progIdx * 0.0085 + (this.isHardMode ? 0.02 : 0));
             const totalEnemyBudget = Math.round(targetSquadCount * 1.65);
             const maxElitesOnFloor = Math.max(1, Math.round(totalEnemyBudget * eliteRatio));
             let elitesSpawned = 0;
@@ -17781,7 +17823,7 @@ const BOSS_INTERNAL_FILES = [
             const cellD = (zMax - zMin) / gridRows;
 
             let passAttempts = 0;
-            while (spawnedCount < totalEnemyBudget && passAttempts < 280) {
+            while (spawnedCount < totalEnemyBudget && passAttempts < 420) {
                 const cellIdx = (spawnedCount + passAttempts) % (gridCols * gridRows);
                 const cCol = cellIdx % gridCols;
                 const cRow = Math.floor(cellIdx / gridCols);
@@ -17802,7 +17844,7 @@ const BOSS_INTERNAL_FILES = [
                         }
                     }
                 }
-                const minSepReq = passAttempts < 140 ? 11.0 : (passAttempts < 210 ? 8.5 : 6.5);
+                const minSepReq = passAttempts < 180 ? 9.5 : (passAttempts < 300 ? 6.8 : 4.6);
                 const wantElite = ((spawnedCount + 1) % eliteInterval === 0);
                 if (trySpawnUnit(rx, rz, elevY, baseLvl, wantElite, minSepReq)) {
                     spawnedCount++;
@@ -21308,8 +21350,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
             const biome = BIOMES[this.activeBiomeIndex];
             const baseFloors = biome.floors || (3 + this.activeBiomeIndex);
-            const hmBonusFloors = this.isHardMode ? (baseFloors >= 7 ? 2 : 1) : 0;
-            this.maxDungeonFloors = baseFloors + hmBonusFloors;
+            this.maxDungeonFloors = this.getSectorFloorCount(this.activeBiomeIndex, this.isHardMode);
 
             const activeCps = this.getSectorCheckpoints(this.activeBiomeIndex, this.isHardMode);
             if (activeCps.includes(this.dungeonFloor) && (this.currentRunCheckpoint || 0) < this.dungeonFloor) {
@@ -22730,7 +22771,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 if (isBossFloor) {
                     this.spawnEnemy(biome.boss.id, 0, -10 * s, baseLvl, true, false, false, 0);
                 } else {
-                    const hmExtraSquads = this.isHardMode ? 2 : 0;
+                    const hmExtraSquads = this.isHardMode ? 7 : 0;
                     const squadCount = Math.max(5, Math.round((7 + this.activeBiomeIndex + this.dungeonFloor + hmExtraSquads) * Math.sqrt(chosenSize.mult)));
                     this.spawnFloorEnemyPopulation(biome, baseLvl, squadCount, halfBound, -0.82, 0.60);
 
@@ -23357,9 +23398,16 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         animParts.glowNodes.push(coreEye);
                         bodyRig.add(statuePed, statueTorso, statueHead, coreEye, r1, r2, r3, orbitGrp);
                     } else if (style === 'quad_behemoth') {
-                        // OMEGA-LEVIATHAN: Quadruped War-Behemoth with Articulated Hydraulic Legs, Dorsal ICBM Silo, & Yellow->Red Reactor Tell Material
+                        // OMEGA-LEVIATHAN: Quadruped War-Behemoth with Articulated Hydraulic Legs, Dorsal ICBM Silo, & Yellow->Crimson Reactor Tell Material
                         const leviYellowMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0x92400e, emissiveIntensity: 0.50, map: hexMap, metalness: 0.72, roughness: 0.25 });
                         bodyRig.userData.leviathanYellowMat = leviYellowMat;
+                        const leviOverheatHaloMat = new THREE.MeshBasicMaterial({ color: 0xff2222, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
+                        const leviOverheatHalo = new THREE.Mesh(new THREE.RingGeometry(1.35, 1.85, 32), leviOverheatHaloMat);
+                        leviOverheatHalo.rotation.x = -Math.PI / 2;
+                        leviOverheatHalo.position.set(0, 0.16, 0);
+                        leviOverheatHalo.visible = false;
+                        bodyRig.add(leviOverheatHalo);
+                        bodyRig.userData.leviOverheatHalo = leviOverheatHalo;
 
                         const hull = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.70, 1.54), darkMat);
                         hull.position.y = 0.96;
@@ -24573,20 +24621,18 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
         },
 
         getSectorRamp(idx = this.activeBiomeIndex) {
-            // Calibrated against expected Mk.V-VI R3 Puncher Carbine damage across Normal 1-9 (T1 in Sec 1-4 -> T2 in Sec 5-9):
-            // Entry/Fresh Upgrade Sectors (Sec 1, Sec 5): Basic = 3-4 hits, Heavy = 5-7 hits, Elite = 12-14 hits, Mini-Boss = 40-45 hits
-            // Mid-Cycle Sectors (Sec 2-3, Sec 6-7): Basic = 4-5 hits, Heavy = 7-9 hits, Elite = 14-16 hits, Mini-Boss = 52-58 hits
-            // Late-Cycle Sectors (Sec 4, Sec 8-9): Basic = 6-8 hits, Heavy = 12-14 hits, Elite = 16-18 hits, Mini-Boss = 63-68 hits
+            // Rebalanced Linear Progression across Normal 1-9:
+            // T1 (S1-S3) -> T2 Buffed (S4-S6) -> T3 non-NEO (S7-S9)
             const ramps = [
-                { hp: 1.45, dmg: 0.65, spd: 1.00, proj: 1.00, atk: 1.00, tact: 1.00, gimmick: 0.85 }, // Sec 1 (T1 Entry: 3-4 hits)
-                { hp: 1.95, dmg: 0.82, spd: 1.03, proj: 1.02, atk: 1.03, tact: 1.05, gimmick: 1.10 }, // Sec 2 (T1 Mid: 4-5 hits)
-                { hp: 2.35, dmg: 1.05, spd: 1.06, proj: 1.03, atk: 1.06, tact: 1.10, gimmick: 1.40 }, // Sec 3 (T1 Mid-Late: 5-6 hits)
-                { hp: 3.15, dmg: 1.35, spd: 1.08, proj: 1.04, atk: 1.09, tact: 1.14, gimmick: 1.75 }, // Sec 4 (T1 End Spike: 6-8 hits)
-                { hp: 4.10, dmg: 1.85, spd: 1.11, proj: 1.06, atk: 1.12, tact: 1.18, gimmick: 2.40 }, // Sec 5 (T2 Fresh: 3-4 hits)
-                { hp: 5.50, dmg: 2.35, spd: 1.14, proj: 1.08, atk: 1.15, tact: 1.22, gimmick: 3.10 }, // Sec 6 (T2 Mid: 4-5 hits)
-                { hp: 6.80, dmg: 2.95, spd: 1.16, proj: 1.10, atk: 1.18, tact: 1.26, gimmick: 3.90 }, // Sec 7 (T2 Mid-Late: 5-6 hits)
-                { hp: 8.60, dmg: 3.65, spd: 1.19, proj: 1.12, atk: 1.20, tact: 1.30, gimmick: 4.80 }, // Sec 8 (T2 Late: 6-7 hits)
-                { hp: 10.8, dmg: 4.50, spd: 1.22, proj: 1.14, atk: 1.22, tact: 1.35, gimmick: 5.80 }  // Sec 9 (T2 End Spike: 7-8 hits)
+                { hp: 1.45, dmg: 0.65, spd: 1.00, proj: 1.00, atk: 1.00, tact: 1.00, gimmick: 0.85 }, // Sec 1 (T1 Entry)
+                { hp: 1.95, dmg: 0.85, spd: 1.03, proj: 1.02, atk: 1.03, tact: 1.05, gimmick: 1.10 }, // Sec 2 (T1 Mid)
+                { hp: 2.45, dmg: 1.08, spd: 1.06, proj: 1.03, atk: 1.06, tact: 1.10, gimmick: 1.40 }, // Sec 3 (T1 End)
+                { hp: 4.30, dmg: 1.45, spd: 1.09, proj: 1.04, atk: 1.09, tact: 1.14, gimmick: 1.85 }, // Sec 4 (T2 Entry)
+                { hp: 5.60, dmg: 1.85, spd: 1.12, proj: 1.06, atk: 1.12, tact: 1.18, gimmick: 2.40 }, // Sec 5 (T2 Mid)
+                { hp: 7.20, dmg: 2.30, spd: 1.15, proj: 1.08, atk: 1.15, tact: 1.22, gimmick: 3.10 }, // Sec 6 (T2 End)
+                { hp: 11.50, dmg: 3.20, spd: 1.17, proj: 1.10, atk: 1.18, tact: 1.26, gimmick: 4.10 }, // Sec 7 (T3 Entry)
+                { hp: 14.80, dmg: 3.90, spd: 1.20, proj: 1.12, atk: 1.20, tact: 1.30, gimmick: 5.00 }, // Sec 8 (T3 Mid)
+                { hp: 18.20, dmg: 4.65, spd: 1.22, proj: 1.14, atk: 1.22, tact: 1.35, gimmick: 6.00 }  // Sec 9 (T3 Late)
             ];
             return ramps[Math.max(0, Math.min(ramps.length - 1, idx))] || ramps[0];
         },
@@ -25014,10 +25060,10 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 this.gimmickEntities.push(stalkerEntity);
             }
 
-            // Sector 9 Solar Lens Weaver: Immediately spawns 3 (Normal) / 4 (Hard Mode) active linked Solar Lenses at the start of the floor!
+            // Sector 9 Solar Lens Weaver: Spawns 3 linked Solar Lenses per weaver that track floor elevation
             if (enemyObj.isSolarLensWeaver && this.mode === 'dungeon') {
                 const hm = this.isHardMode || this.isTensorRun;
-                const lensCount = hm ? 4 : 3;
+                const lensCount = 3;
                 const beamSpd = 4.2 + Math.min(12, this.dungeonFloor || 1) * 0.22 + (hm ? 1.4 : 0);
                 const halfB = ((this.currentArenaSize || 88) / 2) - 8;
                 enemyObj.summonedLenses = [];
@@ -25026,8 +25072,9 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     const distR = 8.0 + Math.random() * 14.0;
                     const lx = Math.max(-halfB, Math.min(halfB, x + Math.cos(a) * distR));
                     const lz = Math.max(-halfB, Math.min(halfB, z + Math.sin(a) * distR));
+                    const ly = this.getFloorElevationAt(lx, lz, 0, true);
                     const lGrp = new THREE.Group();
-                    lGrp.position.set(lx, 0, lz);
+                    lGrp.position.set(lx, ly, lz);
                     const column = new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.15, 12, 20), new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.32 }));
                     column.position.y = 6.0;
                     const floorRing = new THREE.Mesh(new THREE.RingGeometry(1.95, 2.30, 24), new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide }));
@@ -25040,11 +25087,16 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         type: 'solar_beam',
                         ownerWeaver: enemyObj,
                         mesh: lGrp,
+                        columnMesh: column,
+                        ringMesh: floorRing,
                         pos: lGrp.position,
                         dir: new THREE.Vector3(Math.cos(dirAng), 0, Math.sin(dirAng)),
                         speed: beamSpd,
+                        baseSpeed: beamSpd,
                         radius: 2.2,
-                        tickTimer: 0
+                        baseRadius: 2.2,
+                        tickTimer: 0,
+                        bounceCd: 0
                     };
                     enemyObj.summonedLenses.push(lensObj);
                     this.gimmickEntities.push(lensObj);
@@ -29751,11 +29803,22 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     }
                 }
                 if (style === 'quad_behemoth' && en.id === 'omni' && en.bodyRig && en.bodyRig.userData && en.bodyRig.userData.leviathanYellowMat) {
-                    const stRatio = Math.min(1, (typeof this.getLeviathanStacks === 'function' ? this.getLeviathanStacks(en) : 0) / 5);
+                    const leviStacks = typeof this.getLeviathanStacks === 'function' ? this.getLeviathanStacks(en) : 0;
+                    const stRatio = Math.min(1, leviStacks / 5);
+                    const visualBoost = stRatio > 0 ? Math.min(1, 0.25 + stRatio * 0.75) : 0;
+                    const ragePulse = stRatio > 0 ? Math.sin(wc * (5.5 + leviStacks * 1.6)) * 0.28 * stRatio : 0;
                     const yMat = en.bodyRig.userData.leviathanYellowMat;
-                    yMat.color.copy(new THREE.Color(0xfacc15)).lerp(new THREE.Color(0xdc2626), stRatio);
-                    yMat.emissive.copy(new THREE.Color(0x92400e)).lerp(new THREE.Color(0xef4444), stRatio);
-                    yMat.emissiveIntensity = 0.50 + stRatio * 1.15;
+                    yMat.color.copy(new THREE.Color(0xfacc15)).lerp(new THREE.Color(0xb91c1c), visualBoost);
+                    yMat.emissive.copy(new THREE.Color(0x92400e)).lerp(new THREE.Color(0xff1a1a), visualBoost);
+                    yMat.emissiveIntensity = 0.50 + stRatio * 2.15 + ragePulse;
+                    if (en.bodyRig.userData.leviOverheatHalo) {
+                        const halo = en.bodyRig.userData.leviOverheatHalo;
+                        halo.visible = leviStacks > 0;
+                        if (halo.visible) {
+                            halo.material.opacity = 0.16 + stRatio * 0.42 + ragePulse * 0.25;
+                            halo.scale.setScalar(0.92 + stRatio * 0.35 + ragePulse * 0.10);
+                        }
+                    }
                     if (en.bodyRig.userData.omniMortarCue) {
                         const cue = en.bodyRig.userData.omniMortarCue;
                         cue.visible = Boolean(en._omniMortarsActive || en.shieldTimer > 0);
@@ -29933,34 +29996,10 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
             const hm = Boolean(this.isHardMode);
             const biome = BIOMES[secIdx] || BIOMES[0];
             const hmProf = this.getHardModeProfile(secIdx);
-            const baseTier = hm ? (hmProf.rewardTier || 3) : (biome.tier || 1);
-            const r = Math.random();
-
             if (!hm) {
-                if (baseTier === 1) {
-                    const t3EarlyChance = secIdx >= 2
-                        ? (sourceKind === 'chest'
-                            ? (chestRarity === 'silver_gold' ? 0.22 : (chestRarity === 'purple_gold' ? 0.14 : 0.08))
-                            : (isBoss ? 0.24 : (isElite ? 0.15 : 0.09)))
-                        : 0;
-                    const t2Chance = sourceKind === 'chest'
-                        ? (chestRarity === 'silver_gold' ? (0.40 + secIdx * 0.05) : (chestRarity === 'purple_gold' ? (0.28 + secIdx * 0.04) : (0.18 + secIdx * 0.04)))
-                        : (isBoss ? (0.35 + secIdx * 0.08) : (isElite ? (0.25 + secIdx * 0.05) : (0.16 + secIdx * 0.05)));
-                    if (r < t3EarlyChance) return 3;
-                    if (r < t3EarlyChance + t2Chance) return 2;
-                    return 1;
-                }
-                const t3Chance = sourceKind === 'chest'
-                    ? (chestRarity === 'silver_gold' ? (0.44 + Math.max(0, secIdx - 4) * 0.05) : (chestRarity === 'purple_gold' ? (0.30 + Math.max(0, secIdx - 4) * 0.04) : (0.20 + Math.max(0, secIdx - 4) * 0.04)))
-                    : (isBoss ? (0.45 + Math.max(0, secIdx - 4) * 0.06) : (isElite ? (0.32 + Math.max(0, secIdx - 4) * 0.04) : (0.22 + Math.max(0, secIdx - 4) * 0.04)));
-                if (r < Math.min(0.75, t3Chance)) return 3;
-                return baseTier;
+                return biome.tier || 1;
             }
-            const nextChance = sourceKind === 'chest'
-                ? (chestRarity === 'silver_gold' ? 0.42 : (chestRarity === 'purple_gold' ? 0.28 : 0.18))
-                : (isBoss ? 0.45 : (isElite ? 0.30 : 0.20));
-            if (baseTier < 4 && r < nextChance) return Math.min(4, baseTier + 1);
-            return baseTier;
+            return hmProf.rewardTier || 3;
         },
 
         handleEnemyDeath(en) {
@@ -30094,7 +30133,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
             const d = this.getDerivedStats();
             const scavMult = d.scavMult || 1.0;
-            const secScale = 1 + (this.isTensorRun ? 12 : (this.activeBiomeIndex * (this.isHardMode ? 2.2 : 0.65)));
+            const secScale = 1 + (this.isTensorRun ? 24 : (this.isHardMode ? (7.5 + this.activeBiomeIndex * 2.8) : (this.activeBiomeIndex * 0.72)));
             const goldDrop = Math.round((en.isBoss ? 320 : (en.isMiniBoss ? 200 : (en.isElite ? 75 : 22))) * secScale * scavMult);
 
             const hmXpMult = this.isTensorRun ? 1.55 : (this.isHardMode ? 1.30 : 1.0);
@@ -30123,9 +30162,13 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
             const droppedTextParts = [`+${goldDrop}₵`];
 
+            const ascDropsAllowed = this.isTensorRun || this.isHardMode || (this.isBonusRun && (this.activeBonusIndex || 0) >= 1);
+            const ascRateMult = this.isTensorRun ? 1.15 : (this.isHardMode ? (0.55 + Math.min(8, this.activeBiomeIndex || 0) * 0.06) : 1.0);
             const specialCoreRoll = Math.random();
             const harvCoreMult = 1 + (this.getInstalledAugmentCounts().coreHarvester || 0) * 0.04 * (d.augMult || 1);
-            const specialCoreChance = (en.isMiniBoss ? 1.00 : (en.isBoss ? 0.78 : (en.isElite ? 0.132 : 0.0144))) * harvCoreMult;
+            const specialCoreChance = ascDropsAllowed
+                ? ((en.isMiniBoss ? 1.00 : (en.isBoss ? 0.78 : (en.isElite ? 0.132 : 0.0144))) * harvCoreMult * ascRateMult)
+                : 0;
             if (specialCoreRoll < specialCoreChance) {
                 const cRoll = Math.random();
                 if (cRoll < 0.333) {
@@ -31599,7 +31642,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                                 textColor: '#f0abfc'
                             });
                         }
-                        if (hm || secIdx >= 6) {
+                        if (hm) {
                             const ascTypes = [
                                 { k: 'ampCore', lbl: 'AMP-CORE', col: 0x22d3ee, txt: '#67e8f9' },
                                 { k: 'neoCore', lbl: 'NEO-CORE', col: 0xe879f9, txt: '#f0abfc' },
@@ -34957,7 +35000,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     this.spawnBurstParticles(boss.pos.clone().setY(1.8), 0xfbbf24, 24);
                     AudioEngine.sfx('bossRoar');
 
-                    const lRadMult = 1 + 0.04 * (typeof this.getLeviathanStacks === 'function' ? this.getLeviathanStacks(boss) : 0);
+                    const lRadMult = 1 + 0.05 * (typeof this.getLeviathanStacks === 'function' ? this.getLeviathanStacks(boss) : 0);
                     const landRad = 7.5 * lRadMult;
                     const landGrp = new THREE.Group();
                     landGrp.position.set(this.player.pos.x, 0.08, this.player.pos.z);
@@ -35060,7 +35103,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     this.spawnWallPiercingLaser(boss.pos.clone(), baseAngle - spreadOff, 0xf97316, Math.round(boss.dmg * 0.62), 1.05, 2.5, 0.35, 0.72);
                     this.spawnWallPiercingLaser(boss.pos.clone(), baseAngle + spreadOff, 0xf97316, Math.round(boss.dmg * 0.62), 1.05, 2.5, -0.35, 0.72);
                     const centerFwd = new THREE.Vector3(Math.sin(baseAngle), 0, Math.cos(baseAngle));
-                    const sweepRadM = 1 + 0.04 * (typeof this.getLeviathanStacks === 'function' ? this.getLeviathanStacks(boss) : 0);
+                    const sweepRadM = 1 + 0.05 * (typeof this.getLeviathanStacks === 'function' ? this.getLeviathanStacks(boss) : 0);
                     for (let m = 0; m < (hm ? 4 : 3); m++) {
                         const mPt = boss.pos.clone().addScaledVector(centerFwd, 6.5 + m * 4.5);
                         const swR = 3.6 * sweepRadM;
@@ -35129,7 +35172,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                                         const offsetDist = alivePods.length > 1 ? 2.6 : 0;
                                         const aimPt = this.player.pos.clone().add(new THREE.Vector3(Math.cos(spreadAng) * offsetDist, 0, Math.sin(spreadAng) * offsetDist));
                                         this.spawnBurstParticles(pd.pos.clone().setY(1.85), 0xfbbf24, 10);
-                                        const podExpR = 3.2 * (1 + 0.04 * (typeof this.getLeviathanStacks === 'function' ? this.getLeviathanStacks(boss) : 0));
+                                        const podExpR = 3.2 * (1 + 0.05 * (typeof this.getLeviathanStacks === 'function' ? this.getLeviathanStacks(boss) : 0));
                                         // Launch faster visible parabolic mortar shell from each pod onto the floor telegraph!
                                         this.spawnArcingCanisterVisual(pd.pos.clone().setY(0.8), aimPt, 0.88, 0xfbbf24, () => {
                                             if (!this.isDefeatPending) {
@@ -35699,7 +35742,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                             if (queued < swordCount && queueTick <= 0) {
                                 queueTick = 0.20;
                                 const qIdx = queued++;
-                                const fanSpread = (qIdx / Math.max(1, swordCount - 1) - 0.5) * Math.PI * 1.15;
+                                const fanSpread = (qIdx / Math.max(1, swordCount - 1) - 0.5) * Math.PI * 0.85;
                                 const sMesh = this.buildSeraphLightSwordMesh();
                                 sMesh.scale.setScalar(0.35);
                                 volleyGrp.add(sMesh);
@@ -35728,11 +35771,12 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
                                     const bYaw = boss.mesh ? boss.mesh.rotation.y : baseAngle;
                                     const slotAng = bYaw + sw.fanAng;
+                                    const arcRadius = 3.1;
                                     sw.pos.set(
-                                        boss.pos.x + Math.sin(slotAng + Math.PI * 0.5) * 2.9 * Math.sin(sw.fanAng),
+                                        boss.pos.x + Math.sin(slotAng) * arcRadius,
                                         sw.heightOff,
-                                        boss.pos.z + Math.cos(slotAng + Math.PI * 0.5) * 2.9 * Math.sin(sw.fanAng)
-                                    ).addScaledVector(new THREE.Vector3(Math.sin(bYaw), 0, Math.cos(bYaw)), -0.8);
+                                        boss.pos.z + Math.cos(slotAng) * arcRadius
+                                    );
                                     sw.mesh.position.copy(sw.pos);
 
                                     const aimV = tgtPos.clone().sub(sw.pos).setY(0);
@@ -40232,6 +40276,15 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
                 const blizBanner = document.getElementById('hud-blizzard-warning');
                     let showBlizBanner = false;
+                    let solarBannerState = null; // null | { mode: 'warning'|'active', time: number }
+                    let solarFlareActive = false;
+                    let solarFlareController = null;
+                    this.gimmickEntities.forEach(ge => {
+                        if (ge.type === 'solar_flare_controller') {
+                            solarFlareController = ge;
+                            if (ge.state === 'active') solarFlareActive = true;
+                        }
+                    });
                     this._playerInSpectralWakeFrame = false;
 
                 for (let gIdx = this.gimmickEntities.length - 1; gIdx >= 0; gIdx--) {
@@ -40886,6 +40939,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     }
                 } else if (g.type === 'time_bubble') {
                     g.elapsed += dt;
+                    const sMult = g.sizeMult || 1.0;
                     const totalActive = g.growDur + g.holdDur + g.shrinkDur;
                     if (g.elapsed < 0) {
                         g.mesh.visible = false;
@@ -40893,16 +40947,16 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     } else if (g.elapsed < g.growDur) {
                         g.mesh.visible = true;
                         const p = Math.max(0.03, g.elapsed / g.growDur);
-                        g.mesh.scale.setScalar(p);
+                        g.mesh.scale.setScalar(p * sMult);
                         g.radius = g.maxRadius * p;
                     } else if (g.elapsed < g.growDur + g.holdDur) {
                         g.mesh.visible = true;
-                        g.mesh.scale.setScalar(1.0);
+                        g.mesh.scale.setScalar(sMult);
                         g.radius = g.maxRadius;
                     } else if (g.elapsed < totalActive) {
                         g.mesh.visible = true;
                         const p = Math.max(0.02, 1 - (g.elapsed - g.growDur - g.holdDur) / g.shrinkDur);
-                        g.mesh.scale.setScalar(p);
+                        g.mesh.scale.setScalar(p * sMult);
                         g.radius = g.maxRadius * p;
                     } else if (g.oneShot) {
                         if (g.mesh) this.scene.remove(g.mesh);
@@ -40914,6 +40968,10 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     } else {
                         const sp = g.getRandomValidSpot(-0.75, 0.55);
                         g.pos.set(sp.x, 0, sp.z);
+                        if (g.baseMaxRadius) {
+                            g.sizeMult = 0.70 + Math.random() * 0.60;
+                            g.maxRadius = +(g.baseMaxRadius * g.sizeMult).toFixed(2);
+                        }
                         g.elapsed = 0;
                     }
 
@@ -40921,18 +40979,92 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                         this.player.inTimeBubble = true;
                         this.player.timeBubbleSlowFactor = g.slowFactor || 0.62;
                     }
+                } else if (g.type === 'solar_flare_controller') {
+                    g.timer -= dt;
+                    const hasLiveHostiles = this.enemies.some(e => !e.isDummy && e.hp > 0);
+                    if (g.state === 'cooldown') {
+                        if (g.timer <= 0 && hasLiveHostiles) {
+                            g.state = 'warning';
+                            g.timer = g.warnWindow || 3.0;
+                            AudioEngine.sfx('sonar');
+                        }
+                    } else if (g.state === 'warning') {
+                        if (!hasLiveHostiles) {
+                            g.state = 'cooldown';
+                            g.timer = g.minWait;
+                        } else {
+                            solarBannerState = { mode: 'warning', time: Math.max(0, g.timer) };
+                            if (g.timer <= 0) {
+                                g.state = 'active';
+                                g.timer = g.activeDur || 10.0;
+                                solarFlareActive = true;
+                                AudioEngine.sfx('arcane');
+                                this.screenShake = Math.max(this.screenShake, 0.25);
+                            }
+                        }
+                    } else if (g.state === 'active') {
+                        solarFlareActive = true;
+                        solarBannerState = { mode: 'active', time: Math.max(0, g.timer) };
+                        if (g.timer <= 0 || !hasLiveHostiles) {
+                            g.state = 'cooldown';
+                            g.timer = g.minWait + Math.random() * (g.randSpan || 4.0);
+                            solarFlareActive = false;
+                        }
+                    }
                 } else if (g.type === 'solar_beam') {
                     if (g.ownerWeaver && (g.ownerWeaver.hp <= 0 || !this.enemies.includes(g.ownerWeaver))) {
                         if (g.mesh) this.scene.remove(g.mesh);
                         this.gimmickEntities.splice(gIdx, 1);
                         continue;
                     }
+                    const baseRad = g.baseRadius || g.radius || 2.2;
+                    const effRad = baseRad + (solarFlareActive ? 2.0 : 0);
+                    g.radius = effRad;
+                    const baseSpd = g.baseSpeed || g.speed || 4.5;
+                    const effSpd = baseSpd * (solarFlareActive ? 1.50 : 1.0);
+                    g.speed = effSpd;
+                    const radScale = effRad / Math.max(0.5, baseRad);
+                    if (g.columnMesh) {
+                        g.columnMesh.scale.x = THREE.MathUtils.lerp(g.columnMesh.scale.x, radScale, Math.min(1, dt * 8));
+                        g.columnMesh.scale.z = g.columnMesh.scale.x;
+                        if (g.columnMesh.material) {
+                            g.columnMesh.material.color.setHex(solarFlareActive ? 0xf97316 : 0xfacc15);
+                            g.columnMesh.material.opacity = solarFlareActive ? 0.44 : 0.32;
+                        }
+                    }
+                    if (g.ringMesh) {
+                        g.ringMesh.scale.setScalar(g.columnMesh ? g.columnMesh.scale.x : radScale);
+                        if (g.ringMesh.material) {
+                            g.ringMesh.material.color.setHex(solarFlareActive ? 0xfb7185 : 0xfef08a);
+                        }
+                    }
+
                     const boundLimit = ((this.currentArenaSize || 88) / 2) - 6;
-                    g.pos.addScaledVector(g.dir, g.speed * dt);
-                    if (Math.abs(g.pos.x) > boundLimit) g.dir.x *= -1;
-                    if (Math.abs(g.pos.z) > boundLimit) g.dir.z *= -1;
+                    const nextX = g.pos.x + g.dir.x * effSpd * dt;
+                    const nextZ = g.pos.z + g.dir.z * effSpd * dt;
+                    const probeY = this.getFloorElevationAt(nextX, nextZ, 0, true);
+                    let nx = nextX;
+                    let nz = nextZ;
+                    if (Math.abs(nx) > boundLimit) {
+                        nx = Math.sign(nx) * boundLimit;
+                        g.dir.x = -Math.sign(nx) * Math.abs(g.dir.x);
+                    } else if (this.isPointInsideWall({ x: nx, z: g.pos.z, y: probeY }, 0.75, probeY)) {
+                        g.dir.x *= -1;
+                        nx = g.pos.x;
+                    }
+                    if (Math.abs(nz) > boundLimit) {
+                        nz = Math.sign(nz) * boundLimit;
+                        g.dir.z = -Math.sign(nz) * Math.abs(g.dir.z);
+                    } else if (this.isPointInsideWall({ x: nx, z: nz, y: probeY }, 0.75, probeY)) {
+                        g.dir.z *= -1;
+                        nz = g.pos.z;
+                    }
+                    const deckY = this.getFloorElevationAt(nx, nz, 0, true);
+                    g.pos.set(nx, deckY, nz);
+                    if (g.bounceCd > 0) g.bounceCd = Math.max(0, g.bounceCd - dt);
+
                     g.tickTimer = Math.max(0, g.tickTimer - dt);
-                    if (Math.hypot(this.player.pos.x - g.pos.x, this.player.pos.z - g.pos.z) <= g.radius && g.tickTimer <= 0) {
+                    if (Math.hypot(this.player.pos.x - g.pos.x, this.player.pos.z - g.pos.z) <= effRad && g.tickTimer <= 0) {
                         g.tickTimer = 0.50;
                         this.damagePlayer(Math.round(52 * gimMult));
                     }
@@ -40982,8 +41114,75 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 }
             }
 
+            // Lens-to-Lens Elastic Bouncing during active Solar Flare
+            if (solarFlareActive) {
+                const solarBeams = this.gimmickEntities.filter(ge => ge.type === 'solar_beam');
+                const boundLimit = ((this.currentArenaSize || 88) / 2) - 6;
+                for (let i = 0; i < solarBeams.length; i++) {
+                    const a = solarBeams[i];
+                    for (let j = i + 1; j < solarBeams.length; j++) {
+                        const b = solarBeams[j];
+                        const dx = b.pos.x - a.pos.x;
+                        const dz = b.pos.z - a.pos.z;
+                        const dist = Math.hypot(dx, dz);
+                        const minDist = (a.radius || 4.2) + (b.radius || 4.2);
+                        if (dist < minDist) {
+                            const nx = dist > 0.001 ? dx / dist : 1;
+                            const nz = dist > 0.001 ? dz / dist : 0;
+                            const overlap = (minDist - dist) * 0.5 + 0.03;
+                            a.pos.x = Math.max(-boundLimit, Math.min(boundLimit, a.pos.x - nx * overlap));
+                            a.pos.z = Math.max(-boundLimit, Math.min(boundLimit, a.pos.z - nz * overlap));
+                            b.pos.x = Math.max(-boundLimit, Math.min(boundLimit, b.pos.x + nx * overlap));
+                            b.pos.z = Math.max(-boundLimit, Math.min(boundLimit, b.pos.z + nz * overlap));
+                            a.pos.y = this.getFloorElevationAt(a.pos.x, a.pos.z, 0, true);
+                            b.pos.y = this.getFloorElevationAt(b.pos.x, b.pos.z, 0, true);
+                            const relDot = (b.dir.x - a.dir.x) * nx + (b.dir.z - a.dir.z) * nz;
+                            if (relDot < 0) {
+                                a.dir.x += relDot * nx;
+                                a.dir.z += relDot * nz;
+                                b.dir.x -= relDot * nx;
+                                b.dir.z -= relDot * nz;
+                                a.dir.normalize();
+                                b.dir.normalize();
+                                if (a.bounceCd <= 0 || b.bounceCd <= 0) {
+                                    a.bounceCd = 0.25;
+                                    b.bounceCd = 0.25;
+                                    const midX = (a.pos.x + b.pos.x) * 0.5;
+                                    const midZ = (a.pos.z + b.pos.z) * 0.5;
+                                    this.spawnBurstParticles(new THREE.Vector3(midX, Math.max(a.pos.y, b.pos.y) + 1.2, midZ), 0xf97316, 10);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             if (blizBanner) {
-                blizBanner.classList.toggle('hidden', !showBlizBanner);
+                if (showBlizBanner) {
+                    if (blizBanner.dataset.bannerMode !== 'cryo') {
+                        blizBanner.dataset.bannerMode = 'cryo';
+                        blizBanner.className = 'w-full max-w-md arpg-panel px-4 py-1.5 mb-1.5 border-cyan-400 bg-sky-950/90 text-center font-cinzel font-extrabold text-xs text-cyan-200 animate-pulse shadow-lg';
+                        blizBanner.innerHTML = '❄ SUB-ZERO BLIZZARD IN <span id="hud-blizzard-timer" class="text-amber-300">3.5s</span> — ENTER THERMAL SAFE ZONE! ❄';
+                    }
+                    blizBanner.classList.remove('hidden');
+                } else if (solarBannerState) {
+                    const targetMode = solarBannerState.mode === 'active' ? 'solar_active' : 'solar_warn';
+                    if (blizBanner.dataset.bannerMode !== targetMode) {
+                        blizBanner.dataset.bannerMode = targetMode;
+                        if (targetMode === 'solar_active') {
+                            blizBanner.className = 'w-full max-w-md arpg-panel px-4 py-1.5 mb-1.5 border-rose-400 bg-amber-950/95 text-center font-cinzel font-extrabold text-xs text-amber-200 animate-pulse shadow-lg';
+                            blizBanner.innerHTML = '☀ SOLAR FLARE ACTIVE (<span id="hud-blizzard-timer" class="text-rose-300">10.0s</span>) ☀';
+                        } else {
+                            blizBanner.className = 'w-full max-w-md arpg-panel px-4 py-1.5 mb-1.5 border-amber-400 bg-amber-950/90 text-center font-cinzel font-extrabold text-xs text-yellow-200 animate-pulse shadow-lg';
+                            blizBanner.innerHTML = '☀ SOLAR FLARE IN <span id="hud-blizzard-timer" class="text-orange-300">3.0s</span> ☀';
+                        }
+                    }
+                    const stEl = document.getElementById('hud-blizzard-timer');
+                    if (stEl) stEl.textContent = `${solarBannerState.time.toFixed(1)}s`;
+                    blizBanner.classList.remove('hidden');
+                } else {
+                    blizBanner.classList.add('hidden');
+                }
             }
             if (this._playerInSpectralWakeFrame && !this.player.isCoopDead) {
                 this.player.spectralWakeSlowTimer = 0.22;
@@ -43481,7 +43680,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     if (en.gimmickCastTimer <= 0) {
                         en.gimmickCastTimer = 6.2 + Math.random() * 2.0;
                         const lobDest = primaryTargetPos.clone();
-                        const miniRad = 2.9;
+                        const miniRad = +(2.9 * (0.70 + Math.random() * 0.60)).toFixed(2);
                         this.spawnArcingCanisterVisual(en.pos, lobDest, 0.35, 0x2dd4bf, () => {
                             if (this.isDefeatPending || this.mode !== 'dungeon') return;
                             AudioEngine.sfx('arcane');
@@ -44838,7 +45037,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                                 mGrp.add(rocket);
                                 let mEl = 0;
                                 const flightDur = 0.84;
-                                const rockRad = 3.0 * (1 + 0.04 * (typeof this.getLeviathanStacks === 'function' ? this.getLeviathanStacks(en) : 0));
+                                const rockRad = 3.0 * (1 + 0.05 * (typeof this.getLeviathanStacks === 'function' ? this.getLeviathanStacks(en) : 0));
                                 ring.geometry.dispose();
                                 ring.geometry = new THREE.RingGeometry(Math.max(0.2, rockRad - 0.25), rockRad, 24);
                                 if (!this.bossCustomEffects) this.bossCustomEffects = [];
@@ -46639,6 +46838,10 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
         buyMissingPartsAndCraftWeapon(archKey, targetSlot = 'weapon', tierNum = 1) {
             if (Game.mode === 'dungeon') return;
+            if (!Game.isTierUnlocked(tierNum)) {
+                AudioEngine.sfx('oom');
+                return;
+            }
             const st = Game.state;
             const aDef = WEAPON_ARCHETYPES[archKey];
             const tierRecipe = aDef ? this.getWeaponTierRecipe(aDef, tierNum) : null;
@@ -46658,6 +46861,10 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
         buyMissingPartsAndCraftGear(slot, archetypeId = null) {
             if (Game.mode === 'dungeon') return;
+            if (!Game.isTierUnlocked(this.selectedCraftTier)) {
+                AudioEngine.sfx('oom');
+                return;
+            }
             const st = Game.state;
             const gRec = this.getGearTierRecipe(slot, this.selectedCraftTier);
             const miss = this.getMissingPartsCost(gRec.partRecipe, gRec.matRecipe);
@@ -46732,11 +46939,42 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
         },
 
         getNeoAscensionCost(wItem) {
-            if (!wItem) return { gold: 99999, neoCores: 99 };
+            if (!wItem) return { gold: 999999, neoCores: 99 };
             const r = wItem.rarity || 'Standard';
-            if (r === 'Zenith') return { gold: 32000, neoCores: 6 };
-            if (r === 'Prototype') return { gold: 18000, neoCores: 4 };
-            return { gold: 99999, neoCores: 99 };
+            if (r === 'Zenith') return { gold: 65000, neoCores: 8 };
+            if (r === 'Prototype') return { gold: 15000, neoCores: 3 };
+            return { gold: 999999, neoCores: 99 };
+        },
+
+        getOverclockCost(wItem) {
+            if (!wItem) return { gold: 999999, neoCores: 99 };
+            const r = wItem.rarity || 'Standard';
+            if (r === 'Zenith') return { gold: 150000, neoCores: 22 };
+            if (r === 'Prototype') return { gold: 42000, neoCores: 8 };
+            return { gold: 999999, neoCores: 99 };
+        },
+
+        getArmorFusionCost(aItem) {
+            if (!aItem) return { gold: 999999, fusionCores: 99 };
+            const r = aItem.rarity || 'Standard';
+            if (r === 'Zenith') return { gold: 65000, fusionCores: 8 };
+            if (r === 'Prototype') return { gold: 15000, fusionCores: 3 };
+            return { gold: 999999, fusionCores: 99 };
+        },
+
+        getArmorOversatCost(aItem) {
+            if (!aItem) return { gold: 999999, fusionCores: 99 };
+            const r = aItem.rarity || 'Standard';
+            if (r === 'Zenith') return { gold: 150000, fusionCores: 22 };
+            if (r === 'Prototype') return { gold: 42000, fusionCores: 8 };
+            return { gold: 999999, fusionCores: 99 };
+        },
+
+        getTierUnlockHint(tierNum) {
+            if (tierNum === 2) return 'Unlock: Reach Sector 4';
+            if (tierNum === 3) return 'Unlock: Reach Sector 7';
+            if (tierNum === 4) return 'Unlock: Clear HM Sector 3';
+            return '';
         },
 
         getAttachmentScaledCost(mod, wItem) {
@@ -46764,13 +47002,13 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                 AudioEngine.sfx('oom');
                 return;
             }
-            if (cur !== 6 || (st.cores.ampCore || 0) < 20 || st.skillPts < 85 || st.gold < 45000) {
+            if (cur !== 6 || (st.cores.ampCore || 0) < 20 || st.skillPts < 85 || st.gold < 90000) {
                 AudioEngine.sfx('oom');
                 return;
             }
             st.cores.ampCore -= 20;
-            st.skillPts -= 90;
-            Game.spendCredits(45000);
+            st.skillPts -= 85;
+            Game.spendCredits(90000);
             st.skills[skillId] = 7;
             AudioEngine.sfx('levelup');
             Game.recalculateStats(false);
@@ -46789,12 +47027,13 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
             if (!targetItem || !targetItem.isNeo || targetItem.isTranscended) return;
             const validRarity = targetItem.rarity === 'Prototype' || targetItem.rarity === 'Zenith';
-            if (!validRarity || st.gold < 45000 || (st.cores.neoCore || 0) < 15) {
+            const ovrCost = this.getOverclockCost(targetItem);
+            if (!validRarity || st.gold < ovrCost.gold || (st.cores.neoCore || 0) < ovrCost.neoCores) {
                 AudioEngine.sfx('oom');
                 return;
             }
-            Game.spendCredits(45000);
-            st.cores.neoCore -= 15;
+            Game.spendCredits(ovrCost.gold);
+            st.cores.neoCore -= ovrCost.neoCores;
             targetItem.isTranscended = true;
             if (!targetItem.attachments) targetItem.attachments = { optic: null, barrel: null, mag: null, underbarrel: null, blessing: null };
             Game.recalculateItemStats(targetItem);
@@ -46817,14 +47056,13 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
 
             // Locked to Tier 3 (Prototype) and Tier 4 (Zenith) just like NEO weapons!
             const validRarity = targetItem.rarity === 'Prototype' || targetItem.rarity === 'Zenith';
-            const reqCores = targetItem.rarity === 'Zenith' ? 6 : 4;
-            const costGold = this.getNeoAscensionCost(targetItem).gold;
-            if (!validRarity || (targetItem.mk || 1) < 4 || st.gold < costGold || (st.cores.fusionCore || 0) < reqCores) {
+            const fusCost = this.getArmorFusionCost(targetItem);
+            if (!validRarity || (targetItem.mk || 1) < 4 || st.gold < fusCost.gold || (st.cores.fusionCore || 0) < fusCost.fusionCores) {
                 AudioEngine.sfx('oom');
                 return;
             }
-            Game.spendCredits(costGold);
-            st.cores.fusionCore -= reqCores;
+            Game.spendCredits(fusCost.gold);
+            st.cores.fusionCore -= fusCost.fusionCores;
             targetItem.isFused = true;
             st.totalFusedArmorsCreated = (st.totalFusedArmorsCreated || 0) + 1;
             Game.recalculateItemStats(targetItem);
@@ -46845,12 +47083,13 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
             if (!targetItem || targetItem.slot === 'weapon' || !targetItem.isFused || targetItem.isOversaturated) return;
 
             const validRarity = targetItem.rarity === 'Prototype' || targetItem.rarity === 'Zenith';
-            if ((targetItem.mk || 1) < 4 || !validRarity || st.gold < 45000 || (st.cores.fusionCore || 0) < 15) {
+            const ovsCost = this.getArmorOversatCost(targetItem);
+            if ((targetItem.mk || 1) < 4 || !validRarity || st.gold < ovsCost.gold || (st.cores.fusionCore || 0) < ovsCost.fusionCores) {
                 AudioEngine.sfx('oom');
                 return;
             }
-            Game.spendCredits(45000);
-            st.cores.fusionCore -= 15;
+            Game.spendCredits(ovsCost.gold);
+            st.cores.fusionCore -= ovsCost.fusionCores;
             targetItem.isOversaturated = true;
             st.totalOversatArmorsCreated = (st.totalOversatArmorsCreated || 0) + 1;
             Game.recalculateItemStats(targetItem);
@@ -48217,7 +48456,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     const deb = bDef.debrief || {};
                     const hmProf = Game.getHardModeProfile(Math.min(8, sIdx));
 
-                    const floorsCount = isBonusBriefing ? (bDef.floors || 5) : (isTen ? 20 : (isHm ? (bDef.floors + (bDef.floors >= 7 ? 2 : 1)) : bDef.floors));
+                    const floorsCount = isBonusBriefing ? (bDef.floors || 5) : Game.getSectorFloorCount(sIdx, isHm);
                     const cps = isBonusBriefing ? [] : Game.getSectorCheckpoints(sIdx, isHm);
                     const cpText = isBonusBriefing ? 'None (Linear Gauntlet)' : (cps.length > 0 ? `Floor ${cps.join(', ')}` : 'None');
 
@@ -49265,11 +49504,15 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                             <div class="arpg-panel p-4 flex flex-wrap justify-between items-center gap-3 shrink-0">
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <span class="text-xs font-cinzel font-bold text-sky-300 mr-1">SELECT TIER:</span>
-                                    ${[1, 2, 3, 4].map(tNum => `
-                                        <button onclick="UI.selectedCraftTier=${tNum}; UI.openModal('forge');" class="px-3.5 py-1.5 text-xs font-cinzel font-bold border ${this.selectedCraftTier === tNum ? 'bg-sky-700 text-white border-sky-300' : 'bg-slate-900 text-slate-400 border-slate-700'}">
-                                            Tier ${tNum}: ${tNum === 1 ? 'Standard' : (tNum === 2 ? 'Spec-Ops' : (tNum === 3 ? 'Prototype' : 'Zenith'))}
-                                        </button>
-                                    `).join('')}
+                                    ${[1, 2, 3, 4].map(tNum => {
+                                        const tUnlocked = Game.isTierUnlocked(tNum);
+                                        const tLabel = `Tier ${tNum}: ${tNum === 1 ? 'Standard' : (tNum === 2 ? 'Spec-Ops' : (tNum === 3 ? 'Prototype' : 'Zenith'))}`;
+                                        return `
+                                            <button onclick="UI.selectedCraftTier=${tNum}; UI.openModal('forge');" class="px-3.5 py-1.5 text-xs font-cinzel font-bold border ${this.selectedCraftTier === tNum ? (tUnlocked ? 'bg-sky-700 text-white border-sky-300' : 'bg-rose-950 text-rose-200 border-rose-400') : (tUnlocked ? 'bg-slate-900 text-slate-400 border-slate-700' : 'bg-slate-950 text-slate-500 border-slate-800 opacity-70')}" title="${tUnlocked ? tLabel : this.getTierUnlockHint(tNum)}">
+                                                ${tUnlocked ? '' : '<i class="fa-solid fa-lock mr-1 text-rose-400"></i>'}${tLabel}
+                                            </button>
+                                        `;
+                                    }).join('')}
                                 </div>
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="text-xs font-cinzel font-bold text-slate-400 mr-1">CLASS:</span>
@@ -49284,12 +49527,19 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                                 </div>
                             </div>
 
+                            ${!Game.isTierUnlocked(this.selectedCraftTier) ? `
+                                <div class="arpg-panel p-3 border-rose-500/70 bg-rose-950/35 text-xs font-cinzel font-bold text-rose-200 text-center shrink-0">
+                                    <i class="fa-solid fa-lock mr-1.5 text-rose-400"></i>TIER ${this.selectedCraftTier} BLUEPRINTS LOCKED — ${this.getTierUnlockHint(this.selectedCraftTier).toUpperCase()} TO FABRICATE
+                                </div>
+                            ` : ''}
+
                             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 flex-1 overflow-y-auto pr-1">
                                 ${filteredWeapons.map(aDef => {
+                        const tierUnlocked = Game.isTierUnlocked(this.selectedCraftTier);
                         const tierRecipe = this.getWeaponTierRecipe(aDef, this.selectedCraftTier);
-                        const canCraft = this.canAffordGunParts(tierRecipe);
+                        const canCraft = tierUnlocked && this.canAffordGunParts(tierRecipe);
                         const missInfo = this.getMissingPartsCost(tierRecipe, {});
-                        const canBuyAndCraft = missInfo.totalMissingCount > 0 && st.gold >= missInfo.totalCost;
+                        const canBuyAndCraft = tierUnlocked && missInfo.totalMissingCount > 0 && st.gold >= missInfo.totalCost;
                         const activeDestSlot = Game.player.activeWeaponSlot === 'secondary' ? 'secondary' : 'weapon';
                         const rarityName = this.selectedCraftTier === 4 ? 'Zenith' : (this.selectedCraftTier === 3 ? 'Prototype' : (this.selectedCraftTier === 2 ? 'Spec-Ops' : 'Standard'));
                         const previewWep = Game.generateItem('weapon', st.level, rarityName, aDef.id, null, 1);
@@ -49357,20 +49607,31 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                             </div>
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span class="text-xs font-cinzel font-bold text-sky-300 mr-1">TIER:</span>
-                                ${[1, 2, 3, 4].map(tNum => `
-                                    <button onclick="UI.selectedCraftTier=${tNum}; UI.openModal('armor_tab');" class="px-3.5 py-1.5 rounded text-xs font-cinzel font-bold border transition ${this.selectedCraftTier === tNum ? 'bg-sky-700 text-white border-sky-300' : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-white'}">
-                                        T${tNum}: ${tNum === 1 ? 'Standard' : (tNum === 2 ? 'Spec-Ops' : (tNum === 3 ? 'Prototype' : 'Zenith'))}
-                                    </button>
-                                `).join('')}
+                                ${[1, 2, 3, 4].map(tNum => {
+                                    const tUnlocked = Game.isTierUnlocked(tNum);
+                                    const tLabel = `T${tNum}: ${tNum === 1 ? 'Standard' : (tNum === 2 ? 'Spec-Ops' : (tNum === 3 ? 'Prototype' : 'Zenith'))}`;
+                                    return `
+                                        <button onclick="UI.selectedCraftTier=${tNum}; UI.openModal('armor_tab');" class="px-3.5 py-1.5 rounded text-xs font-cinzel font-bold border transition ${this.selectedCraftTier === tNum ? (tUnlocked ? 'bg-sky-700 text-white border-sky-300' : 'bg-rose-950 text-rose-200 border-rose-400') : (tUnlocked ? 'bg-slate-900 text-slate-400 border-slate-700 hover:text-white' : 'bg-slate-950 text-slate-500 border-slate-800 opacity-70')}" title="${tUnlocked ? tLabel : this.getTierUnlockHint(tNum)}">
+                                            ${tUnlocked ? '' : '<i class="fa-solid fa-lock mr-1 text-rose-400"></i>'}${tLabel}
+                                        </button>
+                                    `;
+                                }).join('')}
                             </div>
                         </div>
 
+                        ${!Game.isTierUnlocked(this.selectedCraftTier) ? `
+                            <div class="arpg-panel p-3 border-rose-500/70 bg-rose-950/35 text-xs font-cinzel font-bold text-rose-200 text-center shrink-0">
+                                <i class="fa-solid fa-lock mr-1.5 text-rose-400"></i>TIER ${this.selectedCraftTier} ARMOR LOCKED — ${this.getTierUnlockHint(this.selectedCraftTier).toUpperCase()} TO FABRICATE
+                            </div>
+                        ` : ''}
+
                         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 flex-1 overflow-y-auto pr-1">
                             ${filteredArmor.map(aDef => {
+                            const tierUnlocked = Game.isTierUnlocked(this.selectedCraftTier);
                             const gRec = this.getGearTierRecipe(aDef.slot, this.selectedCraftTier);
-                            const canCraft = this.canAffordAttMats(gRec.matRecipe) && this.canAffordGunParts(gRec.partRecipe);
+                            const canCraft = tierUnlocked && this.canAffordAttMats(gRec.matRecipe) && this.canAffordGunParts(gRec.partRecipe);
                             const missInfo = this.getMissingPartsCost(gRec.partRecipe, gRec.matRecipe);
-                            const canBuyAndCraft = missInfo.totalMissingCount > 0 && st.gold >= missInfo.totalCost;
+                            const canBuyAndCraft = tierUnlocked && missInfo.totalMissingCount > 0 && st.gold >= missInfo.totalCost;
                             const rarityName = this.selectedCraftTier === 4 ? 'Zenith' : (this.selectedCraftTier === 3 ? 'Prototype' : (this.selectedCraftTier === 2 ? 'Spec-Ops' : 'Standard'));
                             const previewItem = Game.generateItem(aDef.slot, st.level, rarityName, aDef.id, null, 1);
                             const eqInSlot = st.equipped[aDef.slot];
@@ -49510,27 +49771,33 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                                                     <button onclick="UI.buyShopPart('core', '${c.id}', ${c.price}, ${mult})" class="arpg-btn px-3 py-1.5 text-xs text-amber-300 font-bold" ${st.gold < c.price * mult ? 'disabled' : ''}>x${mult} (${(c.price * mult).toLocaleString()}₵)</button>
                                                 </div>
                                             `).join('')}
-                                            <div class="ui-surface p-3 border border-fuchsia-700/60 flex justify-between items-center gap-2">
+                                            ${(() => {
+                                                const ascShopUnlocked = Boolean((st.clearedBiomes && st.clearedBiomes[8]) || st.tensorCleared);
+                                                const ascPrice = 22000;
+                                                const ascLockTxt = 'Locked (Clear Sec 9)';
+                                                return `
+                                            <div class="ui-surface p-3 border border-fuchsia-700/60 flex justify-between items-center gap-2 ${ascShopUnlocked ? '' : 'opacity-65'}">
                                                 <div>
-                                                    <div class="font-bold text-sm text-fuchsia-400">Neo-Core (${cores.neoCore || 0})</div>
-                                                    <div class="text-[11px] text-slate-400">Weapon NEO / OVERCLOCK</div>
+                                                    <div class="font-bold text-sm text-fuchsia-400">${ascShopUnlocked ? '' : '<i class="fa-solid fa-lock mr-1 text-rose-400"></i>'}Neo-Core (${cores.neoCore || 0})</div>
+                                                    <div class="text-[11px] text-slate-400">${ascShopUnlocked ? 'Weapon NEO / OVERCLOCK' : ascLockTxt}</div>
                                                 </div>
-                                                <button onclick="UI.buyShopPart('core', 'neoCore', 10000, ${mult})" class="arpg-btn px-3 py-1.5 text-xs text-fuchsia-300 font-bold" ${st.gold < 10000 * mult ? 'disabled' : ''}>x${mult} (${(10000 * mult).toLocaleString()}₵)</button>
+                                                <button onclick="UI.buyShopPart('core', 'neoCore', ${ascPrice}, ${mult})" class="arpg-btn px-3 py-1.5 text-xs text-fuchsia-300 font-bold" ${!ascShopUnlocked || st.gold < ascPrice * mult ? 'disabled' : ''}>x${mult} (${(ascPrice * mult).toLocaleString()}₵)</button>
                                             </div>
-                                            <div class="ui-surface p-3 border border-cyan-700/60 flex justify-between items-center gap-2">
+                                            <div class="ui-surface p-3 border border-cyan-700/60 flex justify-between items-center gap-2 ${ascShopUnlocked ? '' : 'opacity-65'}">
                                                 <div>
-                                                    <div class="font-bold text-sm text-cyan-300">Amp-Core (${cores.ampCore || 0})</div>
-                                                    <div class="text-[11px] text-slate-400">Ability AMP / OVERLOAD</div>
+                                                    <div class="font-bold text-sm text-cyan-300">${ascShopUnlocked ? '' : '<i class="fa-solid fa-lock mr-1 text-rose-400"></i>'}Amp-Core (${cores.ampCore || 0})</div>
+                                                    <div class="text-[11px] text-slate-400">${ascShopUnlocked ? 'Ability AMP / OVERLOAD' : ascLockTxt}</div>
                                                 </div>
-                                                <button onclick="UI.buyShopPart('core', 'ampCore', 10000, ${mult})" class="arpg-btn px-3 py-1.5 text-xs text-cyan-300 font-bold" ${st.gold < 10000 * mult ? 'disabled' : ''}>x${mult} (${(10000 * mult).toLocaleString()}₵)</button>
+                                                <button onclick="UI.buyShopPart('core', 'ampCore', ${ascPrice}, ${mult})" class="arpg-btn px-3 py-1.5 text-xs text-cyan-300 font-bold" ${!ascShopUnlocked || st.gold < ascPrice * mult ? 'disabled' : ''}>x${mult} (${(ascPrice * mult).toLocaleString()}₵)</button>
                                             </div>
-                                            <div class="ui-surface p-3 border border-emerald-700/60 flex justify-between items-center sm:col-span-2 gap-2">
+                                            <div class="ui-surface p-3 border border-emerald-700/60 flex justify-between items-center sm:col-span-2 gap-2 ${ascShopUnlocked ? '' : 'opacity-65'}">
                                                 <div>
-                                                    <div class="font-bold text-sm text-emerald-300">Fusion-Core (${cores.fusionCore || 0})</div>
-                                                    <div class="text-[11px] text-slate-400">Armor FUSION / OVERSATURATE (Overdrive Resonance)</div>
+                                                    <div class="font-bold text-sm text-emerald-300">${ascShopUnlocked ? '' : '<i class="fa-solid fa-lock mr-1 text-rose-400"></i>'}Fusion-Core (${cores.fusionCore || 0})</div>
+                                                    <div class="text-[11px] text-slate-400">${ascShopUnlocked ? 'Armor FUSION / OVERSATURATE (Overdrive Resonance)' : ascLockTxt}</div>
                                                 </div>
-                                                <button onclick="UI.buyShopPart('core', 'fusionCore', 10000, ${mult})" class="arpg-btn px-3.5 py-1.5 text-xs text-emerald-300 font-bold" ${st.gold < 10000 * mult ? 'disabled' : ''}>x${mult} (${(10000 * mult).toLocaleString()}₵)</button>
-                                            </div>
+                                                <button onclick="UI.buyShopPart('core', 'fusionCore', ${ascPrice}, ${mult})" class="arpg-btn px-3.5 py-1.5 text-xs text-emerald-300 font-bold" ${!ascShopUnlocked || st.gold < ascPrice * mult ? 'disabled' : ''}>x${mult} (${(ascPrice * mult).toLocaleString()}₵)</button>
+                                            </div>`;
+                                            })()}
                                         </div>
                                     </div>
                                 </div>
@@ -49541,24 +49808,33 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                                             <h4 class="font-cinzel font-bold text-sm text-amber-300">Firearm Parts & Attachment Materials (Buying x${mult})</h4>
                                             <p class="text-xs text-slate-400">Purchase fabrication parts and attachment components for Weapons Lab (B) & Armor Foundry (I).</p>
                                         </div>
-                                        <div class="flex gap-1.5">
-                                            ${[1, 2, 3, 4].map(tNum => `
-                                                <button onclick="UI.selectedCraftTier=${tNum}; UI.openModal('shop_tab');" class="px-3.5 py-1.5 rounded text-xs font-cinzel font-bold border ${this.selectedCraftTier === tNum ? 'bg-amber-600 text-white border-amber-300' : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-white'}">
-                                                    Tier ${tNum} Parts
-                                                </button>
-                                            `).join('')}
+                                        <div class="flex gap-1.5 flex-wrap">
+                                            ${[1, 2, 3, 4].map(tNum => {
+                                                const tUnl = Game.isTierUnlocked(tNum);
+                                                return `
+                                                <button onclick="UI.selectedCraftTier=${tNum}; UI.openModal('shop_tab');" class="px-3.5 py-1.5 rounded text-xs font-cinzel font-bold border ${this.selectedCraftTier === tNum ? (tUnl ? 'bg-amber-600 text-white border-amber-300' : 'bg-rose-950 text-rose-200 border-rose-400') : (tUnl ? 'bg-slate-900 text-slate-400 border-slate-700 hover:text-white' : 'bg-slate-950 text-slate-500 border-slate-800 opacity-70')}" title="${tUnl ? `Tier ${tNum} Parts` : this.getTierUnlockHint(tNum)}">
+                                                    ${tUnl ? '' : '<i class="fa-solid fa-lock mr-1 text-rose-400"></i>'}Tier ${tNum} Parts
+                                                </button>`;
+                                            }).join('')}
                                         </div>
                                     </div>
+                                    ${!Game.isTierUnlocked(this.selectedCraftTier) ? `
+                                        <div class="p-3 bg-rose-950/40 border border-rose-500/60 text-xs font-cinzel font-bold text-rose-200 text-center">
+                                            <i class="fa-solid fa-lock mr-1.5 text-rose-400"></i>TIER ${this.selectedCraftTier} SALVAGE STOCK LOCKED — ${this.getTierUnlockHint(this.selectedCraftTier).toUpperCase()}
+                                        </div>
+                                    ` : ''}
                                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-xs">
-                                        ${Object.values(GUN_PARTS_META).filter(p => p.tier === this.selectedCraftTier).map(p => `
-                                            <div class="ui-surface p-3.5 flex flex-col justify-between gap-2.5">
+                                        ${Object.values(GUN_PARTS_META).filter(p => p.tier === this.selectedCraftTier).map(p => {
+                                            const partUnlocked = Game.isTierUnlocked(this.selectedCraftTier);
+                                            return `
+                                            <div class="ui-surface p-3.5 flex flex-col justify-between gap-2.5 ${partUnlocked ? '' : 'opacity-60'}">
                                                 <div>
                                                     <div class="font-bold text-sm ${p.color}">${p.short} <span class="text-white text-xs">(Have: ${gp[p.id] || 0})</span></div>
                                                     <div class="text-xs text-slate-400 mt-0.5">${p.name}</div>
                                                 </div>
-                                                <button onclick="UI.buyShopPart('gunPart', '${p.id}', ${p.price}, ${mult})" class="arpg-btn py-1.5 text-xs text-amber-300 font-bold w-full" ${st.gold < p.price * mult ? 'disabled' : ''}>Buy x${mult} (${(p.price * mult).toLocaleString()}₵)</button>
-                                            </div>
-                                        `).join('')}
+                                                <button onclick="UI.buyShopPart('gunPart', '${p.id}', ${p.price}, ${mult})" class="arpg-btn py-1.5 text-xs text-amber-300 font-bold w-full" ${!partUnlocked || st.gold < p.price * mult ? 'disabled' : ''}>Buy x${mult} (${(p.price * mult).toLocaleString()}₵)</button>
+                                            </div>`;
+                                        }).join('')}
                                         ${Object.values(ATTACHMENT_MATS_META).map(m => `
                                             <div class="ui-surface p-3.5 flex flex-col justify-between gap-2.5">
                                                 <div>
@@ -49861,7 +50137,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                     const r7CostParts = [
                         { label: '20 Amp', have: ampCoresHave, need: 20 },
                         { label: '85 TP', have: st.skillPts, need: 85 },
-                        { label: '45k₵', have: st.gold, need: 45000 }
+                        { label: '90k₵', have: st.gold, need: 90000 }
                     ];
 
                     return `
@@ -49955,7 +50231,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                                         const isAmp = rank >= 6;
                                         const isOvr = rank >= 7;
                                         const canAmp = rank === 5 && ampCoresHave >= 4 && st.skillPts >= 52 && st.gold >= 18000;
-                                        const canOvr = rank === 6 && ampCoresHave >= 20 && st.skillPts >= 85 && st.gold >= 45000;
+                                        const canOvr = rank === 6 && ampCoresHave >= 20 && st.skillPts >= 85 && st.gold >= 90000;
                                         const dispName = isOvr ? (sk.ovrName || sk.evoName) : sk.evoName;
                                         const eqMeta = getSkillEqLabel(sk);
 
@@ -50039,9 +50315,10 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                           const allSlotsFilled = attCount >= 4;
                           const eligibleNeoRarity = item.rarity === 'Prototype' || item.rarity === 'Zenith';
                           const cost = this.getNeoAscensionCost(item);
+                          const ovrCost = this.getOverclockCost(item);
                           const canAscend = !item.isNeo && eligibleNeoRarity && allSlotsFilled && st.gold >= cost.gold && neoCoresHave >= cost.neoCores;
-                          const canTranscend = item.isNeo && !item.isTranscended && eligibleNeoRarity && neoCoresHave >= 15 && st.gold >= 45000;
-                          const ovrCostHtml = this.formatUpgradeCostParts([{ label: '15 Neo', have: neoCoresHave, need: 15 }, { label: '45,000₵', have: st.gold, need: 45000 }]);
+                          const canTranscend = item.isNeo && !item.isTranscended && eligibleNeoRarity && neoCoresHave >= ovrCost.neoCores && st.gold >= ovrCost.gold;
+                          const ovrCostHtml = this.formatUpgradeCostParts([{ label: `${ovrCost.neoCores} Neo`, have: neoCoresHave, need: ovrCost.neoCores }, { label: `${ovrCost.gold.toLocaleString()}₵`, have: st.gold, need: ovrCost.gold }]);
                           const neoCostHtml = this.formatUpgradeCostParts([{ label: `${cost.neoCores} Neo`, have: neoCoresHave, need: cost.neoCores }, { label: `${cost.gold.toLocaleString()}₵`, have: st.gold, need: cost.gold }]);
                           return `
                                   <div class="arpg-panel p-4 flex flex-col justify-between gap-3 rarity-${item.rarity} ${item.isTranscended ? 'transcend-glow' : (item.isNeo ? 'neo-glow' : '')} ${isEq ? 'ring-1 ring-sky-400/60' : ''}">
@@ -50085,12 +50362,12 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                           ${allPlayerArmors.map(({ item, loc, isEq }) => {
                           const mkOk = (item.mk || 1) >= 4;
                           const eligibleFuseRarity = item.rarity === 'Prototype' || item.rarity === 'Zenith';
-                          const reqFusCores = item.rarity === 'Zenith' ? 6 : 4;
-                          const costGold = this.getNeoAscensionCost(item).gold;
-                          const canFuse = !item.isFused && eligibleFuseRarity && mkOk && fusCoresHave >= reqFusCores && st.gold >= costGold;
-                          const canOversat = item.isFused && !item.isOversaturated && mkOk && eligibleFuseRarity && fusCoresHave >= 15 && st.gold >= 45000;
-                          const oversatCostHtml = this.formatUpgradeCostParts([{ label: '15 Fusion', have: fusCoresHave, need: 15 }, { label: '45,000₵', have: st.gold, need: 45000 }]);
-                          const fuseCostHtml = this.formatUpgradeCostParts([{ label: `${reqFusCores} Fusion`, have: fusCoresHave, need: reqFusCores }, { label: `${costGold.toLocaleString()}₵`, have: st.gold, need: costGold }]);
+                          const fusCost = this.getArmorFusionCost(item);
+                          const ovsCost = this.getArmorOversatCost(item);
+                          const canFuse = !item.isFused && eligibleFuseRarity && mkOk && fusCoresHave >= fusCost.fusionCores && st.gold >= fusCost.gold;
+                          const canOversat = item.isFused && !item.isOversaturated && mkOk && eligibleFuseRarity && fusCoresHave >= ovsCost.fusionCores && st.gold >= ovsCost.gold;
+                          const oversatCostHtml = this.formatUpgradeCostParts([{ label: `${ovsCost.fusionCores} Fusion`, have: fusCoresHave, need: ovsCost.fusionCores }, { label: `${ovsCost.gold.toLocaleString()}₵`, have: st.gold, need: ovsCost.gold }]);
+                          const fuseCostHtml = this.formatUpgradeCostParts([{ label: `${fusCost.fusionCores} Fusion`, have: fusCoresHave, need: fusCost.fusionCores }, { label: `${fusCost.gold.toLocaleString()}₵`, have: st.gold, need: fusCost.gold }]);
                           return `
                                   <div class="arpg-panel p-4 flex flex-col justify-between gap-3 rarity-${item.rarity} ${item.isOversaturated ? 'transcend-glow' : (item.isFused ? 'amp-glow' : '')} ${isEq ? 'ring-1 ring-emerald-400/60' : ''}">
                                       <div>
@@ -50498,13 +50775,13 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                             const isFlawlessThisMode = isHmView
                                 ? Boolean(st.flawlessHardSectors && st.flawlessHardSectors[idx])
                                 : Boolean(st.flawlessNormalSectors && st.flawlessNormalSectors[idx]);
-                            const floorsCount = isHmView ? (b.floors + (b.floors >= 7 ? 2 : 1)) : b.floors;
+                            const floorsCount = Game.getSectorFloorCount(idx, isHmView);
                             const parSec = Game.getSectorParTimeSec(idx, isHmView);
 
                             const parTime = this.formatDuration(parSec);
                             const bestRaw = isHmView ? (st.bestTimesHard && st.bestTimesHard[idx]) : (st.bestTimesNormal && st.bestTimesNormal[idx]);
                             const bestTime = this.formatDuration(bestRaw);
-                            const canDeploy = isHmView ? normalCleared : normalUnlocked;
+                            const canDeploy = isHmView ? Game.isHardModeSectorUnlocked(idx) : normalUnlocked;
                             const isClearedThisMode = isHmView ? hardCleared : normalCleared;
 
                             return `
@@ -50544,7 +50821,7 @@ Parity Level ${lvl} • Clear all ${this.enemiesRemaining} hostiles to unlock th
                                             </button>
                                         ` : `
                                             <span class="block text-xs text-red-400 font-cinzel font-bold text-center py-2">
-                                                ${isHmView ? 'CLEAR NORMAL MODE FIRST' : 'CLEAR PREVIOUS SECTOR'}
+                                                ${isHmView ? (idx === 0 ? 'CLEAR SECTOR 9 NORMAL' : `CLEAR HARD MODE SECTOR ${idx}`) : 'CLEAR PREVIOUS SECTOR'}
                                             </span>
                                         `}
                                     </div>
@@ -51250,6 +51527,12 @@ ${selLog.text}
 
             buyShopPart(category, key, unitPrice, qty = 1) {
                 const st = Game.state;
+                if (category === 'gunPart') {
+                    const pTier = GUN_PARTS_META[key]?.tier || 1;
+                    if (!Game.isTierUnlocked(pTier)) { AudioEngine.sfx('oom'); return; }
+                } else if (category === 'core' && (key === 'neoCore' || key === 'ampCore' || key === 'fusionCore')) {
+                    if (!((st.clearedBiomes && st.clearedBiomes[8]) || st.tensorCleared)) { AudioEngine.sfx('oom'); return; }
+                }
                 const count = Math.max(1, qty || this.shopBuyMultiplier || 1);
                 const totalCost = unitPrice * count;
                 if (st.gold < totalCost) {
@@ -51417,6 +51700,10 @@ ${selLog.text}
 
     fabricateWeapon(archKey, targetSlot = 'weapon', tierNum = 1) {
         if (Game.mode === 'dungeon') return;
+        if (!Game.isTierUnlocked(tierNum)) {
+            AudioEngine.sfx('oom');
+            return;
+        }
         const st = Game.state;
         const aDef = WEAPON_ARCHETYPES[archKey];
         const tierRecipe = aDef ? this.getWeaponTierRecipe(aDef, tierNum) : null;
@@ -51443,6 +51730,10 @@ ${selLog.text}
 
     fabricateGear(slot, archetypeId = null) {
         if (Game.mode === 'dungeon') return;
+        if (!Game.isTierUnlocked(this.selectedCraftTier)) {
+            AudioEngine.sfx('oom');
+            return;
+        }
         const st = Game.state;
         const gRec = this.getGearTierRecipe(slot, this.selectedCraftTier);
         if (!this.canAffordAttMats(gRec.matRecipe) || !this.canAffordGunParts(gRec.partRecipe)) {
@@ -51611,7 +51902,7 @@ ${selLog.text}
                 const st = Game.state || {};
                 if (!file || !file.isInternalDoc) return true;
                 if (file.isTensorFile) {
-                    return Boolean((st.clearedBiomes && st.clearedBiomes[8]) || (st.unlockedBiomes || 1) >= 10 || st.tensorCleared || (st.bestTimeTensor !== null && st.bestTimeTensor !== undefined));
+                    return Game.isTensorUnlocked();
                 }
                 if (typeof file.bonusIdx === 'number') {
                     return Boolean(st.bonusLevels && st.bonusLevels[file.bonusIdx]);
@@ -55463,8 +55754,16 @@ ${selLog.text}
                     if (sectorIdx === 9) {
                         if (!m.tensorUnlocked) return { ok: false, reason: 'Host has not unlocked the Annihilation Tensor' };
                     } else if (isHardMode) {
-                        if (!m.clearedBiomes || !m.clearedBiomes[sectorIdx]) {
-                            return { ok: false, reason: `Host has not cleared Sector ${sectorIdx + 1} Normal` };
+                        const hmAllowed = sectorIdx <= 0
+                            ? Boolean(m.clearedBiomes && m.clearedBiomes[8])
+                            : Boolean(m.clearedHardBiomes && m.clearedHardBiomes[sectorIdx - 1]);
+                        if (!hmAllowed) {
+                            return {
+                                ok: false,
+                                reason: sectorIdx <= 0
+                                    ? 'Host has not cleared Sector 9 Normal to unlock Hard Mode I'
+                                    : `Host has not cleared Hard Mode Sector ${sectorIdx}`
+                            };
                         }
                     } else {
                         if ((m.unlockedBiomes || 1) < sectorIdx + 1) {
